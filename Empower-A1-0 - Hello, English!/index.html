@@ -1191,6 +1191,13 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 #s1 .cv-top, #hw-cover .cv-top { align-items:center; text-align:center; }
 #s1 .cv-kicker, #hw-cover .cv-kicker { justify-content:center; } .cv-rule { margin-left:auto; margin-right:auto; } .cv-sub { margin:0 auto; }
 #s1 .cv-title, #hw-cover .cv-title { margin-left:auto; margin-right:auto; }
+
+/* examples = exactly like exercises, already completed in green (no panel) */
+.ex-row:has(.example-badge){background:none !important;border-left:none !important;padding:0 !important;border-radius:0 !important;}
+.ex-row:has(.example-badge)::before{display:none !important;}
+.ex-filled{display:inline-block;box-sizing:border-box;text-align:center;font-weight:800;color:#1B6B2A;background:#CDE7C4;border-bottom:2px solid #1B6B2A;padding:2px 8px;border-radius:3px 3px 0 0;}
+.circ-opt.dim{color:#9AA7A4 !important;border-color:#D3DBD9 !important;background:transparent !important;box-shadow:none !important;text-decoration:line-through;font-weight:500 !important;opacity:.8;}
+.syl .circ-opt.dim{text-decoration:none;}
 </style>
 <link data-theme-font href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&family=DM+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style id="example-style">
@@ -1370,7 +1377,7 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 <div class="slide-main"><div class="content">
 <h2>HW2 — Help phrases</h2>
 <p class="instruction">Put the words in order to make help phrases.</p>
-<div class="compact" id="xhw2"><div class="fixed-two-col"><div><div class="ex-row"><span class="example-badge">1</span><span style="color:#4F7396">understand. / don't / I</span><br/><span style="margin-left:34px;display:inline-block;margin-top:6px;"><span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">I don't understand.</span></span></div><div class="ex-row wo-row"><span class="circ-num">2</span><div class="wo" data-ans="I can't hear you."><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">hear</button><button class="wo-chip" onclick="woPick(this)">you.</button><button class="wo-chip" onclick="woPick(this)">I</button><button class="wo-chip" onclick="woPick(this)">can't</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">3</span><div class="wo" data-ans="One more time, please."><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">please.</button><button class="wo-chip" onclick="woPick(this)">time,</button><button class="wo-chip" onclick="woPick(this)">One</button><button class="wo-chip" onclick="woPick(this)">more</button></div></div></div></div><div><div class="ex-row wo-row"><span class="circ-num">4</span><div class="wo" data-ans="What does hello mean?"><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">mean?</button><button class="wo-chip" onclick="woPick(this)">hello</button><button class="wo-chip" onclick="woPick(this)">does</button><button class="wo-chip" onclick="woPick(this)">What</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">5</span><div class="wo" data-ans="How do you say apple in English?"><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">English?</button><button class="wo-chip" onclick="woPick(this)">say</button><button class="wo-chip" onclick="woPick(this)">How</button><button class="wo-chip" onclick="woPick(this)">in</button><button class="wo-chip" onclick="woPick(this)">apple</button><button class="wo-chip" onclick="woPick(this)">you</button><button class="wo-chip" onclick="woPick(this)">do</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">6</span><div class="wo" data-ans="I can't hear it."><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">it.</button><button class="wo-chip" onclick="woPick(this)">I</button><button class="wo-chip" onclick="woPick(this)">hear</button><button class="wo-chip" onclick="woPick(this)">can't</button></div></div></div></div></div></div><div class="btn-row check-dock"><button class="btn-check" onclick="checkWO('xhw2')">Check Answers</button><button class="btn-reset" onclick="resetWO('xhw2')">Reset</button></div>
+<div class="compact" id="xhw2"><div class="fixed-two-col"><div><div class="ex-row wo-row"><span class="example-badge">1</span><div class="wo"><div class="wo-line" style="border-bottom-color:#1A7A4A;background:#E3F5EA;"><button class="wo-chip" style="pointer-events:none">I</button><button class="wo-chip" style="pointer-events:none">don't</button><button class="wo-chip" style="pointer-events:none">understand.</button></div><div class="wo-bank"><button class="wo-chip used" style="pointer-events:none">understand.</button><button class="wo-chip used" style="pointer-events:none">don't</button><button class="wo-chip used" style="pointer-events:none">I</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">2</span><div class="wo" data-ans="I can't hear you."><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">hear</button><button class="wo-chip" onclick="woPick(this)">you.</button><button class="wo-chip" onclick="woPick(this)">I</button><button class="wo-chip" onclick="woPick(this)">can't</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">3</span><div class="wo" data-ans="One more time, please."><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">please.</button><button class="wo-chip" onclick="woPick(this)">time,</button><button class="wo-chip" onclick="woPick(this)">One</button><button class="wo-chip" onclick="woPick(this)">more</button></div></div></div></div><div><div class="ex-row wo-row"><span class="circ-num">4</span><div class="wo" data-ans="What does hello mean?"><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">mean?</button><button class="wo-chip" onclick="woPick(this)">hello</button><button class="wo-chip" onclick="woPick(this)">does</button><button class="wo-chip" onclick="woPick(this)">What</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">5</span><div class="wo" data-ans="How do you say apple in English?"><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">English?</button><button class="wo-chip" onclick="woPick(this)">say</button><button class="wo-chip" onclick="woPick(this)">How</button><button class="wo-chip" onclick="woPick(this)">in</button><button class="wo-chip" onclick="woPick(this)">apple</button><button class="wo-chip" onclick="woPick(this)">you</button><button class="wo-chip" onclick="woPick(this)">do</button></div></div></div><div class="ex-row wo-row"><span class="circ-num">6</span><div class="wo" data-ans="I can't hear it."><div class="wo-line"></div><div class="wo-bank"><button class="wo-chip" onclick="woPick(this)">it.</button><button class="wo-chip" onclick="woPick(this)">I</button><button class="wo-chip" onclick="woPick(this)">hear</button><button class="wo-chip" onclick="woPick(this)">can't</button></div></div></div></div></div></div><div class="btn-row check-dock"><button class="btn-check" onclick="checkWO('xhw2')">Check Answers</button><button class="btn-reset" onclick="resetWO('xhw2')">Reset</button></div>
 </div></div>
 </div>
 <div class="slide" id="hw-3">
@@ -1609,6 +1616,7 @@ function circPick(btn){
   var wasPicked = btn.classList.contains('picked');
   box.querySelectorAll('.circ-opt[data-group="'+group+'"]').forEach(function(b){ b.classList.remove('picked'); });
   if (!wasPicked) btn.classList.add('picked');
+  box.querySelectorAll('.circ-opt[data-group="'+group+'"]').forEach(function(b){ b.classList.toggle('dim', !wasPicked && !b.classList.contains('picked')); });
 }
 function circScope(sid){
   var el = document.getElementById(sid);
@@ -1630,7 +1638,7 @@ function checkCircSlide(sid){
 }
 function resetCircSlide(sid){
   var box = circScope(sid);
-  box.querySelectorAll('.circ-opt[data-group]').forEach(function(b){ b.classList.remove('picked','correct','wrong'); });
+  box.querySelectorAll('.circ-opt[data-group]').forEach(function(b){ b.classList.remove('picked','correct','wrong','dim'); });
 }
 
 /* ===================== GENERIC: COLOUR-PAIR MATCH ===================== */
@@ -1748,7 +1756,7 @@ function wbPlace(blank){
   if (blank.classList.contains('filled')) {
     var tile = blank._tileRef;
     if (tile) tile.classList.remove('used');
-    blank.textContent = '______';
+    blank.textContent = '\u00a0';
     blank.classList.remove('filled','correct','wrong');
     blank._tileRef = null;
     return;
@@ -1773,7 +1781,7 @@ function checkWbSlide(sid){
 function resetWbSlide(sid){
   var box = document.getElementById(sid);
   var slideEl = box.closest('.slide') || box;
-  box.querySelectorAll('.wb-blank').forEach(function(b){ b.textContent='______'; b.classList.remove('filled','correct','wrong'); b._tileRef=null; });
+  box.querySelectorAll('.wb-blank').forEach(function(b){ b.textContent='\u00a0'; b.classList.remove('filled','correct','wrong'); b._tileRef=null; });
   slideEl.querySelectorAll('.wb-tile').forEach(function(t){ t.classList.remove('used','selected'); });
   wbSelected = {};
 }
