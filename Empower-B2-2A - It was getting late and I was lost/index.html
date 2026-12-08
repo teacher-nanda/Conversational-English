@@ -1308,6 +1308,13 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 .dc-l{font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--coral)}
 .dc-v{font-size:1.45rem;font-weight:700;margin-top:8px;min-height:64px;display:flex;align-items:center;justify-content:center;line-height:1.3}
 </style>
+<style id="example-style">
+/* examples always look different: tinted row, EXAMPLE label, bold highlighted answer */
+.ex-row:has(.example-badge){background:#EAF3E4;border-left:4px solid #2E7D32;border-radius:4px;padding:4px 12px;}
+.ex-row:has(.example-badge)::before{content:"EXAMPLE";display:block;font-size:.7rem;letter-spacing:.16em;font-weight:800;color:#2E7D32;line-height:1.2;}
+.ex-row:has(.example-badge) .green,.ex-row .green{font-weight:800;color:#1B6B2A;background:#CDE7C4;padding:0 6px;border-radius:4px;}
+.ex-row:has(.example-badge) .example-badge{background:#2E7D32 !important;}
+</style>
 </head>
 <body>
 <div id="progBar"></div>
