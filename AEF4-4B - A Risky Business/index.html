@@ -193,6 +193,31 @@
   .ccq-reveal-btn:hover { background:#7A45B5; }
   .ccq-answer { display:none; color:#1A5030; font-weight:600; }
   .ccq-answer.show { display:inline; }
+  /* conditional cards (visual) */
+  .cd-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; max-width:1240px; }
+  .cd-card { background:#fff; border:2px solid var(--ink); border-radius:18px; overflow:hidden; box-shadow:5px 5px 0 var(--ink); --ac:var(--teal); --tint:#DDF5F2; }
+  .cd-first { --ac:var(--orange); --tint:#FFE6DE; }
+  .cd-head { display:flex; align-items:center; gap:14px; padding:14px 18px; cursor:pointer; background:var(--tint); border-bottom:2px solid var(--ink); }
+  .cd-num { width:44px; height:44px; border-radius:50%; background:var(--ac); color:#fff; border:2px solid var(--ink); font-family:'Archivo Black',sans-serif; font-size:1.4rem; display:flex; align-items:center; justify-content:center; flex:none; }
+  .cd-head h3 { margin:0; font-family:'Archivo Black','Segoe UI',sans-serif; font-weight:400; font-size:1.5rem; flex:1; color:var(--ink); }
+  .cd-open-hint { font-size:1rem; font-weight:700; background:var(--ink); color:var(--yellow); border-radius:999px; padding:3px 14px; }
+  .cd-card.open .cd-open-hint { display:none; }
+  .cd-formula { display:flex; align-items:center; gap:10px; padding:14px 18px 4px; flex-wrap:wrap; }
+  .cd-chip { border-radius:10px; padding:6px 14px; font-weight:800; font-size:1.2rem; color:var(--ink); }
+  .cd-chip.if { background:#FFE98A; } .cd-chip.res { background:var(--tint); }
+  .cd-arrow { font-size:1.5rem; font-weight:800; color:var(--ac); }
+  .cd-body { display:none; padding:6px 18px 16px; }
+  .cd-card.open .cd-body { display:block; }
+  .cd-visual { display:flex; align-items:center; gap:10px; background:var(--tint); border-radius:12px; padding:9px 14px; margin:8px 0 10px; font-size:1.15rem; font-weight:700; }
+  .cd-visual .big { font-size:1.7rem; }
+  .cd-line { height:5px; width:90px; background:var(--ac); border-radius:3px; }
+  .cd-ex { font-size:1.15rem; line-height:1.5; margin:6px 0; }
+  .cd-ex .ifc { font-weight:800; background:linear-gradient(transparent 55%, #FFE98A 55%); }
+  .cd-note { font-size:1.05rem; margin:8px 0 2px; color:#444; }
+  .cd-q { margin-top:8px; background:#F7F7F7; border-radius:10px; padding:10px 14px; }
+  .cd-q .ccq-label { margin:0 0 6px; }
+  .cd-q li { font-size:1.05rem; line-height:1.6; }
+
 
   /* speaking interview cards */
   /* ---- Risk Bingo ---- */
@@ -771,35 +796,38 @@
   <div class="slide-main"><div class="content">
     <h2>Zero and first conditionals</h2>
     <p class="inst-light">Study how each conditional is formed and used.</p>
-    <div class="gram-box">
-      <h3>Zero conditional</h3>
-      <p><i>If you want to be in shape, you need to exercise every day.</i></p>
-      <p><i>If people are wearing headphones while walking, they often don't notice other people.</i></p>
-      <p><i>If you haven't been to New York, you haven't lived.</i></p>
-      <ul>
-        <li>We use zero conditionals to talk about something that is <span class="hl">always true</span> or always happens as a result of something else.</li>
-        <li>We use <span class="hl">if + simple present</span>, and the simple present in the other clause.</li>
-        <li>You can also use the present continuous or present perfect in either clause.</li>
-      </ul>
-    </div>
-    <div class="ccq-box">
-      <p class="ccq-label">💭 Check your understanding</p>
-      <ul class="ccq-list">
-        <li>"If you heat water, it boils." Is this true only once, or every time? <em>(every time)</em></li>
-        <li>Are we talking about a specific moment in time? <em>(no — it's a general fact)</em></li>
-      </ul>
-    </div>
-    <div class="gram-box">
-      <h3>First conditional</h3>
-      <p><i>If the photos are good, I'll send them to you.</i></p>
-      <p><i>If you're not going to Jason's party, I'm not going to go either.</i></p>
-      <p><i>If I haven't come back by 9:00, start dinner without me.</i></p>
-      <p><i>I'll have finished in an hour if you don't disturb me.</i></p>
-      <ul>
-        <li>We use first conditionals to talk about something that will <span class="hl">probably happen in the future</span> as a result of something else.</li>
-        <li>We use <span class="hl">if + a present tense</span>, and a future tense in the other clause.</li>
-        <li>You can use any present form in the <i>if</i>-clause (simple present, continuous, or perfect) and any future form (<i>will</i>, <i>going to</i>, future perfect, future continuous) or an imperative in the other clause.</li>
-      </ul>
+    <div class="cd-grid">
+      <div class="cd-card cd-zero">
+        <div class="cd-head" onclick="this.parentElement.classList.toggle('open')"><span class="cd-num">0</span><h3>Zero conditional</h3><span class="cd-open-hint">Tap to open</span></div>
+        <div class="cd-formula"><span class="cd-chip if">if + simple present</span><span class="cd-arrow">&rarr;</span><span class="cd-chip res">simple present</span></div>
+        <div class="cd-body">
+          <div class="cd-visual"><span class="big">🔁</span> Always true &nbsp;&middot;&nbsp; every time &nbsp;&middot;&nbsp; a general fact</div>
+          <p class="cd-ex"><span class="ifc">If you want to be in shape,</span> <span class="resc">you need to exercise every day.</span></p>
+          <p class="cd-ex"><span class="ifc">If people are wearing headphones while walking,</span> <span class="resc">they often don't notice other people.</span></p>
+          <p class="cd-ex"><span class="ifc">If you haven't been to New York,</span> <span class="resc">you haven't lived.</span></p>
+          <p class="cd-note">You can also use the <b>present continuous</b> or <b>present perfect</b> in either clause.</p>
+          <div class="cd-q"><p class="ccq-label">💭 Check your understanding</p><ul class="ccq-list">
+            <li>"If you heat water, it boils." Is this true only once, or every time? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Every time.</span></li>
+            <li>Are we talking about a specific moment in time? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">No &mdash; it's a general fact.</span></li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="cd-card cd-first">
+        <div class="cd-head" onclick="this.parentElement.classList.toggle('open')"><span class="cd-num">1</span><h3>First conditional</h3><span class="cd-open-hint">Tap to open</span></div>
+        <div class="cd-formula"><span class="cd-chip if">if + a present tense</span><span class="cd-arrow">&rarr;</span><span class="cd-chip res">a future tense</span></div>
+        <div class="cd-body">
+          <div class="cd-visual"><span>NOW</span><span class="cd-line"></span><span class="big">🔮</span> Probably happens in the future</div>
+          <p class="cd-ex"><span class="ifc">If the photos are good,</span> <span class="resc">I'll send them to you.</span></p>
+          <p class="cd-ex"><span class="ifc">If you're not going to Jason's party,</span> <span class="resc">I'm not going to go either.</span></p>
+          <p class="cd-ex"><span class="ifc">If I haven't come back by 9:00,</span> <span class="resc">start dinner without me.</span></p>
+          <p class="cd-ex"><span class="resc">I'll have finished in an hour</span> <span class="ifc">if you don't disturb me.</span></p>
+          <p class="cd-note">After <i>if</i>: any present form. Other clause: <i>will</i>, <i>going to</i>, future perfect, future continuous, or an imperative.</p>
+          <div class="cd-q"><p class="ccq-label">💭 Check your understanding</p><ul class="ccq-list">
+            <li>"If the photos are good, I'll send them to you." Do I send them now? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">No &mdash; in the future.</span></li>
+            <li>Am I sure the photos will be good? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">No &mdash; it's only probable. It depends on the photos.</span></li>
+          </ul></div>
+        </div>
+      </div>
     </div>
   </div></div>
 </div>
