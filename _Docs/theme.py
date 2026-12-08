@@ -25,6 +25,7 @@ ICONS = {
  'plane':    _i('<path d="M21 3L3 10.5l6 2.5 2.5 6z"/><path d="M9 13l12-10"/>'),
  'tree':     _i('<path d="M12 21v-6"/><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/>'),
  'pin':      _i('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+ 'trophy':   _i('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 0 4h3M16 6h3a2 2 0 0 1 0 4h-3"/><path d="M12 13v4M9 20h6M10 17h4"/>'),
  'compass':  _i('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
 }
 
@@ -125,6 +126,11 @@ THEMES['welcome'] = dict(    # Empower A1 Welcome: friendly, centered cover
     paper='#FCF9F3', ink='#2A2433', muted='#6A6275', accent='#A0526B', accent2='#2F5F66', soft='#EEE6DB', rule='#DDD2C2',
     cover_bg='#F2EBDF', cover_ink='#2A2433', cover_accent='#A0526B', cover_muted='#6A6275',
     scene=('#D3E2E0','#A9CBC7','#72A5A2','#3F7A7C','#EBC27F'), banner=_BAN('#2F5F66'), kind_icons={})
+THEMES['athletes'] = dict(   # Empower A1 1B  "He's Ecuadorian": sport / stadium, poster cover
+    label='Unit 1 · Lesson B', scene_kind='hills', icon='trophy', emblem='trophy', tfont='fraunces', bfont='worksans', layout='poster', tcase='none', sw='1.6',
+    paper='#F7F8F5', ink='#17262E', muted='#58666E', accent='#D4562B', accent2='#2B5C8A', soft='#E6ECF2', rule='#C9D4DE',
+    cover_bg='#16324F', cover_ink='#F6F3E8', cover_accent='#F2A93B', cover_muted='#AFC3D6',
+    scene=('#2D5683','#244A72','#1B3C5E','#122D49','#F2C46B'), banner=_BAN('#2B5C8A'), kind_icons={'leadin':'trophy'})
 THEMES['b2lost'] = dict(     # Empower B2 2A "It was getting late and I was lost": night at sea, poster cover
     label='Unit 2 · Lesson A', scene_kind='night', icon='lifebuoy', emblem='lifebuoy', tfont='bitter', bfont='dmsans', layout='poster', tcase='none', sw='1.7',
     paper='#F6F4EE', ink='#14222F', muted='#556573', accent='#C4532D', accent2='#1F4A66', soft='#E6E4DA', rule='#CFCFC4',
