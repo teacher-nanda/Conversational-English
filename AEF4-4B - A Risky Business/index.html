@@ -124,7 +124,9 @@
   .match-item.c4 { border-color:#B23A6B; border-width:3px; background:#F8E6EE; box-shadow:0 0 0 2px rgba(178,58,107,.25); }
   .match-item.c5 { border-color:#8C7A1E; border-width:3px; background:#F5F1DD; box-shadow:0 0 0 2px rgba(140,122,30,.25); }
   .match-item.c6 { border-color:#4A5A8C; border-width:3px; background:#E6E9F5; box-shadow:0 0 0 2px rgba(74,90,140,.25); }
-  .match-item.c7 { border-color:#3E8C5E; border-width:3px; background:#E6F5EC; box-shadow:0 0 0 2px rgba(62,140,94,.25); }
+  .match-item.c7 { border-color:#7A5C3E; border-width:3px; background:#F1EAE2; box-shadow:0 0 0 2px rgba(122,92,62,.25); }
+  #s-gram-ex1 .match-item { padding:7px 14px; margin-bottom:8px; }
+  #s-gram-ex1 .match-wrap { padding:1rem 1.4rem; }
   .match-item.picking { border-color:#5A2E8C; border-width:3px; border-style:dashed; box-shadow:0 0 0 2px rgba(90,46,140,.2); }
   .match-item.correctpair { outline:3px solid #1A7A4A; background:#1A7A4A !important; color:#fff; }
   .match-item.wrongpair { outline:3px solid #C4614A; background:#C4614A !important; color:#fff; }
@@ -217,6 +219,21 @@
   .cd-q { margin-top:8px; background:#F7F7F7; border-radius:10px; padding:10px 14px; }
   .cd-q .ccq-label { margin:0 0 6px; }
   .cd-q li { font-size:1.05rem; line-height:1.6; }
+  .tr-tabs { display:flex; gap:10px; margin:6px 0 12px; flex-wrap:wrap; }
+  .tr-tab { font:inherit; font-weight:800; font-size:1.1rem; padding:8px 20px; border:2px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); cursor:pointer; }
+  .tr-tab.on { background:var(--ink); color:var(--yellow); }
+  .tr-panel { display:none; max-width:1100px; }
+  .tr-panel.on { display:block; }
+  .tr-panel .audio-box { max-width:520px; margin-bottom:10px; }
+  .tr-text { background:#fff; border:2px solid var(--ink); border-radius:16px; padding:12px 20px; }
+  .tr-line { font-size:1.1rem; line-height:1.55; margin:6px 0; }
+  .tr-who { font-weight:800; margin-right:6px; }
+  .tr-int { color:#555; }
+
+  .cd-grid3 { grid-template-columns:repeat(3,1fr); gap:18px; max-width:1300px; }
+  .cd-third { --ac:#E0A800; --tint:#FFF1B8; }
+  .cd-grid3 .cd-head h3 { font-size:1.3rem; } .cd-grid3 .cd-chip { font-size:1.05rem; }
+  .cd-grid3 .cd-open-hint { padding:3px 10px; font-size:.9rem; }
 
 
   /* speaking interview cards */
@@ -765,6 +782,16 @@
   </div></div>
 </div>
 
+<div class="slide" id="s-audio-transcripts">
+  <div class="banner banner-listening">🎧 Audio &amp; Transcripts</div>
+  <div class="slide-main"><div class="content">
+    <h2>Are you a risk-taker? &mdash; listen and read</h2>
+    <p class="inst-light">Listen to each person again and read along with the transcript.</p>
+    <div class="tr-tabs"><button class="tr-tab on" onclick="trPick(this,0)">1 &middot; Holly</button><button class="tr-tab" onclick="trPick(this,1)">2 &middot; Natalie</button><button class="tr-tab" onclick="trPick(this,2)">3 &middot; Tom</button><button class="tr-tab" onclick="trPick(this,3)">4 &middot; Jeanie</button></div>
+    <div class="tr-panel on"><div class="audio-box"><audio controls src="AEF3e_Level_4_SB_4.08-1.mp3"></audio></div><div class="tr-text"><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Are you a risk-taker?</p><p class="tr-line"><span class="tr-who">Holly</span> Generally, definitely not, and I think that started early in life when I was little. I hated getting hurt, so I thought, If I don’t take any risks, I won’t get hurt, and so I think even to this day I’m not really a risk-taker.</p><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Can you give me an example of a risk you have taken?</p><p class="tr-line"><span class="tr-who">Holly</span> Well, as I said, I don’t usually take risks, for example, I hate flying. I only fly if there’s no alternative, and I drive safely, carefully, because I don’t want to put myself or my family in any danger. But once, someone persuaded me to try scuba-diving. I was very worried in the beginning, until I knew what I was doing. My mom was absolutely horrified that I was going to try it, so maybe it’s a personality thing. In my family, my children are the same way, but anyway, in the end I was pretty happy I tried scuba-diving; it’s one of the best things I’ve ever done! That’s so interesting, isn’t it? So even for me, I can see that sometimes taking a risk has a positive outcome.</p></div></div><div class="tr-panel"><div class="audio-box"><audio controls src="AEF3e_Level_4_SB_4.08-2.mp3"></audio></div><div class="tr-text"><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Are you a risk-taker?</p><p class="tr-line"><span class="tr-who">Natalie</span> I’d say that, on the whole, that I am, yes.</p><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Can you give me an example of a risk you’ve taken?</p><p class="tr-line"><span class="tr-who">Natalie</span> Well, something I do a lot is buy things on eBay. And there, you’re buying something you, you’ve never seen. You’re relying on what the seller says about it, but you’re going to calculate the risk based on their description, and how much you’re paying, so if it only costs $10.00, it’s not a great risk, however, if it’s an expensive item, you might lose some money. But I guess that’s something that most people take a risk on now.</p></div></div><div class="tr-panel"><div class="audio-box"><audio controls src="AEF3e_Level_4_SB_4.08-3.mp3"></audio></div><div class="tr-text"><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Are you a risk-taker?</p><p class="tr-line"><span class="tr-who">Tom</span> I am in some ways – I mean, I’ve done some things that were physically dangerous – but when it comes to things like money, then I think I’m much more conservative.</p><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Can you give me an example of a risk you’ve taken?</p><p class="tr-line"><span class="tr-who">Tom</span> Well, when I finished college, my mom and dad just wanted me to apply for a normal kind of job, like, working for a company, but I decided that I wanted a little more fun while I was that age, so I decided to spend some time working as a restaurant manager, and I worked at lots of different food and drinks festivals all over the world. I knew it would affect my résumé because employers are always asking you questions about why you chose to do that, how was that useful to you, and just saying it seemed like a fun idea isn’t a very good answer. After two or three years, I realized that it was going to be pretty hard for me to keep on doing the job past the age of about 30. But now I’m glad I did it, and actually maybe it gave me what they call soft skills, like being flexible and dealing with people, which are really useful in my job now – I work in sales in a computer software company – so yeah, I think the risk was worth it in the end.</p></div></div><div class="tr-panel"><div class="audio-box"><audio controls src="AEF3e_Level_4_SB_4.08-4.mp3"></audio></div><div class="tr-text"><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> Are you a risk-taker?</p><p class="tr-line"><span class="tr-who">Jeanie</span> Um, not really, no, I don’t think I am. Though once I took a really big risk.</p><p class="tr-line tr-int"><span class="tr-who">Interviewer</span> What was it?</p><p class="tr-line"><span class="tr-who">Jeanie</span> When I graduated from college, I went right into a really well-paid job, um, and after about two years, I was doing really well and enjoying it a lot. And then, through some friends, I met this guy, Marco, and we fell in love immediately. I know people think love at first sight doesn’t really happen, but it did. Anyway, um, he was – is – a scientist, a marine biologist, um, and, um, after we’d been going out for maybe two months or so, he was offered a job working in Australia, and he said, “Come with me.” I did think about it for a little bit, but not much, and I left my well-paid job to follow a man I’d known less than three months to the other side of the world. My parents were horrified. I was horrified myself, actually. But I married him, and we are still together. So it was definitely worth it, but on the other hand, um, I haven’t really had a career as such, and if I hadn’t gone with him then, maybe I would have had a different kind of life. Who knows?</p></div></div>
+  </div></div>
+</div>
+
 <!-- ============ SPEAKING: ARE YOU A RISK-TAKER? ============ -->
 <div class="slide" id="s-speak1">
   <div class="banner banner-speaking">💬 Speaking</div>
@@ -859,30 +886,34 @@
   <div class="slide-main"><div class="content">
     <h2>Future time clauses</h2>
     <p class="inst-light">Study how future time clauses are formed and used.</p>
-    <div class="gram-box">
-      <p><i>I'll be ready <span class="hl">as soon as</span> I've had a cup of coffee.</i></p>
-      <p><i>Text me <span class="hl">when</span> your train's coming into the station.</i></p>
-      <p><i>I'm not going to buy the new model <span class="hl">until</span> the price has gone down a little.</i></p>
-      <p><i>I'm not going to work overtime this weekend <span class="hl">unless</span> I get paid for it.</i></p>
-      <p><i>Take your umbrella <span class="hl">in case</span> it's raining when you leave work.</i></p>
-      <ul>
-        <li>Future time clauses are similar to the <i>if</i>-clause in first conditional sentences, but instead of <i>if</i>, we use expressions like <span class="hl">as soon as, when, until, unless, before, after,</span> and <span class="hl">in case</span> followed by a present (not future) tense.</li>
-        <li>This can be any present form, e.g., simple present, present continuous, present perfect. We can use any future form or imperative in the other clause.</li>
-      </ul>
-    </div>
-    <div class="gram-mistake">
-      <b>⚠️ Typical mistakes</b> — a future tense can never be used after <i>if, when, as soon as, until, unless, before, after,</i> or <i>in case</i>.
-      <p style="margin:8px 0 0;">I'll be ready as soon as <s>I'll have had</s> a shower. → I'll be ready as soon as I've had a shower.</p>
-      <p style="margin:4px 0 0;">We'll probably be watching the game when <s>you'll arrive</s>. → …when you arrive.</p>
-    </div>
-    <div class="gram-box" style="border-left-color:#A8571E;">
-      <h3 style="color:#A8571E;">in case</h3>
-      <p>We use <i>in case</i> when we do something in order to be ready for future situations/problems. Compare <i>if</i> and <i>in case</i>:</p>
-      <ul>
-        <li><i>I'll take an umbrella <span class="hl">if</span> it's raining.</i> = I'll only take an umbrella if it's raining.</li>
-        <li><i>I'll take an umbrella <span class="hl">in case</span> it rains.</i> = I'll take an umbrella anyway because it might rain.</li>
-      </ul>
-      <p style="margin-top:8px;"><i>In case</i> can also be used in the past (<i>I took a jacket in case it got cold later</i>), and — unlike the other expressions — it cannot be used at the beginning of a sentence.</p>
+    <div class="cd-grid cd-grid3">
+      <div class="cd-card cd-zero">
+        <div class="cd-head" onclick="this.parentElement.classList.toggle('open')"><span class="cd-num">1</span><h3>Time clauses</h3><span class="cd-open-hint">Tap to open</span></div><div class="cd-formula"><span class="cd-chip if">time word + present</span><span class="cd-arrow">&rarr;</span><span class="cd-chip res">future</span></div>
+        <div class="cd-body">
+          
+          <p class="cd-ex">I'll be ready <span class="ifc">as soon as</span> I've had a cup of coffee.</p><p class="cd-ex">Text me <span class="ifc">when</span> your train's coming into the station.</p><p class="cd-ex">I'm not going to buy the new model <span class="ifc">until</span> the price has gone down a little.</p><p class="cd-ex">I'm not going to work overtime this weekend <span class="ifc">unless</span> I get paid for it.</p><p class="cd-ex">Take your umbrella <span class="ifc">in case</span> it's raining when you leave work.</p>
+          <p class="cd-note">After the time word: a <b>present</b> form.<br>Other clause: a future form or an imperative.</p>
+        </div>
+      </div>
+      <div class="cd-card cd-first">
+        <div class="cd-head" onclick="this.parentElement.classList.toggle('open')"><span class="cd-num">!</span><h3>Typical mistake</h3><span class="cd-open-hint">Tap to open</span></div><div class="cd-formula"><span class="cd-chip if">time word + will</span><span class="cd-arrow">&rarr;</span><span class="cd-chip res">&#10005;</span></div>
+        <div class="cd-body">
+          <div class="cd-visual"><span class="big">⚠️</span> A future tense is never used after the time word.</div>
+          <p class="cd-ex">I'll be ready as soon as <s>I'll have had</s> a shower.</p>
+          <p class="cd-ex">&rarr; I'll be ready as soon as <b>I've had</b> a shower.</p>
+          <p class="cd-ex" style="margin-top:14px;">We'll probably be watching the game when <s>you'll arrive</s>.</p>
+          <p class="cd-ex">&rarr; &hellip;when <b>you arrive</b>.</p>
+        </div>
+      </div>
+      <div class="cd-card cd-third">
+        <div class="cd-head" onclick="this.parentElement.classList.toggle('open')"><span class="cd-num">&#9730;</span><h3>in case</h3><span class="cd-open-hint">Tap to open</span></div><div class="cd-formula"><span class="cd-chip if">in case + present</span><span class="cd-arrow">&rarr;</span><span class="cd-chip res">just in case</span></div>
+        <div class="cd-body">
+          <div class="cd-visual"><span class="big">☂️</span> Ready for a future problem</div>
+          <p class="cd-ex">I'll take an umbrella <span class="ifc">if</span> it's raining.<br><span class="cd-note">Only if it's raining.</span></p>
+          <p class="cd-ex">I'll take an umbrella <span class="ifc">in case</span> it rains.<br><span class="cd-note">Anyway &mdash; it might rain.</span></p>
+          <p class="cd-note">Also used in the past: <i>I took a jacket in case it got cold later.</i><br>Unlike the other expressions, <i>in case</i> cannot start a sentence.</p>
+        </div>
+      </div>
     </div>
   </div></div>
 </div>
@@ -1309,6 +1340,7 @@
   </div></div>
 </div>
 
+
 </div><!-- END #deck -->
 
 <div id="nav">
@@ -1323,8 +1355,9 @@
 
 <script>
 /* ===================== SLIDE NAV DATA ===================== */
-var slideIds = ["s1", "s-leadin", "s-listen1", "s-listen2", "s-listen2b", "s-speak1", "s-gram-meaning", "s-gram-ex0", "s-gram-future", "s-gram-ex1", "s-gram-ex2", "s-gram-ex2b", "s-gram-ex3", "s-gram-ex4", "s-gram-ex5", "s-read1", "s-read2", "s-read2b", "hw-cover", "hw-gr1-slide", "hw-gr2-slide", "hw-gr3-slide", "hw-gr4-slide", "hw-vocab-slide", "hw-write-slide"];
-var slideLabels = ["Cover", "Warm-Up – The Man in the Lawn Chair", "Listening – Score the Risks", "Listening – Are You a Risk-Taker?", "Listening – Who Said It?", "Speaking – Risk Bingo", "Grammar – Zero & First Conditionals", "Grammar – Zero or First?", "Grammar – Future Time Clauses", "Grammar – Match the Sentence Halves", "Grammar – Look More Closely at the Form", "Grammar – Possible or Always?", "Grammar – Circle the Correct Form", "Grammar – Complete with a Time Expression", "Grammar – Finish the Sentences", "Reading – Label the Photos", "Reading – Read and Explain", "Reading – Find the Reasons", "Homework Cover", "HW1 – Zero & First Conditionals", "HW2 – Correct Form", "HW3 – Rewrite with a Time Expression", "HW4 – About You: Time Clauses", "HW5 – Words from the Article", "HW6 – Would You Try an Extreme Sport?"];
+function trPick(b,i){var s=b.closest(".content");s.querySelectorAll(".tr-tab").forEach(function(x,n){x.classList.toggle("on",n==i)});s.querySelectorAll(".tr-panel").forEach(function(x,n){x.classList.toggle("on",n==i);if(n!=i){var a=x.querySelector("audio");if(a)a.pause();}});}
+var slideIds = ["s1", "s-leadin", "s-listen1", "s-listen2", "s-listen2b", "s-audio-transcripts", "s-speak1", "s-gram-meaning", "s-gram-ex0", "s-gram-future", "s-gram-ex1", "s-gram-ex2", "s-gram-ex2b", "s-gram-ex3", "s-gram-ex4", "s-gram-ex5", "s-read1", "s-read2", "s-read2b", "hw-cover", "hw-gr1-slide", "hw-gr2-slide", "hw-gr3-slide", "hw-gr4-slide", "hw-vocab-slide", "hw-write-slide"];
+var slideLabels = ["Cover", "Warm-Up – The Man in the Lawn Chair", "Listening – Score the Risks", "Listening – Are You a Risk-Taker?", "Listening – Who Said It?", "Listening – Audio & Transcripts", "Speaking – Risk Bingo", "Grammar – Zero & First Conditionals", "Grammar – Zero or First?", "Grammar – Future Time Clauses", "Grammar – Match the Sentence Halves", "Grammar – Look More Closely at the Form", "Grammar – Possible or Always?", "Grammar – Circle the Correct Form", "Grammar – Complete with a Time Expression", "Grammar – Finish the Sentences", "Reading – Label the Photos", "Reading – Read and Explain", "Reading – Find the Reasons", "Homework Cover", "HW1 – Zero & First Conditionals", "HW2 – Correct Form", "HW3 – Rewrite with a Time Expression", "HW4 – About You: Time Clauses", "HW5 – Words from the Article", "HW6 – Would You Try an Extreme Sport?"];
 
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
