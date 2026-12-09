@@ -1199,6 +1199,15 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 .circ-opt.dim{color:#9AA7A4 !important;border-color:#D3DBD9 !important;background:transparent !important;box-shadow:none !important;text-decoration:line-through;font-weight:500 !important;opacity:.8;}
 .syl .circ-opt.dim{text-decoration:none;}
 </style>
+<style id="clock-css">
+.g-clock{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;max-width:1180px;background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;padding:16px 26px;margin:8px 0 10px;}
+.gc-ring{width:132px;height:132px;border-radius:50%;border:8px solid #C5D6D2;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--navy);transition:border-color .3s;}
+.g-clock.run .gc-ring{border-color:#C8871A;} .g-clock.low .gc-ring{border-color:#C4614A;color:#C4614A;}
+.gc-round{font-size:1.05rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2F6F73;}
+.gc-task{font-family:var(--serif);font-size:2rem;line-height:1.3;color:var(--navy);margin-top:4px;min-height:2.6em;}
+.gc-end{display:none;font-size:2rem;font-weight:700;color:#1A7A4A;}
+</style>
+
 <style id="games-css">
 .g-card{background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 22px;max-width:640px;margin:4px auto 8px;}
 .g-card .g-e{font-size:2.8rem;line-height:1.1;}
@@ -1353,7 +1362,7 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
   <div class="banner banner-vocab"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.2"/></svg><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span>Vocabulary</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></div>
   <div class="slide-main"><div class="content">
     <h2>Help phrases</h2>
-    <p class="instruction">These phrases help you in our online lessons.<br>Say each phrase with me.</p>
+    <p class="instruction">These phrases help you in our online lessons.<br>Say each phrase out loud.</p>
     
     <div class="fgrid" style="grid-template-columns:repeat(2,1fr);"><button class="fcard" onclick="this.classList.toggle('open')"><span class="fe">🔁</span><span class="fw" style="font-size:1.6rem;">One more time, please.</span></button><button class="fcard" onclick="this.classList.toggle('open')"><span class="fe">🐢</span><span class="fw" style="font-size:1.6rem;">Slowly, please.</span></button><button class="fcard" onclick="this.classList.toggle('open')"><span class="fe">😕</span><span class="fw" style="font-size:1.6rem;">I don't understand.</span></button><button class="fcard" onclick="this.classList.toggle('open')"><span class="fe">🔇</span><span class="fw" style="font-size:1.6rem;">I can't hear you. / I can't hear it.</span></button><button class="fcard" onclick="this.classList.toggle('open')"><span class="fe">💬</span><span class="fw" style="font-size:1.6rem;">How do you say ___ in English?</span></button><button class="fcard" onclick="this.classList.toggle('open')"><span class="fe">❓</span><span class="fw" style="font-size:1.6rem;">What does ___ mean?</span></button></div>
     <div class="gram-note" style="font-size:1.25rem;margin-top:14px;">⭐ You can use these phrases in <b>every</b> lesson.<br>Say them when you need help!</div>
@@ -1380,10 +1389,10 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
   <div class="banner banner-vocab"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.2"/></svg><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span>Vocabulary</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></div>
   <div class="slide-main"><div class="content">
     <h2>The alphabet</h2>
-    <p class="instruction">Say each letter with me.</p>
+    <p class="instruction">Say each letter out loud.</p>
     
     <div class="alpha" style="grid-template-columns:repeat(13,1fr);"><button onclick="this.classList.toggle('done')">A</button><button onclick="this.classList.toggle('done')">B</button><button onclick="this.classList.toggle('done')">C</button><button onclick="this.classList.toggle('done')">D</button><button onclick="this.classList.toggle('done')">E</button><button onclick="this.classList.toggle('done')">F</button><button onclick="this.classList.toggle('done')">G</button><button onclick="this.classList.toggle('done')">H</button><button onclick="this.classList.toggle('done')">I</button><button onclick="this.classList.toggle('done')">J</button><button onclick="this.classList.toggle('done')">K</button><button onclick="this.classList.toggle('done')">L</button><button onclick="this.classList.toggle('done')">M</button><button onclick="this.classList.toggle('done')">N</button><button onclick="this.classList.toggle('done')">O</button><button onclick="this.classList.toggle('done')">P</button><button onclick="this.classList.toggle('done')">Q</button><button onclick="this.classList.toggle('done')">R</button><button onclick="this.classList.toggle('done')">S</button><button onclick="this.classList.toggle('done')">T</button><button onclick="this.classList.toggle('done')">U</button><button onclick="this.classList.toggle('done')">V</button><button onclick="this.classList.toggle('done')">W</button><button onclick="this.classList.toggle('done')">X</button><button onclick="this.classList.toggle('done')">Y</button><button onclick="this.classList.toggle('done')">Z</button></div>
-    <div class="gram-note" style="font-size:1.25rem;margin-top:14px;">Say the alphabet with me.<br>Then say your favorite letters!</div>
+    <div class="gram-note" style="font-size:1.25rem;margin-top:14px;">Say the alphabet.<br>Then say your favorite letters!</div>
   </div></div>
 </div>
 
@@ -1391,7 +1400,7 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
   <div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span>Speaking</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></div>
   <div class="slide-main"><div class="content">
     <h2>Spell your name</h2>
-    <p class="instruction">How do you spell your name?<br>Spell it with me.</p>
+    <p class="instruction">How do you spell your name?<br>Spell it out loud.</p>
     
     <div class="bld"><div class="bld-out" style="font-size:1.6rem;">How do you spell your name? </div>
       <p style="font-size:1.4rem;margin:0 0 8px;">My name: <input id="sp-in" class="ans-input" style="width:240px;" aria-label="your name" oninput="spellShow(this.value)"></p>
@@ -1419,13 +1428,21 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
   </div></div>
 </div>
 
+<div class="slide" id="s-fin">
+<div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
+<div class="slide-main"><div class="content">
+<h2>Final challenge</h2>
+<p class="instruction">Beat the clock.<br>Say as much as you can in 40 seconds.</p><div class="g-clock" id="gc-fin0"><div class="gc-ring"><span class="gc-time">40</span></div><div><div class="gc-round"></div><div class="gc-task"></div></div></div><div class="btn-row"><button class="btn-check" onclick="clockStart('fin0')">&#9654; Start</button><button class="btn-check" onclick="clockNext('fin0')">Next round</button><button class="btn-reset" onclick="clockReset('fin0')">Reset</button></div><script>(window.CLOCKS=window.CLOCKS||{})["fin0"]={secs:40,list:["Say hello. Say your name.", "Spell your name for me.", "Ask me for help. Use a help phrase.", "Say five letters of the alphabet."]};</script>
+</div></div>
+</div>
+
 <div class="slide" id="hw-cover"><div class="cv-top"><div class="cv-kicker"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div><div class="cv-brand">Conversational English &middot; with teacher Nanda</div><div class="cv-title">Hello,<br><em>English!</em></div><div class="cv-rule"></div><div class="cv-sub">Homework</div></div><svg class="cv-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1180" cy="200" r="64" fill="#EBC27F" opacity=".9"/><polygon points="0,400 0,278 80,276 160,270 240,266 320,264 400,264 480,265 560,263 640,257 720,248 800,241 880,239 960,243 1040,251 1120,260 1200,266 1280,267 1360,266 1440,265 1520,267 1600,271 1680,276 1600,400" fill="#D3E2E0" opacity="1"/><polygon points="0,400 0,300 80,301 160,300 240,295 320,289 400,284 480,283 560,287 640,294 720,303 800,308 880,310 960,308 1040,306 1120,306 1200,308 1280,311 1360,311 1440,307 1520,300 1600,291 1680,285 1600,400" fill="#A9CBC7" opacity="1"/><polygon points="0,400 0,323 80,322 160,325 240,332 320,339 400,344 480,346 560,344 640,341 720,340 800,340 880,342 960,342 1040,339 1120,333 1200,326 1280,321 1360,321 1440,324 1520,329 1600,334 1680,336 1600,400" fill="#72A5A2" opacity="1"/><polygon points="0,400 0,379 80,380 160,378 240,375 320,373 400,372 480,373 560,373 640,371 720,367 800,362 880,359 960,358 1040,361 1120,366 1200,371 1280,374 1360,374 1440,373 1520,373 1600,375 1680,378 1600,400" fill="#3F7A7C" opacity="1"/></svg></div>
 <div class="slide" id="hw-1">
 <div class="banner banner-hw"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span>Homework</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></div>
 <div class="slide-main"><div class="content">
 <h2>HW1 — What do you do?</h2>
 <p class="instruction">Read the situation.<br/>Choose the right classroom command.</p>
-<div id="xhw1"><div class="fixed-two-col"><div><div class="ex-row"><span class="example-badge">1</span><b>A video starts on the screen.</b><br/><span style="margin-left:34px;display:inline-block;margin-top:6px;"><span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">Watch.</span></span></div><div class="ex-row"><span class="circ-num">2</span><b>Your teacher plays an audio.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Listen." data-group="hw1-2" onclick="circPick(this)">Listen.</button><button class="circ-opt" data-correct="Listen." data-group="hw1-2" onclick="circPick(this)">Watch.</button><button class="circ-opt" data-correct="Listen." data-group="hw1-2" onclick="circPick(this)">Say it again.</button></span></div><div class="ex-row"><span class="circ-num">3</span><b>There is a new word on the page.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Read." data-group="hw1-3" onclick="circPick(this)">Say it again.</button><button class="circ-opt" data-correct="Read." data-group="hw1-3" onclick="circPick(this)">Write.</button><button class="circ-opt" data-correct="Read." data-group="hw1-3" onclick="circPick(this)">Read.</button></span></div></div><div><div class="ex-row"><span class="circ-num">4</span><b>You need a pencil and a piece of paper.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Write." data-group="hw1-4" onclick="circPick(this)">Listen.</button><button class="circ-opt" data-correct="Write." data-group="hw1-4" onclick="circPick(this)">Write.</button><button class="circ-opt" data-correct="Write." data-group="hw1-4" onclick="circPick(this)">Watch.</button></span></div><div class="ex-row"><span class="circ-num">5</span><b>Your teacher circles something in the slides.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Look at the screen." data-group="hw1-5" onclick="circPick(this)">Read.</button><button class="circ-opt" data-correct="Look at the screen." data-group="hw1-5" onclick="circPick(this)">Say it again.</button><button class="circ-opt" data-correct="Look at the screen." data-group="hw1-5" onclick="circPick(this)">Look at the screen.</button></span></div><div class="ex-row"><span class="circ-num">6</span><b>Your teacher says a word. You say it too.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Say it again." data-group="hw1-6" onclick="circPick(this)">Say it again.</button><button class="circ-opt" data-correct="Say it again." data-group="hw1-6" onclick="circPick(this)">Read.</button><button class="circ-opt" data-correct="Say it again." data-group="hw1-6" onclick="circPick(this)">Listen.</button></span></div></div></div></div>
+<div id="xhw1"><div class="fixed-two-col"><div><div class="ex-row"><span class="example-badge">1</span><b>A video starts on the screen.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt dim" style="pointer-events:none">Listen.</button><button class="circ-opt correct" style="pointer-events:none">Watch.</button><button class="circ-opt dim" style="pointer-events:none">Say it again.</button></span></div><div class="ex-row"><span class="circ-num">2</span><b>Your teacher plays an audio.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Listen." data-group="hw1-2" onclick="circPick(this)">Listen.</button><button class="circ-opt" data-correct="Listen." data-group="hw1-2" onclick="circPick(this)">Watch.</button><button class="circ-opt" data-correct="Listen." data-group="hw1-2" onclick="circPick(this)">Say it again.</button></span></div><div class="ex-row"><span class="circ-num">3</span><b>There is a new word on the page.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Read." data-group="hw1-3" onclick="circPick(this)">Say it again.</button><button class="circ-opt" data-correct="Read." data-group="hw1-3" onclick="circPick(this)">Write.</button><button class="circ-opt" data-correct="Read." data-group="hw1-3" onclick="circPick(this)">Read.</button></span></div></div><div><div class="ex-row"><span class="circ-num">4</span><b>You need a pencil and a piece of paper.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Write." data-group="hw1-4" onclick="circPick(this)">Listen.</button><button class="circ-opt" data-correct="Write." data-group="hw1-4" onclick="circPick(this)">Write.</button><button class="circ-opt" data-correct="Write." data-group="hw1-4" onclick="circPick(this)">Watch.</button></span></div><div class="ex-row"><span class="circ-num">5</span><b>Your teacher circles something in the slides.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Look at the screen." data-group="hw1-5" onclick="circPick(this)">Read.</button><button class="circ-opt" data-correct="Look at the screen." data-group="hw1-5" onclick="circPick(this)">Say it again.</button><button class="circ-opt" data-correct="Look at the screen." data-group="hw1-5" onclick="circPick(this)">Look at the screen.</button></span></div><div class="ex-row"><span class="circ-num">6</span><b>Your teacher says a word. You say it too.</b><br/><span class="syl" style="margin-left:34px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;"><button class="circ-opt" data-correct="Say it again." data-group="hw1-6" onclick="circPick(this)">Say it again.</button><button class="circ-opt" data-correct="Say it again." data-group="hw1-6" onclick="circPick(this)">Read.</button><button class="circ-opt" data-correct="Say it again." data-group="hw1-6" onclick="circPick(this)">Listen.</button></span></div></div></div></div>
 <div class="btn-row check-dock"><button class="btn-check" onclick="checkCircSlide('xhw1')">Check Answers</button><button class="btn-reset" onclick="resetCircSlide('xhw1')">Reset</button></div>
 </div></div>
 </div>
@@ -1442,7 +1459,7 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 <div class="slide-main"><div class="content">
 <h2>HW3 — The alphabet</h2>
 <p class="instruction">Read the letters.<br/>Write the word.</p>
-<div id="xhw3"><div class="fixed-two-col"><div><div class="ex-row"><span class="example-badge">1</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">H-E-L-L-O</span> → <span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">hello</span></div><div class="ex-row"><span class="circ-num">2</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">E-N-G-L-I-S-H</span> → <input aria-label="word 2" class="ans-input" data-ans="English" style="width:170px"/></div><div class="ex-row"><span class="circ-num">3</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">S-L-O-W-L-Y</span> → <input aria-label="word 3" class="ans-input" data-ans="slowly" style="width:170px"/></div></div><div><div class="ex-row"><span class="circ-num">4</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">T-E-A-C-H-E-R</span> → <input aria-label="word 4" class="ans-input" data-ans="teacher" style="width:170px"/></div><div class="ex-row"><span class="circ-num">5</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">S-C-R-E-E-N</span> → <input aria-label="word 5" class="ans-input" data-ans="screen" style="width:170px"/></div><div class="ex-row"><span class="circ-num">6</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">W-A-T-C-H</span> → <input aria-label="word 6" class="ans-input" data-ans="watch" style="width:170px"/></div></div></div></div>
+<div id="xhw3"><div class="fixed-two-col"><div><div class="ex-row"><span class="example-badge">1</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">H-E-L-L-O</span> → <span class="ex-filled" style="width:170px">hello</span></div><div class="ex-row"><span class="circ-num">2</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">E-N-G-L-I-S-H</span> → <input aria-label="word 2" class="ans-input" data-ans="English" style="width:170px"/></div><div class="ex-row"><span class="circ-num">3</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">S-L-O-W-L-Y</span> → <input aria-label="word 3" class="ans-input" data-ans="slowly" style="width:170px"/></div></div><div><div class="ex-row"><span class="circ-num">4</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">T-E-A-C-H-E-R</span> → <input aria-label="word 4" class="ans-input" data-ans="teacher" style="width:170px"/></div><div class="ex-row"><span class="circ-num">5</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">S-C-R-E-E-N</span> → <input aria-label="word 5" class="ans-input" data-ans="screen" style="width:170px"/></div><div class="ex-row"><span class="circ-num">6</span><span style="font-family:Fredoka,sans-serif;font-weight:600;letter-spacing:.12em;color:var(--navy);">W-A-T-C-H</span> → <input aria-label="word 6" class="ans-input" data-ans="watch" style="width:170px"/></div></div></div></div>
 <div class="btn-row check-dock"><button class="btn-check" onclick="checkSlide('xhw3')">Check Answers</button><button class="btn-reset" onclick="resetSlide('xhw3')">Reset</button></div>
 <div class="gram-note">Now spell your name and your city out loud.<br/>Say each letter!</div>
 </div></div>
@@ -1472,8 +1489,8 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 
 <script>
 /* ===================== SLIDE NAV DATA ===================== */
-var slideIds = ["s1", "s-name", "s-map", "s-cl1", "s-cl2", "s-help", "s-help2", "s-g-dice", "s-alpha", "s-spell", "s-g-word", "s-why", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-ai"];
-var slideLabels = ["Cover", "Hello - My name is", "How we learn together", "Classroom language", "Match it!", "Help phrases", "Which phrase?", "Speaking game - Rescue dice", "The alphabet", "Spell your name", "Speaking game - Mystery word", "Why English?", "Homework Cover", "HW1 - What do you do?", "HW2 - Help phrases in order", "HW3 - Letters to words", "HW4 - Practice with AI"];
+var slideIds = ["s1", "s-name", "s-map", "s-cl1", "s-cl2", "s-help", "s-help2", "s-g-dice", "s-alpha", "s-spell", "s-g-word", "s-why", "s-fin", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-ai"];
+var slideLabels = ["Cover", "Hello - My name is", "How we learn together", "Classroom language", "Match it!", "Help phrases", "Which phrase?", "Speaking game - Rescue dice", "The alphabet", "Spell your name", "Speaking game - Mystery word", "Why English?", "Final challenge - Beat the clock", "Homework Cover", "HW1 - What do you do?", "HW2 - Help phrases in order", "HW3 - Letters to words", "HW4 - Practice with AI"];
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
 var notesStoreKey = 'aefNotes::' + document.title;
@@ -2187,6 +2204,64 @@ function copyPrompt(btn){var t=document.getElementById('aiPrompt').textContent;
  function done(){btn.textContent='Copied! \u2713';setTimeout(function(){btn.textContent='Copy the message';},1800);}
  function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb);}else{fb();}}
+</script>
+<script id="dlg-align-js">
+(function(){document.querySelectorAll('.dlg').forEach(function(d){var seen=[];d.querySelectorAll('.dline').forEach(function(l){var s=l.querySelector('.sp');if(!s)return;var n=s.textContent.trim();if(seen.indexOf(n)<0)seen.push(n);if(seen.indexOf(n)%2===1)l.classList.add('dl-b');});});})();
+</script>
+<style id="dlg-align-css">
+.dlg{display:grid !important;grid-template-columns:max-content 1fr;column-gap:14px;row-gap:8px;align-items:baseline;}
+.dlg>*:not(.dline){grid-column:1/-1;}
+.dlg .dline{display:contents !important;}
+.dlg .dline>.sp{display:block !important;min-width:0 !important;width:auto !important;}
+
+.dlg .dline>.tx{display:block;min-width:0;}
+</style>
+<script id="clock-js">
+var CLOCKS=window.CLOCKS=window.CLOCKS||{};var CLK={};
+function clockSet(id,i){var b=document.getElementById('gc-'+id),L=CLOCKS[id];var s=CLK[id]=CLK[id]||{};clearInterval(s.t);s.i=i;b.classList.remove('run','low');
+ if(i>=L.list.length){b.querySelector('.gc-round').textContent='Well done!';b.querySelector('.gc-task').textContent='🎉 You finished the challenge.';b.querySelector('.gc-time').textContent='★';return;}
+ b.querySelector('.gc-round').textContent='Round '+(i+1)+' of '+L.list.length;b.querySelector('.gc-task').textContent=L.list[i];b.querySelector('.gc-time').textContent=L.secs;}
+function clockStart(id){var L=CLOCKS[id],s=CLK[id]=CLK[id]||{i:0};if(s.i==null)s.i=0;if(s.i>=L.list.length)return;clearInterval(s.t);var b=document.getElementById('gc-'+id),left=L.secs;b.classList.add('run');b.classList.remove('low');b.querySelector('.gc-time').textContent=left;
+ s.t=setInterval(function(){left--;b.querySelector('.gc-time').textContent=left;if(left<=10)b.classList.add('low');if(left<=0){clearInterval(s.t);b.querySelector('.gc-time').textContent='⏰';}},1000);}
+function clockNext(id){var s=CLK[id]=CLK[id]||{i:0};clockSet(id,(s.i||0)+1);}
+function clockReset(id){clockSet(id,0);}
+(function(){for(var id in CLOCKS)clockSet(id,0);})();
+</script>
+<style id="phrases-css">
+.g-card{display:grid !important;grid-template-columns:auto 1fr;column-gap:22px;row-gap:0;align-items:center;text-align:left !important;min-height:0 !important;width:fit-content;min-width:420px;max-width:640px;margin:6px auto 10px !important;padding:12px 30px !important;}
+.g-card .g-e{grid-row:1/3;font-size:2.4rem !important;}
+.g-card .g-t{font-size:2.1rem !important;margin:0 !important;}
+.g-card .g-x{font-size:1.3rem !important;min-height:0 !important;}
+.sticky-bank .wb-bank.typed{display:inline-flex !important;flex-wrap:wrap;width:auto !important;max-width:100%;}
+.ph-wrap{position:absolute;right:26px;bottom:78px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;}
+.ph-btn{font:inherit;font-size:1.02rem;font-weight:700;color:#2F6F73;background:#fff;border:1.5px solid #2F6F73;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(18,52,59,.12);}
+.ph-btn:hover{background:#EAF3F1;}
+.ph-bubble{display:none;position:relative;background:#FFF8E6;border:1.5px solid #E3CF9A;border-radius:18px;padding:12px 20px 12px;margin-bottom:12px;min-width:270px;max-width:400px;box-shadow:0 6px 18px rgba(18,52,59,.16);}
+.ph-wrap.open .ph-bubble{display:block;}
+.ph-bubble:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#FFF8E6;border-right:1.5px solid #E3CF9A;border-bottom:1.5px solid #E3CF9A;transform:rotate(45deg);}
+.ph-title{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9A7A2E;margin-bottom:6px;}
+.ph-line{font-size:1.2rem;line-height:1.45;color:#12343B;font-weight:600;padding-left:16px;position:relative;}
+.ph-line:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#E0B94A;}
+</style>
+<script id="phrases-data">var PH_DEFAULT=["One more time, please.", "Slowly, please.", "I don’t understand.", "I can’t hear you.", "How do you say ___ in English?"],PH_BY_ID={};</script>
+<script id="phrases-js">
+(function(){var D=window.PH_DEFAULT||[],M=window.PH_BY_ID||{};
+document.querySelectorAll('.slide').forEach(function(s){if(!s.querySelector('.banner-speaking')||s.id==='s-5b')return;var l=M[s.id]||D;if(!l.length||s.querySelector('.ph-wrap'))return;
+var w=document.createElement('div');w.className='ph-wrap';
+w.innerHTML='<div class="ph-bubble"><div class="ph-title">Useful phrases</div>'+l.map(function(t){return '<div class="ph-line">'+t+'</div>';}).join('')+'</div><button class="ph-btn" type="button" onclick="this.parentNode.classList.toggle(\'open\')">\ud83d\udcac Useful phrases</button>';
+s.appendChild(w);});})();
+
+(function(){function fix(row){var w=document.createTreeWalker(row,NodeFilter.SHOW_TEXT),n,A=null,B=null,Bn=null;
+ while(n=w.nextNode()){var t=n.textContent.trim();if(!t)continue;if(A===null&&/^A(\s|$)/.test(t)){A=n;}else if(A!==null&&Bn===null&&/^B(\s|$)/.test(t)){Bn=n;}}
+ if(!A||!Bn)return;function left(nd){var r=document.createRange();r.setStart(nd,nd.textContent.search(/\S/));r.setEnd(nd,nd.textContent.search(/\S/)+1);return r.getBoundingClientRect().left;}
+ var k=(row.offsetWidth?row.getBoundingClientRect().width/row.offsetWidth:1)||1;var dx=left(A)-left(Bn);if(Math.abs(dx)<=4||dx<0)return;
+ var el=Bn;while(el.parentNode!==row){var q=el.previousSibling,hasBr=false;while(q){if(q.nodeName==='BR'){hasBr=true;break;}q=q.previousSibling;}if(hasBr)break;el=el.parentNode;}var host=el.parentNode;var s=el,e=el;
+ while(s.previousSibling&&s.previousSibling.nodeName!=='BR')s=s.previousSibling;
+ while(e.nextSibling&&e.nextSibling.nodeName!=='BR')e=e.nextSibling;
+ var sp=document.createElement('span');sp.style.cssText='display:inline-block;padding-left:'+Math.round(dx/k)+'px;';host.insertBefore(sp,s);
+ var cur=s;while(cur){var nx=cur.nextSibling,last=(cur===e);sp.appendChild(cur);if(last)break;cur=nx;}}
+ function run(){document.querySelectorAll('.slide').forEach(function(s){var was=s.classList.contains('active');if(!was)s.classList.add('active');s.querySelectorAll('.ex-row').forEach(fix);if(!was)s.classList.remove('active');});}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);else run();})();
 </script>
 </body>
 </html>

@@ -1211,6 +1211,27 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 .circ-opt.dim{color:#9AA7A4 !important;border-color:#D3DBD9 !important;background:transparent !important;box-shadow:none !important;text-decoration:line-through;font-weight:500 !important;opacity:.8;}
 .syl .circ-opt.dim{text-decoration:none;}
 </style>
+<style id="gw-css">.g-cands.gw{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;gap:12px;margin:4px 0 6px;}
+.gwc{padding:5px !important;cursor:pointer;position:relative;}
+.gwc img{width:100%;height:150px;object-fit:cover;object-position:center 25%;border-radius:8px;display:block;}
+.gwc .cn{z-index:2;}
+.gwc.out{opacity:.25;filter:grayscale(1);}</style>
+<style id="clue2-css">.g-cands.six{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1180px;gap:12px;}
+.g-cands.six .g-cand{position:relative;cursor:pointer;padding:10px 6px 8px;}
+.g-cand .cn{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#12343B;color:#fff;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.g-cand .g-f{font-size:1.5rem;display:block;line-height:1.2;}
+.g-cand.out{opacity:.28;}.g-cand.out .g-t{text-decoration:line-through;}</style>
+<style id="mem3-css">.g-mc{position:relative;}.mc-n{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:2rem;line-height:1;font-weight:800;color:#fff;}.g-mc.up .mc-n,.g-mc.done .mc-n{right:auto;bottom:auto;top:8px;left:10px;width:30px;height:30px;border-radius:50%;background:#2F6F73;color:#fff;font-size:1rem;}</style>
+<style id="mem2-css">.g-mem2{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1100px;margin:6px 0;position:relative;}.g-mem2:before{content:"";position:absolute;left:50%;top:4px;bottom:4px;border-left:2px dashed #C5D6D2;}</style>
+<style id="clock-css">
+.g-clock{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;max-width:1180px;background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;padding:16px 26px;margin:8px 0 10px;}
+.gc-ring{width:132px;height:132px;border-radius:50%;border:8px solid #C5D6D2;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--navy);transition:border-color .3s;}
+.g-clock.run .gc-ring{border-color:#C8871A;} .g-clock.low .gc-ring{border-color:#C4614A;color:#C4614A;}
+.gc-round{font-size:1.05rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2F6F73;}
+.gc-task{font-family:var(--serif);font-size:2rem;line-height:1.3;color:var(--navy);margin-top:4px;min-height:2.6em;}
+.gc-end{display:none;font-size:2rem;font-weight:700;color:#1A7A4A;}
+</style>
+
 <style id="games-css">
 .g-card{background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 22px;max-width:640px;margin:4px auto 8px;}
 .g-card .g-e{font-size:2.8rem;line-height:1.1;}
@@ -1536,6 +1557,22 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 .ai-bar .ai-copy{background:#E8A92B !important;color:#10303A !important;border:none;border-radius:8px;padding:7px 20px;font-size:1.15rem;font-weight:800;cursor:pointer;}
 .ai-text{padding:10px 20px;font-size:1.3rem;line-height:1.5;color:#10303A;}
 </style>
+
+<style id="dlg-align-css">
+.dlg{display:grid !important;grid-template-columns:max-content 1fr;column-gap:14px;row-gap:8px;align-items:baseline;}
+.dlg>*:not(.dline){grid-column:1/-1;}
+.dlg .dline{display:contents !important;}
+.dlg .dline>.sp{display:block !important;min-width:0 !important;width:auto !important;}
+.dlg .dline>.tx{display:block;min-width:0;}
+</style>
+<style id="clock-css">
+.g-clock{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;max-width:1180px;background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;padding:16px 26px;margin:8px 0 10px;}
+.gc-ring{width:132px;height:132px;border-radius:50%;border:8px solid #C5D6D2;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--navy);transition:border-color .3s;}
+.g-clock.run .gc-ring{border-color:#C8871A;} .g-clock.low .gc-ring{border-color:#C4614A;color:#C4614A;}
+.gc-round{font-size:1.05rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2F6F73;}
+.gc-task{font-family:var(--serif);font-size:2rem;line-height:1.3;color:var(--navy);margin-top:4px;min-height:2.6em;}
+.gc-end{display:none;font-size:2rem;font-weight:700;color:#1A7A4A;}
+</style>
 </head>
 <body>
 <div id="progBar"></div>
@@ -1636,7 +1673,7 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 <div class="banner banner-listening"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span>Useful language</span></div>
 <div class="slide-main"><div class="content">
 <h2>Complete the expressions</h2>
-<div style="display:flex;gap:24px;align-items:center;margin-bottom:6px;"><p class="instruction" style="flex:1;margin:0;">Listen to the expressions.<br>Complete them with the words in the box.<br>Then read to practice the conversations.</p><div class="ins-audio" style="flex:1;"><div class="audio-box pending"><audio controls data-track="01.27"></audio></div></div></div><div id="x3e"><div class="sticky-bank"><div class="wb-bank book-style" style="margin:0 0 10px !important;"><button class="wb-tile" data-val="not bad" onclick="wbPick(this)">not bad</button><button class="wb-tile" data-val="I'm" onclick="wbPick(this)">I'm</button><button class="wb-tile" data-val="morning" onclick="wbPick(this)">morning</button><button class="wb-tile" data-val="thank you" onclick="wbPick(this)">thank you</button></div></div><div style="margin-top:10px;font-size:1.4rem;"><div class="fixed-two-col"><div><div class="ex-row"><span class="circ-num">1</span><b>A</b> How are you?<br><b>B</b> I&rsquo;m fine, <span class="wb-blank" data-ans="thank you" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span>.</div><div class="ex-row"><span class="circ-num">3</span><b>A</b> My name&rsquo;s Jack.<br><b>B</b> <span class="wb-blank" data-ans="I'm" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span> Chloe.</div></div><div><div class="ex-row"><span class="circ-num">2</span><b>A</b> Hi! How are you?<br><b>B</b> Oh, <span class="wb-blank" data-ans="not bad" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span>, thanks.</div><div class="ex-row"><span class="circ-num">4</span><b>A</b> Good <span class="wb-blank" data-ans="morning" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span>. How are you?<br><b>B</b> I&rsquo;m OK, thank you.</div></div></div></div><div class="btn-row check-dock"><button class="btn-check" onclick="checkWbSlide('x3e')">Check Answers</button><button class="btn-reset" onclick="resetWbSlide('x3e')">Reset</button></div></div>
+<div style="display:flex;gap:24px;align-items:center;margin-bottom:6px;"><p class="instruction" style="flex:1;margin:0;">Listen to the expressions.<br>Complete them with the words in the box.<br>Then read to practice the conversations.</p><div class="ins-audio" style="flex:1;"><div class="audio-box pending"><audio controls data-track="01.27"></audio></div></div></div><div id="x3e"><div class="sticky-bank"><div class="wb-bank book-style" style="margin:0 0 10px !important;"><button class="wb-tile" data-val="not bad" onclick="wbPick(this)">not bad</button><button class="wb-tile" data-val="I'm" onclick="wbPick(this)">I'm</button><button class="wb-tile" data-val="morning" onclick="wbPick(this)">morning</button><button class="wb-tile" data-val="thank you" onclick="wbPick(this)">thank you</button></div></div><div style="margin-top:10px;font-size:1.4rem;"><div class="fixed-two-col"><div><div class="ex-row"><span class="circ-num">1</span><b>A</b> How are you?<br><b>B</b> I&rsquo;m fine, <span class="wb-blank" data-ans="thank you" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span>.</div><div class="ex-row"><span class="circ-num">2</span><b>A</b> Hi! How are you?<br><b>B</b> Oh, <span class="wb-blank" data-ans="not bad" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span>, thanks.</div></div><div><div class="ex-row"><span class="circ-num">3</span><b>A</b> My name&rsquo;s Jack.<br><b>B</b> <span class="wb-blank" data-ans="I'm" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span> Chloe.</div><div class="ex-row"><span class="circ-num">4</span><b>A</b> Good <span class="wb-blank" data-ans="morning" style="width:190px;" onclick="wbPlace(this)">&nbsp;</span>. How are you?<br><b>B</b> I&rsquo;m OK, thank you.</div></div></div></div><div class="btn-row check-dock"><button class="btn-check" onclick="checkWbSlide('x3e')">Check Answers</button><button class="btn-reset" onclick="resetWbSlide('x3e')">Reset</button></div></div>
 </div></div>
 </div>
 
@@ -1732,7 +1769,15 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 <div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
 <div class="slide-main"><div class="content">
 <h2>Office tour</h2>
-<div class="g-top"><p class="instruction">You are new in the office.<br>Open each door and meet the person inside.</p><button class="btn-reset" onclick="gameDoorsReset('doors-g2')">Reset</button></div><div class="g-doors" id="doors-g2" data-done="done-g2"><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">🧑‍💼</span><span class="g-t">Isaac</span><span class="g-tm">8:30 a.m.</span><span class="g-x">Say hello.<br>Ask how he is.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">👩‍💼</span><span class="g-t">Carla</span><span class="g-tm">1:30 p.m.</span><span class="g-x">Say your name.<br>Say you&rsquo;re pleased to meet her.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">👨‍💼</span><span class="g-t">David</span><span class="g-tm">6:45 p.m.</span><span class="g-x">Greet him and say your name.<br>Ask how he is.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">🧔</span><span class="g-t">James</span><span class="g-tm">11:00 a.m.</span><span class="g-x">Introduce Carla to him.</span>'><span class="g-e">🚪</span></button></div><div class="g-done" id="done-g2"></div>
+<div class="g-top"><p class="instruction">You are new in the office.<br>Open each door and meet the person inside.</p><button class="btn-reset" onclick="gameDoorsReset('doors-g2')">Reset</button></div><div class="g-doors" id="doors-g2" data-done="done-g2"><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">🧑‍💼</span><span class="g-t">Isaac</span><span class="g-tm">8:30 a.m.</span><span class="g-x">Say hello.<br>Ask how he is.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">👩‍💼</span><span class="g-t">Carla</span><span class="g-tm">1:30 p.m.</span><span class="g-x">Say your name.<br>Say you&rsquo;re pleased to meet her.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">👨‍💼</span><span class="g-t">David</span><span class="g-tm">6:45 p.m.</span><span class="g-x">Greet him and say your name.<br>Ask how he is.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">🧔</span><span class="g-t">James</span><span class="g-tm">11:00 a.m.</span><span class="g-x">Say good morning.<br>Say your name and ask his name.</span>'><span class="g-e">🚪</span></button></div><div class="g-done" id="done-g2"></div>
+</div></div>
+</div>
+
+<div class="slide" id="s-fin">
+<div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
+<div class="slide-main"><div class="content">
+<h2>Final challenge</h2>
+<p class="instruction">Beat the clock.<br>Say as much as you can in 40 seconds.</p><div class="g-clock" id="gc-fin1c"><div class="gc-ring"><span class="gc-time">40</span></div><div><div class="gc-round"></div><div class="gc-task"></div></div></div><div class="btn-row"><button class="btn-check" onclick="clockStart('fin1c')">&#9654; Start</button><button class="btn-check" onclick="clockNext('fin1c')">Next round</button><button class="btn-reset" onclick="clockReset('fin1c')">Reset</button></div><script>(window.CLOCKS=window.CLOCKS||{})["fin1c"]={secs:40,list:["Greet me for morning, afternoon, and evening.", "Introduce a friend to me. Use This is…", "Meet me for the first time. Say nice things.", "Tell me about a famous person: name, country, and nationality."]};</script>
 </div></div>
 </div>
 
@@ -1830,8 +1875,8 @@ function resetGx7(sid){
   resetCircSlide(sid);
   document.querySelectorAll('#'+sid+' .gx-row').forEach(function(row){row.classList.remove('need-fix');var i=row.querySelector('.ans-input');i.value='';i.classList.remove('correct','wrong','empty-warn');});
 }
-var slideIds = ["s1", "s-lead", "s-1a", "s-1c", "s-2a", "s-2d", "s-2c", "s-3a", "s-3b", "s-3c", "s-3e", "s-g1", "s-4a", "s-4b", "s-4c", "s-4d", "s-6a", "s-6b", "s-7a", "s-7b", "s-7d", "s-7e", "s-g2", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-4", "hw-5", "hw-6", "hw-7"];
-var slideLabels = ["Cover", "Lead-in - Who am I?", "Listening - Sophia's first day", "Listening - Complete the sentences", "Useful language - Greeting people", "Speaking - What do you say?", "Pronunciation - Which syllable is stressed?", "Listening - Meeting the manager", "Useful language - I'm or My name's?", "Pronunciation - Stressed words", "Useful language - Complete the expressions", "Speaking game - Greeting roulette", "Listening - Sophia and Isaac", "Listening - Choose the correct answer", "Listening - Put the conversation in order", "Speaking - Introduce people", "Speaking - Complete the conversation", "Speaking - Practice the conversation", "Writing - Sophia's profile", "Writing - Capital letters and periods", "Writing - Capital letters and periods", "Writing - Write a profile", "Speaking game - Office tour", "Homework Cover", "HW1 - Greetings", "HW2 - Complete the conversation", "HW3 - Stressed words", "HW4 - Read the profile", "HW5 - Capital letters and periods", "HW6 - Write a profile", "HW7 - Practice with AI"];
+var slideIds = ["s1", "s-lead", "s-1a", "s-1c", "s-2a", "s-2d", "s-2c", "s-3a", "s-3b", "s-3c", "s-3e", "s-g1", "s-4a", "s-4b", "s-4c", "s-4d", "s-6a", "s-6b", "s-7a", "s-7b", "s-7d", "s-7e", "s-g2", "s-fin", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-4", "hw-5", "hw-6", "hw-7"];
+var slideLabels = ["Cover", "Lead-in - Who am I?", "Listening - Sophia's first day", "Listening - Complete the sentences", "Useful language - Greeting people", "Speaking - What do you say?", "Pronunciation - Which syllable is stressed?", "Listening - Meeting the manager", "Useful language - I'm or My name's?", "Pronunciation - Stressed words", "Useful language - Complete the expressions", "Speaking game - Greeting roulette", "Listening - Sophia and Isaac", "Listening - Choose the correct answer", "Listening - Put the conversation in order", "Speaking - Introduce people", "Speaking - Complete the conversation", "Speaking - Practice the conversation", "Writing - Sophia's profile", "Writing - Capital letters and periods", "Writing - Capital letters and periods", "Writing - Write a profile", "Speaking game - Office tour", "Final challenge - Beat the clock", "Homework Cover", "HW1 - Greetings", "HW2 - Complete the conversation", "HW3 - Stressed words", "HW4 - Read the profile", "HW5 - Capital letters and periods", "HW6 - Write a profile", "HW7 - Practice with AI"];
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
 var notesStoreKey = 'aefNotes::' + document.title;
@@ -2545,6 +2590,53 @@ function wordNext(id){var box=document.getElementById(id);var n=parseInt(box.dat
 function wordShow(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),w=WORDS[n][0];box.querySelectorAll('.g-lt').forEach(function(l,i){l.textContent=w[i];});box.dataset.k=w.length;box.querySelector('.g-wemoji').textContent=WORDS[n][1];}
 function wordAgain(id){var box=document.getElementById(id);box.dataset.w=(parseInt(box.dataset.w||'0',10)+1)%WORDS.length;wordInit(id);}
 </script>
+<script id="dlg-align-js">
+(function(){document.querySelectorAll('.dlg').forEach(function(d){var seen=[];d.querySelectorAll('.dline').forEach(function(l){var s=l.querySelector('.sp');if(!s)return;var n=s.textContent.trim();if(seen.indexOf(n)<0)seen.push(n);if(seen.indexOf(n)%2===1)l.classList.add('dl-b');});});})();
+</script>
+<style id="dlg-align-css">
+.dlg{display:grid !important;grid-template-columns:max-content 1fr;column-gap:14px;row-gap:8px;align-items:baseline;}
+.dlg>*:not(.dline){grid-column:1/-1;}
+.dlg .dline{display:contents !important;}
+.dlg .dline>.sp{display:block !important;min-width:0 !important;width:auto !important;}
+
+.dlg .dline>.tx{display:block;min-width:0;}
+</style>
+<script id="clock-js">
+var CLOCKS=window.CLOCKS=window.CLOCKS||{};var CLK={};
+function clockSet(id,i){var b=document.getElementById('gc-'+id),L=CLOCKS[id];var s=CLK[id]=CLK[id]||{};clearInterval(s.t);s.i=i;b.classList.remove('run','low');
+ if(i>=L.list.length){b.querySelector('.gc-round').textContent='Well done!';b.querySelector('.gc-task').textContent='🎉 You finished the challenge.';b.querySelector('.gc-time').textContent='★';return;}
+ b.querySelector('.gc-round').textContent='Round '+(i+1)+' of '+L.list.length;b.querySelector('.gc-task').textContent=L.list[i];b.querySelector('.gc-time').textContent=L.secs;}
+function clockStart(id){var L=CLOCKS[id],s=CLK[id]=CLK[id]||{i:0};if(s.i==null)s.i=0;if(s.i>=L.list.length)return;clearInterval(s.t);var b=document.getElementById('gc-'+id),left=L.secs;b.classList.add('run');b.classList.remove('low');b.querySelector('.gc-time').textContent=left;
+ s.t=setInterval(function(){left--;b.querySelector('.gc-time').textContent=left;if(left<=10)b.classList.add('low');if(left<=0){clearInterval(s.t);b.querySelector('.gc-time').textContent='⏰';}},1000);}
+function clockNext(id){var s=CLK[id]=CLK[id]||{i:0};clockSet(id,(s.i||0)+1);}
+function clockReset(id){clockSet(id,0);}
+(function(){for(var id in CLOCKS)clockSet(id,0);})();
+</script>
+<script id="games-extra">
+GAME_LISTS.g1a=[{e:'👩',t:'Ana',x:'from Brazil'},{e:'👨',t:'Kenji',x:'from Japan'},{e:'👩',t:'Maria',x:'from Spain'},{e:'👨',t:'Tom',x:'from the U.S.'},{e:'👩',t:'Emma',x:'from the U.K.'},{e:'👩',t:'Li',x:'from China'}];
+GAME_LISTS.g2b=[{e:'🌍',t:'Where…?',x:'Ask me where I’m from.'},{e:'🏷️',t:'What…?',x:'Ask me what my name is.'},{e:'🧑',t:'Who…?',x:'Ask me who a person is.'},{e:'🙋',t:'Is he…?',x:'Ask me about a famous man.'},{e:'💁',t:'Is she…?',x:'Ask me about a famous woman.'},{e:'👥',t:'Are they…?',x:'Ask me about two famous people.'}];
+GAME_LISTS.g3b=[{e:'🇪🇸',t:'Ricky Rubio',x:'He’s Brazilian.'},{e:'🇯🇵',t:'Shohei Ohtani',x:'He’s Chinese.'},{e:'🇺🇸',t:'Serena and Venus Williams',x:'They’re British.'},{e:'🇪🇨',t:'Antonio Valencia',x:'He’s Mexican.'},{e:'🇧🇷',t:'Neymar',x:'He’s Spanish.'},{e:'🇬🇧',t:'Heather Watson',x:'She’s American.'},{e:'🇨🇳',t:'Zhu Ting',x:'She’s Japanese.'},{e:'🇲🇽',t:'Javier Hernandez and Guillermo Ochoa',x:'They’re Ecuadorian.'}];
+GAME_LISTS.gsr=[{e:'🗣️',t:'They are Mexican.',x:'Say it short.'},{e:'🗣️',t:'I am from Brazil.',x:'Say it short.'},{e:'🗣️',t:'We are teachers.',x:'Say it short.'},{e:'🗣️',t:'She is Italian.',x:'Say it short.'},{e:'🗣️',t:'He is American.',x:'Say it short.'},{e:'🗣️',t:'You are not Chinese.',x:'Say it short.'}];
+function candOut(c){c.classList.toggle('out');}
+function clueRound(id){var s=clueState(id);var n=s.box.querySelectorAll('.g-round').length;s.box.dataset.r=(s.r+1)%n;s.box.dataset.c=0;clueApply(id);s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.remove('out');});}
+</script>
+<style id="phrases-css">
+.g-card{display:grid !important;grid-template-columns:auto 1fr;column-gap:22px;row-gap:0;align-items:center;text-align:left !important;min-height:0 !important;width:fit-content;min-width:420px;max-width:640px;margin:6px auto 10px !important;padding:12px 30px !important;}
+.g-card .g-e{grid-row:1/3;font-size:2.4rem !important;}
+.g-card .g-t{font-size:2.1rem !important;margin:0 !important;}
+.g-card .g-x{font-size:1.3rem !important;min-height:0 !important;}
+.sticky-bank .wb-bank.typed{display:inline-flex !important;flex-wrap:wrap;width:auto !important;max-width:100%;}
+.ph-wrap{position:absolute;right:26px;bottom:78px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;}
+.ph-btn{font:inherit;font-size:1.02rem;font-weight:700;color:#2F6F73;background:#fff;border:1.5px solid #2F6F73;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(18,52,59,.12);}
+.ph-btn:hover{background:#EAF3F1;}
+.ph-bubble{display:none;position:relative;background:#FFF8E6;border:1.5px solid #E3CF9A;border-radius:18px;padding:12px 20px 12px;margin-bottom:12px;min-width:270px;max-width:400px;box-shadow:0 6px 18px rgba(18,52,59,.16);}
+.ph-wrap.open .ph-bubble{display:block;}
+.ph-bubble:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#FFF8E6;border-right:1.5px solid #E3CF9A;border-bottom:1.5px solid #E3CF9A;transform:rotate(45deg);}
+.ph-title{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9A7A2E;margin-bottom:6px;}
+.ph-line{font-size:1.2rem;line-height:1.45;color:#12343B;font-weight:600;padding-left:16px;position:relative;}
+.ph-line:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#E0B94A;}
+</style>
+<script id="phrases-data">var PH_DEFAULT=["He’s / She’s ___.", "He’s not ___.", "Is he ___?", "Yes, he is. / No, he’s not.", "Where’s he from?", "Who’s she?"],PH_BY_ID={"s-g-clue": ["He’s not ___.", "She’s not ___.", "He’s / She’s ___."], "s-g-fix": ["No, he’s not.", "He’s not ___. He’s ___.", "She’s not ___. She’s ___."], "s-g-ask": ["Is he ___?", "Is she ___?", "Are they ___?", "Yes, he is. / No, he’s not."]};</script>
 <script id="c1c-js">
 function rcOpen(btn){btn.parentElement.classList.toggle('open');}
 (function(){var _cp=circPick,_rs=resetCircSlide;
@@ -2606,6 +2698,57 @@ function wordNext(id){var box=document.getElementById(id);var n=parseInt(box.dat
  if(k<w.length){box.querySelectorAll('.g-lt')[k].textContent=w[k];box.dataset.k=k+1;if(k+1===w.length)box.querySelector('.g-wemoji').textContent=WORDS[n][1];}}
 function wordShow(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),w=WORDS[n][0];box.querySelectorAll('.g-lt').forEach(function(l,i){l.textContent=w[i];});box.dataset.k=w.length;box.querySelector('.g-wemoji').textContent=WORDS[n][1];}
 function wordAgain(id){var box=document.getElementById(id);box.dataset.w=(parseInt(box.dataset.w||'0',10)+1)%WORDS.length;wordInit(id);}
+</script>
+
+<script id="dlg-align-js">
+(function(){document.querySelectorAll('.dlg').forEach(function(d){var seen=[];d.querySelectorAll('.dline').forEach(function(l){var s=l.querySelector('.sp');if(!s)return;var n=s.textContent.trim();if(seen.indexOf(n)<0)seen.push(n);if(seen.indexOf(n)%2===1)l.classList.add('dl-b');});});})();
+</script>
+<script id="clock-js">
+var CLOCKS=window.CLOCKS=window.CLOCKS||{};var CLK={};
+function clockSet(id,i){var b=document.getElementById('gc-'+id),L=CLOCKS[id];var s=CLK[id]=CLK[id]||{};clearInterval(s.t);s.i=i;b.classList.remove('run','low');
+ if(i>=L.list.length){b.querySelector('.gc-round').textContent='Well done!';b.querySelector('.gc-task').textContent='🎉 You finished the challenge.';b.querySelector('.gc-time').textContent='★';return;}
+ b.querySelector('.gc-round').textContent='Round '+(i+1)+' of '+L.list.length;b.querySelector('.gc-task').textContent=L.list[i];b.querySelector('.gc-time').textContent=L.secs;}
+function clockStart(id){var L=CLOCKS[id],s=CLK[id]=CLK[id]||{i:0};if(s.i==null)s.i=0;if(s.i>=L.list.length)return;clearInterval(s.t);var b=document.getElementById('gc-'+id),left=L.secs;b.classList.add('run');b.classList.remove('low');b.querySelector('.gc-time').textContent=left;
+ s.t=setInterval(function(){left--;b.querySelector('.gc-time').textContent=left;if(left<=10)b.classList.add('low');if(left<=0){clearInterval(s.t);b.querySelector('.gc-time').textContent='⏰';}},1000);}
+function clockNext(id){var s=CLK[id]=CLK[id]||{i:0};clockSet(id,(s.i||0)+1);}
+function clockReset(id){clockSet(id,0);}
+(function(){for(var id in CLOCKS)clockSet(id,0);})();
+</script>
+<style id="phrases-css">
+.g-card{display:grid !important;grid-template-columns:auto 1fr;column-gap:22px;row-gap:0;align-items:center;text-align:left !important;min-height:0 !important;width:fit-content;min-width:420px;max-width:640px;margin:6px auto 10px !important;padding:12px 30px !important;}
+.g-card .g-e{grid-row:1/3;font-size:2.4rem !important;}
+.g-card .g-t{font-size:2.1rem !important;margin:0 !important;}
+.g-card .g-x{font-size:1.3rem !important;min-height:0 !important;}
+.sticky-bank .wb-bank.typed{display:inline-flex !important;flex-wrap:wrap;width:auto !important;max-width:100%;}
+.ph-wrap{position:absolute;right:26px;bottom:78px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;}
+.ph-btn{font:inherit;font-size:1.02rem;font-weight:700;color:#2F6F73;background:#fff;border:1.5px solid #2F6F73;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(18,52,59,.12);}
+.ph-btn:hover{background:#EAF3F1;}
+.ph-bubble{display:none;position:relative;background:#FFF8E6;border:1.5px solid #E3CF9A;border-radius:18px;padding:12px 20px 12px;margin-bottom:12px;min-width:270px;max-width:400px;box-shadow:0 6px 18px rgba(18,52,59,.16);}
+.ph-wrap.open .ph-bubble{display:block;}
+.ph-bubble:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#FFF8E6;border-right:1.5px solid #E3CF9A;border-bottom:1.5px solid #E3CF9A;transform:rotate(45deg);}
+.ph-title{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9A7A2E;margin-bottom:6px;}
+.ph-line{font-size:1.2rem;line-height:1.45;color:#12343B;font-weight:600;padding-left:16px;position:relative;}
+.ph-line:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#E0B94A;}
+</style>
+<script id="phrases-data">var PH_DEFAULT=["Good morning. / Good afternoon.", "How are you?", "I’m fine, thanks. And you?", "Not bad, thank you.", "This is ___.", "Nice to meet you."],PH_BY_ID={};</script>
+<script id="phrases-js">
+(function(){var D=window.PH_DEFAULT||[],M=window.PH_BY_ID||{};
+document.querySelectorAll('.slide').forEach(function(s){if(!s.querySelector('.banner-speaking')||s.id==='s-5b')return;var l=M[s.id]||D;if(!l.length||s.querySelector('.ph-wrap'))return;
+var w=document.createElement('div');w.className='ph-wrap';
+w.innerHTML='<div class="ph-bubble"><div class="ph-title">Useful phrases</div>'+l.map(function(t){return '<div class="ph-line">'+t+'</div>';}).join('')+'</div><button class="ph-btn" type="button" onclick="this.parentNode.classList.toggle(\'open\')">\ud83d\udcac Useful phrases</button>';
+s.appendChild(w);});})();
+
+(function(){function fix(row){var w=document.createTreeWalker(row,NodeFilter.SHOW_TEXT),n,A=null,B=null,Bn=null;
+ while(n=w.nextNode()){var t=n.textContent.trim();if(!t)continue;if(A===null&&/^A(\s|$)/.test(t)){A=n;}else if(A!==null&&Bn===null&&/^B(\s|$)/.test(t)){Bn=n;}}
+ if(!A||!Bn)return;function left(nd){var r=document.createRange();r.setStart(nd,nd.textContent.search(/\S/));r.setEnd(nd,nd.textContent.search(/\S/)+1);return r.getBoundingClientRect().left;}
+ var k=(row.offsetWidth?row.getBoundingClientRect().width/row.offsetWidth:1)||1;var dx=left(A)-left(Bn);if(Math.abs(dx)<=4||dx<0)return;
+ var el=Bn;while(el.parentNode!==row){var q=el.previousSibling,hasBr=false;while(q){if(q.nodeName==='BR'){hasBr=true;break;}q=q.previousSibling;}if(hasBr)break;el=el.parentNode;}var host=el.parentNode;var s=el,e=el;
+ while(s.previousSibling&&s.previousSibling.nodeName!=='BR')s=s.previousSibling;
+ while(e.nextSibling&&e.nextSibling.nodeName!=='BR')e=e.nextSibling;
+ var sp=document.createElement('span');sp.style.cssText='display:inline-block;padding-left:'+Math.round(dx/k)+'px;';host.insertBefore(sp,s);
+ var cur=s;while(cur){var nx=cur.nextSibling,last=(cur===e);sp.appendChild(cur);if(last)break;cur=nx;}}
+ function run(){document.querySelectorAll('.slide').forEach(function(s){var was=s.classList.contains('active');if(!was)s.classList.add('active');s.querySelectorAll('.ex-row').forEach(fix);if(!was)s.classList.remove('active');});}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);else run();})();
 </script>
 </body>
 </html>
