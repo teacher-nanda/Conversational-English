@@ -1401,6 +1401,30 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 .dline .sp{display:block !important;min-width:0 !important;width:auto !important;}
 .dline .tx{display:block;}
 </style>
+<style id="games-css">
+.g-card{background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 22px;max-width:640px;margin:4px auto 8px;}
+.g-card .g-e{font-size:3.2rem;line-height:1.1;}
+.g-card .g-t{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--navy);margin:4px 0;}
+.g-card .g-x{font-size:1.5rem;color:#2F6F73;font-weight:600;min-height:2em;}
+.g-card.spin .g-e,.g-card.spin .g-t{opacity:.45;}
+.g-count{font-size:1.1rem;color:#5E6F6C;margin-top:4px;}
+.g-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1240px;margin:8px 0 12px;}
+.g-door{background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;cursor:pointer;font:inherit;color:var(--navy);}
+.g-door .g-e{font-size:3.4rem;line-height:1.1;}
+.g-door .g-t{font-family:var(--serif);font-size:2.2rem;font-weight:700;margin:4px 0;}
+.g-door .g-x{font-size:1.25rem;color:#2F6F73;font-weight:600;line-height:1.35;}
+.g-door .g-tm{font-size:1.35rem;font-weight:800;color:#B7791F;margin-top:4px;}
+.g-door.closed .g-e{font-size:4.4rem;}
+.g-door.closed:hover{border-color:#2F6F73;}
+.g-door.open{cursor:default;background:#F6F3EA;}
+.g-done{text-align:center;font-family:var(--serif);font-size:2rem;font-weight:700;color:#2F6F73;min-height:2.4em;}
+.g-who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1320px;margin:8px 0;}
+.g-who .gw{background:#fff;border:1.5px solid #C5D6D2;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;color:var(--navy);}
+.g-who .gw .g-e{font-size:2.6rem;line-height:1.1;}
+.g-who .gw .g-t{font-family:var(--serif);font-size:1.9rem;font-weight:700;}
+.g-who .gw img{width:80px;border-radius:4px;border:1px solid #D5DDDA;margin-top:4px;}
+.g-who .gw.out{opacity:.35;filter:grayscale(1);text-decoration:line-through;}
+</style>
 </head>
 <body>
 <div id="progBar"></div>
@@ -1505,11 +1529,11 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 </div></div>
 </div>
 
-<div class="slide" id="s-cp1">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Checkpoint 1</span></div>
+<div class="slide" id="s-g1">
+<div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
 <div class="slide-main"><div class="content">
-<h2>Checkpoint 1</h2>
-<div class="cp-cols"><div class="step-card"><h4>1 &middot; Use it!</h4><div class="card deckcard" id="dk-cp1" style="min-height:150px;margin:6px 0;"><div class="dk-e">🎲</div><div class="dk-t"></div><div class="dk-x">Ready?</div></div><div class="btn-row"><button class="btn-check" onclick="deckDraw('dk-cp1')">&#9654; New situation</button></div></div><div class="step-card"><h4>2 &middot; How was it?</h4><div class="rate-list"><div class="rate-row"><span class="rt">Greeting people</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div><div class="rate-row"><span class="rt">Meeting new people</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div><div class="rate-row"><span class="rt">Listening to the audio</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div></div><p style="margin:6px 0 0;color:#2F6F73;font-weight:700;">😀 easy &nbsp; 🙂 OK &nbsp; 😕 hard</p></div></div><div class="step-card" style="margin-top:14px;"><h4>3 &middot; Next</h4><p style="margin:0;font-size:1.3rem;">Next: Sophia meets her new colleague Isaac. 🤝</p></div>
+<h2>Greeting roulette</h2>
+<p class="instruction">Spin the roulette.<br>Greet me for that time of day.<br>Then ask how I am.</p><div class="g-card" id="card-g1"><div class="g-e">🎡</div><div class="g-t">Ready?</div><div class="g-x"></div></div><div class="btn-row"><button class="btn-check" onclick="gameDraw('g1')">&#9654; Spin</button></div><div class="g-count" id="cnt-g1" style="text-align:center;"></div>
 </div></div>
 </div>
 
@@ -1593,19 +1617,11 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 </div></div>
 </div>
 
-<div class="slide" id="s-cp2">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Checkpoint 2</span></div>
+<div class="slide" id="s-g2">
+<div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
 <div class="slide-main"><div class="content">
-<h2>I can&hellip;</h2>
-<p class="instruction">What can you do now?<br>What do you want to practice again?</p><div class="cando"><button onclick="this.classList.toggle('on')">greet people at different times of the day</button><button onclick="this.classList.toggle('on')">meet new people: <i>Nice to meet you</i></button><button onclick="this.classList.toggle('on')">ask and answer <i>How are you?</i></button><button onclick="this.classList.toggle('on')">use capital letters and periods</button><button onclick="this.classList.toggle('on')">read and write a personal profile</button></div><div class="step-card" style="margin-top:14px;"><h4>The hardest part today was&hellip;</h4><div class="choice-row" style="margin:6px 0 0;"><button onclick="choicePick(this)">🎧 Listening</button><button onclick="choicePick(this)">🗣️ Speaking</button><button onclick="choicePick(this)">🔤 The pronunciation</button><button onclick="choicePick(this)">✍️ Writing</button></div></div>
-</div></div>
-</div>
-
-<div class="slide" id="s-next">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Plan together</span></div>
-<div class="slide-main"><div class="content">
-<h2>What&rsquo;s next?</h2>
-<p class="instruction">What is your next step: A or B?</p><div class="two-pic" style="grid-template-columns:repeat(2,1fr);max-width:900px;"><div class="step-card"><h4>Option A</h4><p style="font-size:1.35rem;margin:0;">🏙️ <b>It&rsquo;s a big city</b><br>Unit 2</p></div><div class="step-card"><h4>Option B</h4><p style="font-size:1.35rem;margin:0;">🤝 <b>More practice</b><br>Meeting and greeting people</p></div></div><div class="choice-row"><button onclick="choicePick(this)">I choose A</button><button onclick="choicePick(this)">I choose B</button></div><div class="gram-note">📝 Homework: do the exercises.<br>Write a profile about you: <i>Hi, my name&rsquo;s &hellip;</i></div>
+<h2>Office tour</h2>
+<p class="instruction">You are new in the office.<br>Open each door and meet the person inside.</p><div class="g-doors" id="doors-g2" data-done="done-g2"><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">🧑‍💼</span><span class="g-t">Isaac</span><span class="g-tm">8:30 a.m.</span><span class="g-x">Say hello.<br>Ask how he is.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">👩‍💼</span><span class="g-t">Carla</span><span class="g-tm">1:30 p.m.</span><span class="g-x">Say your name.<br>Say you&rsquo;re pleased to meet her.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">👨‍💼</span><span class="g-t">David</span><span class="g-tm">6:45 p.m.</span><span class="g-x">Greet him and say your name.<br>Ask how he is.</span>'><span class="g-e">🚪</span></button><button class="g-door closed" onclick="gameDoor(this)" data-html='<span class="g-e">🧔</span><span class="g-t">James</span><span class="g-tm">11:00 a.m.</span><span class="g-x">Introduce Carla to him.</span>'><span class="g-e">🚪</span></button></div><div class="g-done" id="done-g2"></div><div class="btn-row"><button class="btn-reset" onclick="gameDoorsReset('doors-g2')">Reset</button></div>
 </div></div>
 </div>
 
@@ -1703,8 +1719,8 @@ function resetGx7(sid){
   resetCircSlide(sid);
   document.querySelectorAll('#'+sid+' .gx-row').forEach(function(row){row.classList.remove('need-fix');var i=row.querySelector('.ans-input');i.value='';i.classList.remove('correct','wrong','empty-warn');});
 }
-var slideIds = ["s1", "s-lead", "s-1a", "s-1c", "s-2a", "s-2d", "s-2c", "s-3a", "s-3b", "s-3c", "s-3e", "s-cp1", "s-4a", "s-4b", "s-4c", "s-4d", "s-6a", "s-6b", "s-7a", "s-7b", "s-7d", "s-7e", "s-cp2", "s-next", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-4", "hw-5", "hw-6", "hw-7"];
-var slideLabels = ["Cover", "Lead-in - Who am I?", "Listening - Sophia's first day", "Listening - Complete the sentences", "Useful language - Greeting people", "Speaking - What do you say?", "Pronunciation - Which syllable is stressed?", "Listening - Meeting the manager", "Useful language - I'm or My name's?", "Pronunciation - Stressed words", "Useful language - Complete the expressions", "Checkpoint 1", "Listening - Sophia and Isaac", "Listening - Choose the correct answer", "Listening - Put the conversation in order", "Speaking - Introduce people", "Speaking - Complete the conversation", "Speaking - Practice the conversation", "Writing - Sophia's profile", "Writing - Capital letters and periods", "Writing - Capital letters and periods", "Writing - Write a profile", "Checkpoint 2 - I can...", "Plan together - Next step", "Homework Cover", "HW1 - Greetings", "HW2 - Complete the conversation", "HW3 - Stressed words", "HW4 - Read the profile", "HW5 - Capital letters and periods", "HW6 - Write a profile", "HW7 - Practice with AI"];
+var slideIds = ["s1", "s-lead", "s-1a", "s-1c", "s-2a", "s-2d", "s-2c", "s-3a", "s-3b", "s-3c", "s-3e", "s-g1", "s-4a", "s-4b", "s-4c", "s-4d", "s-6a", "s-6b", "s-7a", "s-7b", "s-7d", "s-7e", "s-g2", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-4", "hw-5", "hw-6", "hw-7"];
+var slideLabels = ["Cover", "Lead-in - Who am I?", "Listening - Sophia's first day", "Listening - Complete the sentences", "Useful language - Greeting people", "Speaking - What do you say?", "Pronunciation - Which syllable is stressed?", "Listening - Meeting the manager", "Useful language - I'm or My name's?", "Pronunciation - Stressed words", "Useful language - Complete the expressions", "Speaking game - Greeting roulette", "Listening - Sophia and Isaac", "Listening - Choose the correct answer", "Listening - Put the conversation in order", "Speaking - Introduce people", "Speaking - Complete the conversation", "Speaking - Practice the conversation", "Writing - Sophia's profile", "Writing - Capital letters and periods", "Writing - Capital letters and periods", "Writing - Write a profile", "Speaking game - Office tour", "Homework Cover", "HW1 - Greetings", "HW2 - Complete the conversation", "HW3 - Stressed words", "HW4 - Read the profile", "HW5 - Capital letters and periods", "HW6 - Write a profile", "HW7 - Practice with AI"];
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
 var notesStoreKey = 'aefNotes::' + document.title;
@@ -2369,6 +2385,29 @@ function rcOpen(btn){btn.parentElement.classList.toggle('open');}
 circPick=function(btn){_cp(btn);var g=btn.dataset.group,box=btn.closest('.slide'),on=btn.classList.contains('picked');box.querySelectorAll('.circ-opt[data-group="'+g+'"]').forEach(function(b){b.classList.toggle('dim',on&&!b.classList.contains('picked'));});};
 resetCircSlide=function(sid){_rs(sid);var el=document.getElementById(sid);(el||document).querySelectorAll('.circ-opt.dim').forEach(function(b){b.classList.remove('dim');});};})();
 function checkOk(sid){var box=document.getElementById(sid);box.querySelectorAll('.circ-opt[data-group]').forEach(function(b){b.classList.remove('correct','wrong');if(b.classList.contains('picked'))b.classList.add(b.dataset.ok==='1'?'correct':'wrong');});}
+</script>
+<script id="games-js">
+var GAME_LISTS={
+ g1:[{e:'🏢',t:'8:30 a.m.',x:'at the office door'},{e:'☕',t:'10:15 a.m.',x:'in the café'},{e:'🛗',t:'11:45 a.m.',x:'in the elevator'},{e:'🍽️',t:'1:00 p.m.',x:'at the cafeteria'},{e:'🏫',t:'3:30 p.m.',x:'in the school hall'},{e:'🌆',t:'6:15 p.m.',x:'outside the building'},{e:'🌙',t:'8:00 p.m.',x:'at a dinner party'}]
+};
+var gameUsed={};
+function gameDraw(id){
+ var list=GAME_LISTS[id],card=document.getElementById('card-'+id),cnt=document.getElementById('cnt-'+id);
+ if(!gameUsed[id]||gameUsed[id].length>=list.length)gameUsed[id]=[];
+ var left=list.map(function(_,i){return i;}).filter(function(i){return gameUsed[id].indexOf(i)<0;});
+ var pick=left[Math.floor(Math.random()*left.length)];gameUsed[id].push(pick);
+ var n=0;card.classList.add('spin');
+ var iv=setInterval(function(){var r=list[Math.floor(Math.random()*list.length)];card.querySelector('.g-e').textContent=r.e;card.querySelector('.g-t').textContent=r.t;card.querySelector('.g-x').textContent='';n++;
+  if(n>=10){clearInterval(iv);card.classList.remove('spin');var p=list[pick];card.querySelector('.g-e').textContent=p.e;card.querySelector('.g-t').textContent=p.t;card.querySelector('.g-x').textContent=p.x;if(cnt)cnt.textContent=gameUsed[id].length+' / '+list.length;}},70);
+}
+function gameDoor(btn){
+ if(!btn.classList.contains('closed'))return;
+ btn.classList.remove('closed');btn.classList.add('open');btn.innerHTML=btn.dataset.html;
+ var box=btn.closest('.g-doors');if(!box.querySelector('.closed')){var d=document.getElementById(box.dataset.done);if(d)d.textContent='Everyone met! 🎉';}
+}
+function gameDoorsReset(id){var box=document.getElementById(id);box.querySelectorAll('.g-door').forEach(function(b){b.classList.remove('open');b.classList.add('closed');b.innerHTML='<span class="g-e">🚪</span>';});var d=document.getElementById(box.dataset.done);if(d)d.textContent='';}
+function gameOut(el){el.classList.toggle('out');}
+function gameWhoReset(id){document.getElementById(id).querySelectorAll('.gw').forEach(function(g){g.classList.remove('out');});}
 </script>
 </body>
 </html>
