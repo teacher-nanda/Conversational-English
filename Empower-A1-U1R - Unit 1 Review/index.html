@@ -1211,6 +1211,74 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 .circ-opt.dim{color:#9AA7A4 !important;border-color:#D3DBD9 !important;background:transparent !important;box-shadow:none !important;text-decoration:line-through;font-weight:500 !important;opacity:.8;}
 .syl .circ-opt.dim{text-decoration:none;}
 </style>
+<style id="games-css">
+.g-card{background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 22px;max-width:640px;margin:4px auto 8px;}
+.g-card .g-e{font-size:2.8rem;line-height:1.1;}
+.g-card .g-t{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--navy);margin:4px 0;}
+.g-card .g-x{font-size:1.5rem;color:#2F6F73;font-weight:600;min-height:2em;}
+.g-card.spin .g-e,.g-card.spin .g-t{opacity:.45;}
+.g-count{font-size:1.1rem;color:#5E6F6C;margin-top:4px;}
+.g-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1240px;margin:8px 0 12px;}
+.g-door{gap:0;background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;font:inherit;color:var(--navy);}
+.g-door .g-e{font-size:2.8rem;line-height:1.1;}
+.g-door .g-t{font-family:var(--serif);font-size:2.2rem;font-weight:700;margin:4px 0;}
+.g-door .g-x{font-size:1.25rem;color:#2F6F73;font-weight:600;line-height:1.35;}
+.g-door .g-tm{font-size:1.35rem;font-weight:800;color:#B7791F;margin-top:4px;}
+.g-door.closed .g-e{font-size:3.6rem;}
+.g-door.closed:hover{border-color:#2F6F73;}
+.g-door.open{cursor:default;background:#F6F3EA;}
+.g-done{margin-top:-4px;text-align:center;font-family:var(--serif);font-size:2rem;font-weight:700;color:#2F6F73;min-height:1.6em;}
+.g-who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1320px;margin:8px 0;}
+.g-who .gw{background:#fff;border:1.5px solid #C5D6D2;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;color:var(--navy);}
+.g-who .gw .g-e{font-size:2.6rem;line-height:1.1;}
+.g-who .gw .g-t{font-family:var(--serif);font-size:1.9rem;font-weight:700;}
+.g-who .gw img{width:80px;border-radius:4px;border:1px solid #D5DDDA;margin-top:4px;}
+.g-who .gw.out{opacity:.35;filter:grayscale(1);text-decoration:line-through;}
+</style>
+
+<style>.g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}.g-top .btn-reset{flex:none;margin-top:6px;}</style>
+
+<style id="games-css2">
+.g-slots{display:flex;gap:18px;justify-content:center;margin:8px auto;max-width:1000px;}
+.g-reel{flex:1;background:#fff;border:2px solid #C5D6D2;border-radius:14px;padding:10px 8px;text-align:center;}
+.g-reel .rl{font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E6F6C;}
+.g-reel .rv{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--navy);min-height:1.4em;line-height:1.4;}
+.g-lie{max-width:900px;margin:6px 0;}
+.g-lie .who{display:flex;align-items:center;gap:16px;margin-bottom:8px;}
+.g-lie .who .g-e{font-size:3rem;line-height:1.25;}
+.g-lie .who .g-t{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--navy);}
+.g-lie .who .g-x{font-size:1.4rem;color:#2F6F73;font-weight:600;}
+.g-st{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #C5D6D2;border-radius:12px;padding:6px 18px;margin:5px 0;font:inherit;font-size:1.6rem;color:var(--navy);cursor:pointer;}
+.g-st.t{background:#E6F2E4;border-color:#6FAE63;}
+.g-st.f{background:#F9E5E2;border-color:#D4756A;text-decoration:line-through;}
+.g-round{display:none;}.g-round.on{display:block;}
+.g-mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1100px;margin:6px 0;}
+.g-mc{background:#2F6F73;color:#2F6F73;border:none;border-radius:12px;min-height:66px;font:inherit;font-size:0;line-height:0;font-weight:700;cursor:pointer;}
+.g-mc.up,.g-mc.done{font-size:1.6rem;line-height:1.3;background:#fff;color:var(--navy);border:2px solid #C5D6D2;}
+.g-mc.done{background:#F6F3EA;border-color:#B7791F;}
+.g-cands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin:6px 0;}
+.g-cand{background:#fff;border:2px solid #C5D6D2;border-radius:14px;padding:8px;text-align:center;}
+.g-cand .g-e{font-size:2.8rem;line-height:1.1;display:block;}.g-cand .g-t{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--navy);display:block;}
+.g-cand.ans{border-color:#B7791F;background:#FFF6DF;}
+.g-clues{max-width:900px;margin:6px 0;min-height:110px;}
+.g-clue{font-size:1.7rem;font-weight:600;color:var(--navy);margin:6px 0;display:none;}.g-clue.on{display:block;}
+.g-word{display:flex;gap:12px;justify-content:center;margin:8px 0;min-height:90px;}
+.g-lt{width:72px;height:84px;border-bottom:4px solid #2F6F73;font-family:var(--serif);font-size:3.4rem;font-weight:700;color:var(--navy);text-align:center;line-height:84px;}
+.g-wemoji{text-align:center;font-size:3rem;min-height:1.2em;}
+.g-btns{display:flex;gap:12px;justify-content:center;margin:8px 0;flex-wrap:wrap;}
+.ai-steps{display:flex;align-items:stretch;gap:10px;max-width:1240px;margin:4px 0 10px;}
+.ai-step{flex:1;background:#fff;border:1.5px solid #C5D6D2;border-radius:14px;padding:6px 14px;display:flex;gap:14px;align-items:center;}
+.ai-step .ai-i{font-size:1.9rem;line-height:1;flex:none;}
+.ai-step .ai-h{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy);}
+.ai-step .ai-p{font-size:1.05rem;color:#3a4a47;line-height:1.25;}
+.ai-arrow{align-self:center;font-size:1.9rem;color:#B7791F;font-weight:700;flex:none;}
+.ai-msg{max-width:1240px;border:2.5px solid var(--navy);border-radius:16px;background:#fff;overflow:hidden;}
+.ai-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;padding:5px 12px 5px 18px;}
+.ai-bar span{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:1.1rem;}
+.ai-bar .ai-copy{background:#E8A92B !important;color:#10303A !important;border:none;border-radius:8px;padding:7px 20px;font-size:1.15rem;font-weight:800;cursor:pointer;}
+.ai-text{padding:10px 20px;font-size:1.3rem;line-height:1.5;color:#10303A;}
+</style>
+
 <style id="example-style">
 /* examples always look different: tinted row, EXAMPLE label, bold highlighted answer */
 .ex-row:has(.example-badge){background:#EAF3E4;border-left:4px solid #2E7D32;border-radius:4px;padding:4px 12px;}
@@ -1429,6 +1497,47 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 </style>
 
 <style>.g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}.g-top .btn-reset{flex:none;margin-top:6px;}</style>
+
+<style id="games-css2">
+.g-slots{display:flex;gap:18px;justify-content:center;margin:8px auto;max-width:1000px;}
+.g-reel{flex:1;background:#fff;border:2px solid #C5D6D2;border-radius:14px;padding:10px 8px;text-align:center;}
+.g-reel .rl{font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E6F6C;}
+.g-reel .rv{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--navy);min-height:1.4em;line-height:1.4;}
+.g-lie{max-width:900px;margin:6px 0;}
+.g-lie .who{display:flex;align-items:center;gap:16px;margin-bottom:8px;}
+.g-lie .who .g-e{font-size:3rem;line-height:1.25;}
+.g-lie .who .g-t{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--navy);}
+.g-lie .who .g-x{font-size:1.4rem;color:#2F6F73;font-weight:600;}
+.g-st{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #C5D6D2;border-radius:12px;padding:6px 18px;margin:5px 0;font:inherit;font-size:1.6rem;color:var(--navy);cursor:pointer;}
+.g-st.t{background:#E6F2E4;border-color:#6FAE63;}
+.g-st.f{background:#F9E5E2;border-color:#D4756A;text-decoration:line-through;}
+.g-round{display:none;}.g-round.on{display:block;}
+.g-mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1100px;margin:6px 0;}
+.g-mc{background:#2F6F73;color:#2F6F73;border:none;border-radius:12px;min-height:66px;font:inherit;font-size:0;line-height:0;font-weight:700;cursor:pointer;}
+.g-mc.up,.g-mc.done{font-size:1.6rem;line-height:1.3;background:#fff;color:var(--navy);border:2px solid #C5D6D2;}
+.g-mc.done{background:#F6F3EA;border-color:#B7791F;}
+.g-cands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin:6px 0;}
+.g-cand{background:#fff;border:2px solid #C5D6D2;border-radius:14px;padding:8px;text-align:center;}
+.g-cand .g-e{font-size:2.8rem;line-height:1.1;display:block;}.g-cand .g-t{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--navy);display:block;}
+.g-cand.ans{border-color:#B7791F;background:#FFF6DF;}
+.g-clues{max-width:900px;margin:6px 0;min-height:110px;}
+.g-clue{font-size:1.7rem;font-weight:600;color:var(--navy);margin:6px 0;display:none;}.g-clue.on{display:block;}
+.g-word{display:flex;gap:12px;justify-content:center;margin:8px 0;min-height:90px;}
+.g-lt{width:72px;height:84px;border-bottom:4px solid #2F6F73;font-family:var(--serif);font-size:3.4rem;font-weight:700;color:var(--navy);text-align:center;line-height:84px;}
+.g-wemoji{text-align:center;font-size:3rem;min-height:1.2em;}
+.g-btns{display:flex;gap:12px;justify-content:center;margin:8px 0;flex-wrap:wrap;}
+.ai-steps{display:flex;align-items:stretch;gap:10px;max-width:1240px;margin:4px 0 10px;}
+.ai-step{flex:1;background:#fff;border:1.5px solid #C5D6D2;border-radius:14px;padding:6px 14px;display:flex;gap:14px;align-items:center;}
+.ai-step .ai-i{font-size:1.9rem;line-height:1;flex:none;}
+.ai-step .ai-h{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy);}
+.ai-step .ai-p{font-size:1.05rem;color:#3a4a47;line-height:1.25;}
+.ai-arrow{align-self:center;font-size:1.9rem;color:#B7791F;font-weight:700;flex:none;}
+.ai-msg{max-width:1240px;border:2.5px solid var(--navy);border-radius:16px;background:#fff;overflow:hidden;}
+.ai-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;padding:5px 12px 5px 18px;}
+.ai-bar span{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:1.1rem;}
+.ai-bar .ai-copy{background:#E8A92B !important;color:#10303A !important;border:none;border-radius:8px;padding:7px 20px;font-size:1.15rem;font-weight:800;cursor:pointer;}
+.ai-text{padding:10px 20px;font-size:1.3rem;line-height:1.5;color:#10303A;}
+</style>
 </head>
 <body>
 <div id="progBar"></div>
@@ -1627,7 +1736,7 @@ textarea.free{width:100%;min-height:300px;font-size:1.35rem;line-height:1.7;padd
 <div class="banner banner-hw"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div>
 <div class="slide-main"><div class="content">
 <h2>Practice with AI</h2>
-<p class="instruction">Copy the message and paste it into your favorite AI chat.<br>Practice for five minutes.</p><div class="card" style="max-width:980px;font-size:1.3rem;line-height:1.7;"><div id="aiPrompt">You are my friendly English teacher. I am a beginner. Let's review Unit 1: I&rsquo;m, you&rsquo;re, we&rsquo;re, he&rsquo;s, she&rsquo;s, they&rsquo;re, countries, nationalities, and greetings. Ask me one short question at a time. Use very simple English. At the end, show me my mistakes and the correct sentences.</div></div><div class="btn-row" style="justify-content:flex-start;"><button class="btn-check" onclick="copyPrompt(this)">Copy the message</button></div>
+<p class="instruction">Copy the message and paste it into an AI chat.<br>Practice for five minutes.</p><div class="ai-steps"><div class="ai-step"><span class="ai-i">📋</span><div><div class="ai-h">Copy</div><div class="ai-p">Copy the message below.</div></div></div><span class="ai-arrow">&rsaquo;</span><div class="ai-step"><span class="ai-i">💬</span><div><div class="ai-h">Open</div><div class="ai-p">Open ChatGPT or any AI chat.</div></div></div><span class="ai-arrow">&rsaquo;</span><div class="ai-step"><span class="ai-i">⌨️</span><div><div class="ai-h">Paste</div><div class="ai-p">Paste it, press Enter, and answer in English.</div></div></div></div><div class="ai-msg"><div class="ai-bar"><span>Copy this message</span><button class="ai-copy" onclick="copyPrompt(this)">Copy the message</button></div><div class="ai-text" id="aiPrompt">You are my friendly English teacher. I am a beginner. Let's review Unit 1: I&rsquo;m, you&rsquo;re, we&rsquo;re, he&rsquo;s, she&rsquo;s, they&rsquo;re, countries, nationalities, and greetings. Ask me one short question at a time. Use very simple English. At the end, show me my mistakes and the correct sentences.</div></div>
 </div></div>
 </div>
 
@@ -2328,6 +2437,61 @@ function copyPrompt(btn){var t=document.getElementById('aiPrompt').textContent;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()});}else{fb();}
  function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
 </script>
+<script id="games-js">
+var GAME_LISTS={
+ g1:[{e:'🏢',t:'8:30 a.m.',x:'at the office door'},{e:'☕',t:'10:15 a.m.',x:'in the café'},{e:'🛗',t:'11:45 a.m.',x:'in the elevator'},{e:'🍽️',t:'1:00 p.m.',x:'at the cafeteria'},{e:'🏫',t:'3:30 p.m.',x:'in the school hall'},{e:'🌆',t:'6:15 p.m.',x:'outside the building'},{e:'🌙',t:'8:00 p.m.',x:'at a dinner party'}]
+};
+var gameUsed={};
+function gameDraw(id){
+ var list=GAME_LISTS[id],card=document.getElementById('card-'+id),cnt=document.getElementById('cnt-'+id);
+ if(!gameUsed[id]||gameUsed[id].length>=list.length)gameUsed[id]=[];
+ var left=list.map(function(_,i){return i;}).filter(function(i){return gameUsed[id].indexOf(i)<0;});
+ var pick=left[Math.floor(Math.random()*left.length)];gameUsed[id].push(pick);
+ var n=0;card.classList.add('spin');
+ var iv=setInterval(function(){var r=list[Math.floor(Math.random()*list.length)];card.querySelector('.g-e').textContent=r.e;card.querySelector('.g-t').textContent=r.t;card.querySelector('.g-x').textContent='';n++;
+  if(n>=10){clearInterval(iv);card.classList.remove('spin');var p=list[pick];card.querySelector('.g-e').textContent=p.e;card.querySelector('.g-t').textContent=p.t;card.querySelector('.g-x').textContent=p.x;if(cnt)cnt.textContent=gameUsed[id].length+' / '+list.length;}},70);
+}
+function gameDoor(btn){
+ if(!btn.classList.contains('closed'))return;
+ btn.classList.remove('closed');btn.classList.add('open');btn.innerHTML=btn.dataset.html;
+ var box=btn.closest('.g-doors');if(!box.querySelector('.closed')){var d=document.getElementById(box.dataset.done);if(d)d.textContent='Everyone met! 🎉';}
+}
+function gameDoorsReset(id){var box=document.getElementById(id);box.querySelectorAll('.g-door').forEach(function(b){b.classList.remove('open');b.classList.add('closed');b.innerHTML='<span class="g-e">🚪</span>';});var d=document.getElementById(box.dataset.done);if(d)d.textContent='';}
+function gameOut(el){el.classList.toggle('out');}
+function gameWhoReset(id){document.getElementById(id).querySelectorAll('.gw').forEach(function(g){g.classList.remove('out');});}
+</script>
+<script id="games-js2">
+GAME_LISTS.g0=[{e:'🐇',t:'',x:'I speak very fast.'},{e:'🔇',t:'',x:'You can’t hear my voice.'},{e:'🌀',t:'',x:'I say a long sentence. You don’t understand.'},{e:'🔁',t:'',x:'You want to hear it one more time.'},{e:'❓',t:'',x:'You see a new word. You want to know the meaning.'},{e:'🗣️',t:'',x:'You don’t know a word in English.'}];
+var SLOTS={s1a:[['Ana','Kenji','Maria','Tom','Emma','Luca'],['Sam','Lucia','Chen','Paul','Rita','Omar'],['Brazil','Japan','Spain','the U.S.','the U.K.','Italy','Mexico','China','Ecuador']]};
+function slotSpin(id){
+ var box=document.getElementById(id),rv=box.querySelectorAll('.rv'),L=SLOTS[id],res=[];
+ res[0]=L[0][Math.floor(Math.random()*L[0].length)];res[1]=L[1][Math.floor(Math.random()*L[1].length)];res[2]=L[2][Math.floor(Math.random()*L[2].length)];
+ rv.forEach(function(el,k){var n=0,iv=setInterval(function(){el.textContent=L[k][Math.floor(Math.random()*L[k].length)];n++;if(n>=8+k*5){clearInterval(iv);el.textContent=res[k];}},70);});
+}
+function lieShow(id,n){var box=document.getElementById(id),rs=box.querySelectorAll('.g-round');rs.forEach(function(r,i){r.classList.toggle('on',i===n);r.querySelectorAll('.g-st').forEach(function(b){b.classList.remove('t','f');});});box.dataset.r=n;}
+function lieNext(id){var box=document.getElementById(id),n=(parseInt(box.dataset.r||'0',10)+1)%box.querySelectorAll('.g-round').length;lieShow(id,n);}
+function lieTap(b){b.classList.toggle(b.dataset.t==='1'?'t':'f');}
+var memFirst=null,memLock=false;
+function memTap(b){if(memLock||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');
+ if(!memFirst){memFirst=b;return;}
+ var a=memFirst;memFirst=null;
+ if(a.dataset.p===b.dataset.p){a.classList.remove('up');b.classList.remove('up');a.classList.add('done');b.classList.add('done');}
+ else{memLock=true;setTimeout(function(){a.classList.remove('up');b.classList.remove('up');memLock=false;},1300);}
+}
+function memReset(id){document.getElementById(id).querySelectorAll('.g-mc').forEach(function(c){c.classList.remove('up','done');});memFirst=null;memLock=false;}
+var CLS={};
+function clueState(id){var box=document.getElementById(id);var r=parseInt(box.dataset.r||'0',10),c=parseInt(box.dataset.c||'0',10);return {box:box,r:r,c:c};}
+function clueApply(id){var s=clueState(id);s.box.querySelectorAll('.g-round').forEach(function(rd,i){rd.classList.toggle('on',i===s.r);rd.querySelectorAll('.g-clue').forEach(function(cl,j){cl.classList.toggle('on',j<s.c);});});s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.remove('ans');});}
+function clueNext(id){var s=clueState(id);var cl=s.box.querySelectorAll('.g-round')[s.r].querySelectorAll('.g-clue');if(s.c<cl.length){s.box.dataset.c=s.c+1;clueApply(id);}}
+function clueAnswer(id){var s=clueState(id);var a=s.box.querySelectorAll('.g-round')[s.r].dataset.a;s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.toggle('ans',c.dataset.n===a);});}
+function clueRound(id){var s=clueState(id);var n=s.box.querySelectorAll('.g-round').length;s.box.dataset.r=(s.r+1)%n;s.box.dataset.c=0;clueApply(id);}
+var WORDS=[['LISTEN','👂'],['READ','📖'],['WRITE','✍️'],['WATCH','📺']];
+function wordInit(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10);var w=WORDS[n][0];box.dataset.k=0;var h='';for(var i=0;i<w.length;i++)h+='<div class="g-lt"></div>';box.querySelector('.g-word').innerHTML=h;box.querySelector('.g-wemoji').textContent='';}
+function wordNext(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),k=parseInt(box.dataset.k||'0',10),w=WORDS[n][0];
+ if(k<w.length){box.querySelectorAll('.g-lt')[k].textContent=w[k];box.dataset.k=k+1;if(k+1===w.length)box.querySelector('.g-wemoji').textContent=WORDS[n][1];}}
+function wordShow(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),w=WORDS[n][0];box.querySelectorAll('.g-lt').forEach(function(l,i){l.textContent=w[i];});box.dataset.k=w.length;box.querySelector('.g-wemoji').textContent=WORDS[n][1];}
+function wordAgain(id){var box=document.getElementById(id);box.dataset.w=(parseInt(box.dataset.w||'0',10)+1)%WORDS.length;wordInit(id);}
+</script>
 <script id="c1c-js">
 function rcOpen(btn){btn.parentElement.classList.toggle('open');}
 checkWbSlide=function(sid){var box=document.getElementById(sid);box.querySelectorAll('.wb-blank').forEach(function(b){b.classList.remove('correct','wrong');if(!b.classList.contains('filled'))return;var t=norm(b.textContent);var ok=b.dataset.ans.split('|').some(function(a){return norm(a)===t;});b.classList.add(ok?'correct':'wrong');});};
@@ -2359,6 +2523,38 @@ function gameDoor(btn){
 function gameDoorsReset(id){var box=document.getElementById(id);box.querySelectorAll('.g-door').forEach(function(b){b.classList.remove('open');b.classList.add('closed');b.innerHTML='<span class="g-e">🚪</span>';});var d=document.getElementById(box.dataset.done);if(d)d.textContent='';}
 function gameOut(el){el.classList.toggle('out');}
 function gameWhoReset(id){document.getElementById(id).querySelectorAll('.gw').forEach(function(g){g.classList.remove('out');});}
+</script>
+<script id="games-js2">
+GAME_LISTS.g0=[{e:'🐇',t:'',x:'I speak very fast.'},{e:'🔇',t:'',x:'You can’t hear my voice.'},{e:'🌀',t:'',x:'I say a long sentence. You don’t understand.'},{e:'🔁',t:'',x:'You want to hear it one more time.'},{e:'❓',t:'',x:'You see a new word. You want to know the meaning.'},{e:'🗣️',t:'',x:'You don’t know a word in English.'}];
+var SLOTS={s1a:[['Ana','Kenji','Maria','Tom','Emma','Luca'],['Sam','Lucia','Chen','Paul','Rita','Omar'],['Brazil','Japan','Spain','the U.S.','the U.K.','Italy','Mexico','China','Ecuador']]};
+function slotSpin(id){
+ var box=document.getElementById(id),rv=box.querySelectorAll('.rv'),L=SLOTS[id],res=[];
+ res[0]=L[0][Math.floor(Math.random()*L[0].length)];res[1]=L[1][Math.floor(Math.random()*L[1].length)];res[2]=L[2][Math.floor(Math.random()*L[2].length)];
+ rv.forEach(function(el,k){var n=0,iv=setInterval(function(){el.textContent=L[k][Math.floor(Math.random()*L[k].length)];n++;if(n>=8+k*5){clearInterval(iv);el.textContent=res[k];}},70);});
+}
+function lieShow(id,n){var box=document.getElementById(id),rs=box.querySelectorAll('.g-round');rs.forEach(function(r,i){r.classList.toggle('on',i===n);r.querySelectorAll('.g-st').forEach(function(b){b.classList.remove('t','f');});});box.dataset.r=n;}
+function lieNext(id){var box=document.getElementById(id),n=(parseInt(box.dataset.r||'0',10)+1)%box.querySelectorAll('.g-round').length;lieShow(id,n);}
+function lieTap(b){b.classList.toggle(b.dataset.t==='1'?'t':'f');}
+var memFirst=null,memLock=false;
+function memTap(b){if(memLock||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');
+ if(!memFirst){memFirst=b;return;}
+ var a=memFirst;memFirst=null;
+ if(a.dataset.p===b.dataset.p){a.classList.remove('up');b.classList.remove('up');a.classList.add('done');b.classList.add('done');}
+ else{memLock=true;setTimeout(function(){a.classList.remove('up');b.classList.remove('up');memLock=false;},1300);}
+}
+function memReset(id){document.getElementById(id).querySelectorAll('.g-mc').forEach(function(c){c.classList.remove('up','done');});memFirst=null;memLock=false;}
+var CLS={};
+function clueState(id){var box=document.getElementById(id);var r=parseInt(box.dataset.r||'0',10),c=parseInt(box.dataset.c||'0',10);return {box:box,r:r,c:c};}
+function clueApply(id){var s=clueState(id);s.box.querySelectorAll('.g-round').forEach(function(rd,i){rd.classList.toggle('on',i===s.r);rd.querySelectorAll('.g-clue').forEach(function(cl,j){cl.classList.toggle('on',j<s.c);});});s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.remove('ans');});}
+function clueNext(id){var s=clueState(id);var cl=s.box.querySelectorAll('.g-round')[s.r].querySelectorAll('.g-clue');if(s.c<cl.length){s.box.dataset.c=s.c+1;clueApply(id);}}
+function clueAnswer(id){var s=clueState(id);var a=s.box.querySelectorAll('.g-round')[s.r].dataset.a;s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.toggle('ans',c.dataset.n===a);});}
+function clueRound(id){var s=clueState(id);var n=s.box.querySelectorAll('.g-round').length;s.box.dataset.r=(s.r+1)%n;s.box.dataset.c=0;clueApply(id);}
+var WORDS=[['LISTEN','👂'],['READ','📖'],['WRITE','✍️'],['WATCH','📺']];
+function wordInit(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10);var w=WORDS[n][0];box.dataset.k=0;var h='';for(var i=0;i<w.length;i++)h+='<div class="g-lt"></div>';box.querySelector('.g-word').innerHTML=h;box.querySelector('.g-wemoji').textContent='';}
+function wordNext(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),k=parseInt(box.dataset.k||'0',10),w=WORDS[n][0];
+ if(k<w.length){box.querySelectorAll('.g-lt')[k].textContent=w[k];box.dataset.k=k+1;if(k+1===w.length)box.querySelector('.g-wemoji').textContent=WORDS[n][1];}}
+function wordShow(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),w=WORDS[n][0];box.querySelectorAll('.g-lt').forEach(function(l,i){l.textContent=w[i];});box.dataset.k=w.length;box.querySelector('.g-wemoji').textContent=WORDS[n][1];}
+function wordAgain(id){var box=document.getElementById(id);box.dataset.w=(parseInt(box.dataset.w||'0',10)+1)%WORDS.length;wordInit(id);}
 </script>
 </body>
 </html>

@@ -1211,6 +1211,74 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 .circ-opt.dim{color:#9AA7A4 !important;border-color:#D3DBD9 !important;background:transparent !important;box-shadow:none !important;text-decoration:line-through;font-weight:500 !important;opacity:.8;}
 .syl .circ-opt.dim{text-decoration:none;}
 </style>
+<style id="games-css">
+.g-card{background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 22px;max-width:640px;margin:4px auto 8px;}
+.g-card .g-e{font-size:2.8rem;line-height:1.1;}
+.g-card .g-t{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--navy);margin:4px 0;}
+.g-card .g-x{font-size:1.5rem;color:#2F6F73;font-weight:600;min-height:2em;}
+.g-card.spin .g-e,.g-card.spin .g-t{opacity:.45;}
+.g-count{font-size:1.1rem;color:#5E6F6C;margin-top:4px;}
+.g-doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1240px;margin:8px 0 12px;}
+.g-door{gap:0;background:#fff;border:1.5px solid #C5D6D2;border-radius:16px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;font:inherit;color:var(--navy);}
+.g-door .g-e{font-size:2.8rem;line-height:1.1;}
+.g-door .g-t{font-family:var(--serif);font-size:2.2rem;font-weight:700;margin:4px 0;}
+.g-door .g-x{font-size:1.25rem;color:#2F6F73;font-weight:600;line-height:1.35;}
+.g-door .g-tm{font-size:1.35rem;font-weight:800;color:#B7791F;margin-top:4px;}
+.g-door.closed .g-e{font-size:3.6rem;}
+.g-door.closed:hover{border-color:#2F6F73;}
+.g-door.open{cursor:default;background:#F6F3EA;}
+.g-done{margin-top:-4px;text-align:center;font-family:var(--serif);font-size:2rem;font-weight:700;color:#2F6F73;min-height:1.6em;}
+.g-who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1320px;margin:8px 0;}
+.g-who .gw{background:#fff;border:1.5px solid #C5D6D2;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;color:var(--navy);}
+.g-who .gw .g-e{font-size:2.6rem;line-height:1.1;}
+.g-who .gw .g-t{font-family:var(--serif);font-size:1.9rem;font-weight:700;}
+.g-who .gw img{width:80px;border-radius:4px;border:1px solid #D5DDDA;margin-top:4px;}
+.g-who .gw.out{opacity:.35;filter:grayscale(1);text-decoration:line-through;}
+</style>
+
+<style>.g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}.g-top .btn-reset{flex:none;margin-top:6px;}</style>
+
+<style id="games-css2">
+.g-slots{display:flex;gap:18px;justify-content:center;margin:8px auto;max-width:1000px;}
+.g-reel{flex:1;background:#fff;border:2px solid #C5D6D2;border-radius:14px;padding:10px 8px;text-align:center;}
+.g-reel .rl{font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E6F6C;}
+.g-reel .rv{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--navy);min-height:1.4em;line-height:1.4;}
+.g-lie{max-width:900px;margin:6px 0;}
+.g-lie .who{display:flex;align-items:center;gap:16px;margin-bottom:8px;}
+.g-lie .who .g-e{font-size:3rem;line-height:1.25;}
+.g-lie .who .g-t{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--navy);}
+.g-lie .who .g-x{font-size:1.4rem;color:#2F6F73;font-weight:600;}
+.g-st{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #C5D6D2;border-radius:12px;padding:6px 18px;margin:5px 0;font:inherit;font-size:1.6rem;color:var(--navy);cursor:pointer;}
+.g-st.t{background:#E6F2E4;border-color:#6FAE63;}
+.g-st.f{background:#F9E5E2;border-color:#D4756A;text-decoration:line-through;}
+.g-round{display:none;}.g-round.on{display:block;}
+.g-mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1100px;margin:6px 0;}
+.g-mc{background:#2F6F73;color:#2F6F73;border:none;border-radius:12px;min-height:66px;font:inherit;font-size:0;line-height:0;font-weight:700;cursor:pointer;}
+.g-mc.up,.g-mc.done{font-size:1.6rem;line-height:1.3;background:#fff;color:var(--navy);border:2px solid #C5D6D2;}
+.g-mc.done{background:#F6F3EA;border-color:#B7791F;}
+.g-cands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin:6px 0;}
+.g-cand{background:#fff;border:2px solid #C5D6D2;border-radius:14px;padding:8px;text-align:center;}
+.g-cand .g-e{font-size:2.8rem;line-height:1.1;display:block;}.g-cand .g-t{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--navy);display:block;}
+.g-cand.ans{border-color:#B7791F;background:#FFF6DF;}
+.g-clues{max-width:900px;margin:6px 0;min-height:110px;}
+.g-clue{font-size:1.7rem;font-weight:600;color:var(--navy);margin:6px 0;display:none;}.g-clue.on{display:block;}
+.g-word{display:flex;gap:12px;justify-content:center;margin:8px 0;min-height:90px;}
+.g-lt{width:72px;height:84px;border-bottom:4px solid #2F6F73;font-family:var(--serif);font-size:3.4rem;font-weight:700;color:var(--navy);text-align:center;line-height:84px;}
+.g-wemoji{text-align:center;font-size:3rem;min-height:1.2em;}
+.g-btns{display:flex;gap:12px;justify-content:center;margin:8px 0;flex-wrap:wrap;}
+.ai-steps{display:flex;align-items:stretch;gap:10px;max-width:1240px;margin:4px 0 10px;}
+.ai-step{flex:1;background:#fff;border:1.5px solid #C5D6D2;border-radius:14px;padding:6px 14px;display:flex;gap:14px;align-items:center;}
+.ai-step .ai-i{font-size:1.9rem;line-height:1;flex:none;}
+.ai-step .ai-h{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy);}
+.ai-step .ai-p{font-size:1.05rem;color:#3a4a47;line-height:1.25;}
+.ai-arrow{align-self:center;font-size:1.9rem;color:#B7791F;font-weight:700;flex:none;}
+.ai-msg{max-width:1240px;border:2.5px solid var(--navy);border-radius:16px;background:#fff;overflow:hidden;}
+.ai-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;padding:5px 12px 5px 18px;}
+.ai-bar span{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:1.1rem;}
+.ai-bar .ai-copy{background:#E8A92B !important;color:#10303A !important;border:none;border-radius:8px;padding:7px 20px;font-size:1.15rem;font-weight:800;cursor:pointer;}
+.ai-text{padding:10px 20px;font-size:1.3rem;line-height:1.5;color:#10303A;}
+</style>
+
 <style id="example-style">
 /* examples always look different: tinted row, EXAMPLE label, bold highlighted answer */
 .ex-row:has(.example-badge){background:#EAF3E4;border-left:4px solid #2E7D32;border-radius:4px;padding:4px 12px;}
@@ -1437,11 +1505,11 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 </div></div>
 </div>
 
-<div class="slide" id="s-cp1">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Checkpoint 1</span></div>
+<div class="slide" id="s-g-mem">
+<div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
 <div class="slide-main"><div class="content">
-<h2>Checkpoint 1</h2>
-<div class="cp-cols"><div class="step-card"><h4>1 &middot; Use it!</h4><div class="card deckcard" id="dk-cp1" style="min-height:150px;margin:6px 0;"><div class="dk-e">🎲</div><div class="dk-t"></div><div class="dk-x">Ready?</div></div><div class="btn-row"><button class="btn-check" onclick="deckDraw('dk-cp1')">&#9654; New situation</button></div></div><div class="step-card"><h4>2 &middot; How was it?</h4><div class="rate-list"><div class="rate-row"><span class="rt">Saying nationalities</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div><div class="rate-row"><span class="rt">Syllables and stress</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div><div class="rate-row"><span class="rt">Listening to the audio</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div></div><p style="margin:6px 0 0;color:#4F7396;font-weight:700;">😀 easy &nbsp; 🙂 OK &nbsp; 😕 hard</p></div></div><div class="step-card" style="margin-top:14px;"><h4>3 &middot; Next</h4><p style="margin:0;font-size:1.3rem;">Next: you talk about people with <i>he's</i>, <i>she's</i> and <i>they're</i>. 🧑‍🤝‍🧑</p></div>
+<h2>Memory pairs</h2>
+<p class="instruction">Find the matching pairs.<br>Say each pair: the country and the nationality.</p><div class="g-mem" id="mem-1b"><button class="g-mc" data-p="1" onclick="memTap(this)">🇮🇹 Italy</button><button class="g-mc" data-p="2" onclick="memTap(this)">Australian</button><button class="g-mc" data-p="0" onclick="memTap(this)">🇨🇦 Canada</button><button class="g-mc" data-p="3" onclick="memTap(this)">🇨🇴 Colombia</button><button class="g-mc" data-p="5" onclick="memTap(this)">🇯🇵 Japan</button><button class="g-mc" data-p="2" onclick="memTap(this)">🇦🇺 Australia</button><button class="g-mc" data-p="0" onclick="memTap(this)">Canadian</button><button class="g-mc" data-p="1" onclick="memTap(this)">Italian</button><button class="g-mc" data-p="4" onclick="memTap(this)">Brazilian</button><button class="g-mc" data-p="5" onclick="memTap(this)">Japanese</button><button class="g-mc" data-p="4" onclick="memTap(this)">🇧🇷 Brazil</button><button class="g-mc" data-p="3" onclick="memTap(this)">Colombian</button></div><div class="g-btns"><button class="btn-reset" onclick="memReset('mem-1b')">Reset</button></div>
 </div></div>
 </div>
 
@@ -1486,11 +1554,11 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 </div></div>
 </div>
 
-<div class="slide" id="s-cp2">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Checkpoint 2</span></div>
+<div class="slide" id="s-g-clue">
+<div class="banner banner-speaking"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Speaking game</span></div>
 <div class="slide-main"><div class="content">
-<h2>Checkpoint 2</h2>
-<div class="cp-cols"><div class="step-card"><h4>1 &middot; Use it!</h4><div class="card deckcard" id="dk-cp2" style="min-height:150px;margin:6px 0;"><div class="dk-e">🎲</div><div class="dk-t"></div><div class="dk-x">Ready?</div></div><div class="btn-row"><button class="btn-check" onclick="deckDraw('dk-cp2')">&#9654; New situation</button></div></div><div class="step-card"><h4>2 &middot; How was it?</h4><div class="rate-list"><div class="rate-row"><span class="rt">Saying <i>he's</i>, <i>she's</i>, <i>they're</i></span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div><div class="rate-row"><span class="rt">Talking about my friends</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div><div class="rate-row"><span class="rt">Listening to Mia</span><button onclick="ratePick(this)" aria-label="easy">😀</button><button onclick="ratePick(this)" aria-label="OK">🙂</button><button onclick="ratePick(this)" aria-label="hard">😕</button></div></div><p style="margin:6px 0 0;color:#4F7396;font-weight:700;">😀 easy &nbsp; 🙂 OK &nbsp; 😕 hard</p></div></div><div class="step-card" style="margin-top:14px;"><h4>3 &middot; Next</h4><p style="margin:0;font-size:1.3rem;">Next: you say <b>no</b> and ask questions with <i>he</i>, <i>she</i> and <i>they</i>. 🙅</p></div>
+<h2>Who is it?</h2>
+<p class="instruction">Read the clues one by one.<br>Who is it?</p><div id="clue-1b" data-r="0" data-c="0"><div class="g-cands"><div class="g-cand" data-n="Ana"><span class="g-e">👩</span><span class="g-t">Ana</span></div><div class="g-cand" data-n="Kenji"><span class="g-e">👨</span><span class="g-t">Kenji</span></div><div class="g-cand" data-n="Emma"><span class="g-e">👩</span><span class="g-t">Emma</span></div><div class="g-cand" data-n="Luca"><span class="g-e">👨</span><span class="g-t">Luca</span></div></div><div class="g-clues"><div class="g-round on" data-a="Ana"><div class="g-clue">She’s not British.</div><div class="g-clue">She’s from Brazil.</div></div><div class="g-round" data-a="Kenji"><div class="g-clue">He’s not Italian.</div><div class="g-clue">He’s Japanese.</div></div><div class="g-round" data-a="Emma"><div class="g-clue">She’s not from Brazil.</div><div class="g-clue">She’s from the U.K.</div></div><div class="g-round" data-a="Luca"><div class="g-clue">He’s not Japanese.</div><div class="g-clue">He’s from Italy.</div></div></div><div class="g-btns"><button class="btn-check" onclick="clueNext('clue-1b')">Next clue</button><button class="btn-reset" onclick="clueAnswer('clue-1b')">Show who</button><button class="btn-reset" onclick="clueRound('clue-1b')">Next person</button></div></div>
 </div></div>
 </div>
 
@@ -1602,22 +1670,6 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 </div></div>
 </div>
 
-<div class="slide" id="s-cp3">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Checkpoint 3</span></div>
-<div class="slide-main"><div class="content">
-<h2>I can&hellip;</h2>
-<p class="instruction">What can you do now?<br>What do you want to practice again?</p><div class="cando"><button onclick="this.classList.toggle('on')">say nationalities</button><button onclick="this.classList.toggle('on')">say which syllable is stressed</button><button onclick="this.classList.toggle('on')">say <i>he's</i>, <i>she's</i> and <i>they're</i></button><button onclick="this.classList.toggle('on')">say <i>he's not</i> and <i>they're not</i></button><button onclick="this.classList.toggle('on')">ask <i>Is he &hellip; ?</i> and <i>Are they &hellip; ?</i></button><button onclick="this.classList.toggle('on')">use <i>this is</i> and <i>these are</i></button></div><div class="step-card" style="margin-top:14px;"><h4>The hardest part today was&hellip;</h4><div class="choice-row" style="margin:6px 0 0;"><button onclick="choicePick(this)">🎧 Listening</button><button onclick="choicePick(this)">🗣️ Speaking</button><button onclick="choicePick(this)">🔤 The nationalities</button><button onclick="choicePick(this)">❓ The questions</button></div></div>
-</div></div>
-</div>
-
-<div class="slide" id="s-next">
-<div class="banner banner-review"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Plan together</span></div>
-<div class="slide-main"><div class="content">
-<h2>What's next?</h2>
-<p class="instruction">What is your next step: A or B?</p><div class="two-pic" style="grid-template-columns:repeat(2,1fr);max-width:900px;"><div class="step-card"><h4>Option A</h4><p style="font-size:1.35rem;margin:0;">🤝 <b>Meet and greet people</b><br>Everyday English</p></div><div class="step-card"><h4>Option B</h4><p style="font-size:1.35rem;margin:0;">🌎 <b>More practice</b><br>He's / She's / They're</p></div></div><div class="choice-row"><button onclick="choicePick(this)">I choose A</button><button onclick="choicePick(this)">I choose B</button></div><div class="gram-note">📝 Homework: do the exercises.<br>Tell a friend about three famous people: <i>He's &hellip; / She's &hellip; / They're &hellip;</i></div>
-</div></div>
-</div>
-
 <div class="slide" id="hw-cover"><div class="cv-top"><div class="cv-kicker"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div><div class="cv-brand">Conversational English &middot; with teacher Nanda</div><div class="cv-title">He&rsquo;s<br><em>Ecuadorian</em></div><div class="cv-rule"></div><div class="cv-sub">Homework</div></div><svg class="cv-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1180" cy="200" r="64" fill="#F2C46B" opacity=".9"/><polygon points="0,400 0,185 165,166 271,177 438,170 608,163 706,162 797,142 947,184 1107,186 1221,155 1371,166 1531,170 1600,200 1600,400" fill="#2D5683"/><polygon points="0,400 0,220 109,246 218,227 357,213 448,218 546,250 711,258 839,211 932,243 1082,222 1221,215 1365,235 1528,232 1600,260 1600,400" fill="#244A72"/><polygon points="0,400 0,330 80,324 160,322 240,323 320,323 400,319 480,310 560,300 640,294 720,295 800,304 880,316 960,327 1040,332 1120,331 1200,329 1280,328 1360,331 1440,336 1520,340 1600,337 1680,328 1600,400" fill="#1B3C5E" opacity="1"/><polygon points="0,400 0,360 80,367 160,373 240,377 320,376 400,373 480,370 560,369 640,370 720,371 800,369 880,365 960,359 1040,353 1120,350 1200,352 1280,357 1360,363 1440,367 1520,368 1600,368 1680,367 1600,400" fill="#122D49" opacity="1"/></svg></div>
 <div class="slide" id="hw-1a">
 <div class="banner banner-hw"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div>
@@ -1655,7 +1707,7 @@ body.on-cover #nav .nav-cover { display:inline-flex; }
 <div class="banner banner-hw"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div>
 <div class="slide-main"><div class="content">
 <h2>HW5 &mdash; Practice with AI</h2>
-<p class="instruction">Copy the message and paste it into your favorite AI chat.<br>Practice for five minutes.</p><div class="card" style="max-width:980px;font-size:1.3rem;line-height:1.7;"><div id="aiPrompt">You are my friendly English teacher. I am a beginner. Let's practice he's, she's and they're with nationalities. Ask me one short question at a time, for example: Is she Spanish? Use very simple English. If I make a mistake, show me the correct sentence.</div></div><div class="btn-row" style="justify-content:flex-start;"><button class="btn-check" onclick="copyPrompt(this)">Copy the message</button></div>
+<p class="instruction">Copy the message and paste it into an AI chat.<br>Practice for five minutes.</p><div class="ai-steps"><div class="ai-step"><span class="ai-i">📋</span><div><div class="ai-h">Copy</div><div class="ai-p">Copy the message below.</div></div></div><span class="ai-arrow">&rsaquo;</span><div class="ai-step"><span class="ai-i">💬</span><div><div class="ai-h">Open</div><div class="ai-p">Open ChatGPT or any AI chat.</div></div></div><span class="ai-arrow">&rsaquo;</span><div class="ai-step"><span class="ai-i">⌨️</span><div><div class="ai-h">Paste</div><div class="ai-p">Paste it, press Enter, and answer in English.</div></div></div></div><div class="ai-msg"><div class="ai-bar"><span>Copy this message</span><button class="ai-copy" onclick="copyPrompt(this)">Copy the message</button></div><div class="ai-text" id="aiPrompt">You are my friendly English teacher. I am a beginner. Let's practice he's, she's and they're with nationalities. Ask me one short question at a time, for example: Is she Spanish? Use very simple English. If I make a mistake, show me the correct sentence.</div></div>
 </div></div>
 </div>
 
@@ -1695,8 +1747,8 @@ function resetGx7(sid){
   resetCircSlide(sid);
   document.querySelectorAll('#'+sid+' .gx-row').forEach(function(row){row.classList.remove('need-fix');var i=row.querySelector('.ans-input');i.value='';i.classList.remove('correct','wrong','empty-warn');});
 }
-var slideIds = ["s1", "s-lead", "s-1a", "s-1b", "s-1d", "s-1e", "s-vf1", "s-vf2", "s-cp1", "s-2a", "s-gf5", "s-gx5", "s-2d", "s-3a", "s-cp2", "s-4a", "s-gf6", "s-gf7", "s-gf8", "s-gx6", "s-gx7", "s-gx8", "s-4c", "s-lp", "s-lp2", "s-5p", "s-5a", "s-5b", "s-cp3", "s-next", "hw-cover", "hw-1a", "hw-1b", "hw-2", "hw-4", "hw-5"];
-var slideLabels = ["Cover", "Lead-in - Sports", "Vocabulary - Do you know them?", "Vocabulary - Match the nationalities", "Pronunciation - Stressed syllable", "Pronunciation - Which syllable is stressed?", "Vocabulary - Countries and nationalities", "Speaking - Say the nationality", "Checkpoint 1", "Grammar - Who are they?", "Grammar - he / she / they affirmative", "Grammar - He's, she's or they're", "Writing - Write about the people", "Listening - Mia and her friends", "Checkpoint 2", "Grammar - Negative and questions chart", "Grammar - Negative", "Grammar - Questions and short answers", "Grammar - Wh- questions", "Grammar - Negative sentences", "Grammar - Correct the questions", "Grammar - Complete the conversations", "Grammar - Mini-conversations", "Grammar - this / these", "Speaking - Who are they?", "Speaking - Look at the people", "Speaking - Student's page", "Speaking - Teacher's page", "Checkpoint 3 - I can...", "Plan together - Next step", "Homework Cover", "HW1 - Complete the sentences", "HW2 - Complete the conversations", "HW3 - Nationalities", "HW4 - Write about famous people", "HW5 - Practice with AI"];
+var slideIds = ["s1", "s-lead", "s-1a", "s-1b", "s-1d", "s-1e", "s-vf1", "s-vf2", "s-g-mem", "s-2a", "s-gf5", "s-gx5", "s-2d", "s-3a", "s-g-clue", "s-4a", "s-gf6", "s-gf7", "s-gf8", "s-gx6", "s-gx7", "s-gx8", "s-4c", "s-lp", "s-lp2", "s-5p", "s-5a", "s-5b", "hw-cover", "hw-1a", "hw-1b", "hw-2", "hw-4", "hw-5"];
+var slideLabels = ["Cover", "Lead-in - Sports", "Vocabulary - Do you know them?", "Vocabulary - Match the nationalities", "Pronunciation - Stressed syllable", "Pronunciation - Which syllable is stressed?", "Vocabulary - Countries and nationalities", "Speaking - Say the nationality", "Speaking game - Memory pairs", "Grammar - Who are they?", "Grammar - he / she / they affirmative", "Grammar - He's, she's or they're", "Writing - Write about the people", "Listening - Mia and her friends", "Speaking game - Who is it?", "Grammar - Negative and questions chart", "Grammar - Negative", "Grammar - Questions and short answers", "Grammar - Wh- questions", "Grammar - Negative sentences", "Grammar - Correct the questions", "Grammar - Complete the conversations", "Grammar - Mini-conversations", "Grammar - this / these", "Speaking - Who are they?", "Speaking - Look at the people", "Speaking - Student's page", "Speaking - Teacher's page", "Homework Cover", "HW1 - Complete the sentences", "HW2 - Complete the conversations", "HW3 - Nationalities", "HW4 - Write about famous people", "HW5 - Practice with AI"];
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
 var notesStoreKey = 'aefNotes::' + document.title;
@@ -2355,6 +2407,61 @@ function copyPrompt(btn){var t=document.getElementById('aiPrompt').textContent;
  function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent='Copy the message';},1800);}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()});}else{fb();}
  function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+</script>
+<script id="games-js">
+var GAME_LISTS={
+ g1:[{e:'🏢',t:'8:30 a.m.',x:'at the office door'},{e:'☕',t:'10:15 a.m.',x:'in the café'},{e:'🛗',t:'11:45 a.m.',x:'in the elevator'},{e:'🍽️',t:'1:00 p.m.',x:'at the cafeteria'},{e:'🏫',t:'3:30 p.m.',x:'in the school hall'},{e:'🌆',t:'6:15 p.m.',x:'outside the building'},{e:'🌙',t:'8:00 p.m.',x:'at a dinner party'}]
+};
+var gameUsed={};
+function gameDraw(id){
+ var list=GAME_LISTS[id],card=document.getElementById('card-'+id),cnt=document.getElementById('cnt-'+id);
+ if(!gameUsed[id]||gameUsed[id].length>=list.length)gameUsed[id]=[];
+ var left=list.map(function(_,i){return i;}).filter(function(i){return gameUsed[id].indexOf(i)<0;});
+ var pick=left[Math.floor(Math.random()*left.length)];gameUsed[id].push(pick);
+ var n=0;card.classList.add('spin');
+ var iv=setInterval(function(){var r=list[Math.floor(Math.random()*list.length)];card.querySelector('.g-e').textContent=r.e;card.querySelector('.g-t').textContent=r.t;card.querySelector('.g-x').textContent='';n++;
+  if(n>=10){clearInterval(iv);card.classList.remove('spin');var p=list[pick];card.querySelector('.g-e').textContent=p.e;card.querySelector('.g-t').textContent=p.t;card.querySelector('.g-x').textContent=p.x;if(cnt)cnt.textContent=gameUsed[id].length+' / '+list.length;}},70);
+}
+function gameDoor(btn){
+ if(!btn.classList.contains('closed'))return;
+ btn.classList.remove('closed');btn.classList.add('open');btn.innerHTML=btn.dataset.html;
+ var box=btn.closest('.g-doors');if(!box.querySelector('.closed')){var d=document.getElementById(box.dataset.done);if(d)d.textContent='Everyone met! 🎉';}
+}
+function gameDoorsReset(id){var box=document.getElementById(id);box.querySelectorAll('.g-door').forEach(function(b){b.classList.remove('open');b.classList.add('closed');b.innerHTML='<span class="g-e">🚪</span>';});var d=document.getElementById(box.dataset.done);if(d)d.textContent='';}
+function gameOut(el){el.classList.toggle('out');}
+function gameWhoReset(id){document.getElementById(id).querySelectorAll('.gw').forEach(function(g){g.classList.remove('out');});}
+</script>
+<script id="games-js2">
+GAME_LISTS.g0=[{e:'🐇',t:'',x:'I speak very fast.'},{e:'🔇',t:'',x:'You can’t hear my voice.'},{e:'🌀',t:'',x:'I say a long sentence. You don’t understand.'},{e:'🔁',t:'',x:'You want to hear it one more time.'},{e:'❓',t:'',x:'You see a new word. You want to know the meaning.'},{e:'🗣️',t:'',x:'You don’t know a word in English.'}];
+var SLOTS={s1a:[['Ana','Kenji','Maria','Tom','Emma','Luca'],['Sam','Lucia','Chen','Paul','Rita','Omar'],['Brazil','Japan','Spain','the U.S.','the U.K.','Italy','Mexico','China','Ecuador']]};
+function slotSpin(id){
+ var box=document.getElementById(id),rv=box.querySelectorAll('.rv'),L=SLOTS[id],res=[];
+ res[0]=L[0][Math.floor(Math.random()*L[0].length)];res[1]=L[1][Math.floor(Math.random()*L[1].length)];res[2]=L[2][Math.floor(Math.random()*L[2].length)];
+ rv.forEach(function(el,k){var n=0,iv=setInterval(function(){el.textContent=L[k][Math.floor(Math.random()*L[k].length)];n++;if(n>=8+k*5){clearInterval(iv);el.textContent=res[k];}},70);});
+}
+function lieShow(id,n){var box=document.getElementById(id),rs=box.querySelectorAll('.g-round');rs.forEach(function(r,i){r.classList.toggle('on',i===n);r.querySelectorAll('.g-st').forEach(function(b){b.classList.remove('t','f');});});box.dataset.r=n;}
+function lieNext(id){var box=document.getElementById(id),n=(parseInt(box.dataset.r||'0',10)+1)%box.querySelectorAll('.g-round').length;lieShow(id,n);}
+function lieTap(b){b.classList.toggle(b.dataset.t==='1'?'t':'f');}
+var memFirst=null,memLock=false;
+function memTap(b){if(memLock||b.classList.contains('up')||b.classList.contains('done'))return;b.classList.add('up');
+ if(!memFirst){memFirst=b;return;}
+ var a=memFirst;memFirst=null;
+ if(a.dataset.p===b.dataset.p){a.classList.remove('up');b.classList.remove('up');a.classList.add('done');b.classList.add('done');}
+ else{memLock=true;setTimeout(function(){a.classList.remove('up');b.classList.remove('up');memLock=false;},1300);}
+}
+function memReset(id){document.getElementById(id).querySelectorAll('.g-mc').forEach(function(c){c.classList.remove('up','done');});memFirst=null;memLock=false;}
+var CLS={};
+function clueState(id){var box=document.getElementById(id);var r=parseInt(box.dataset.r||'0',10),c=parseInt(box.dataset.c||'0',10);return {box:box,r:r,c:c};}
+function clueApply(id){var s=clueState(id);s.box.querySelectorAll('.g-round').forEach(function(rd,i){rd.classList.toggle('on',i===s.r);rd.querySelectorAll('.g-clue').forEach(function(cl,j){cl.classList.toggle('on',j<s.c);});});s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.remove('ans');});}
+function clueNext(id){var s=clueState(id);var cl=s.box.querySelectorAll('.g-round')[s.r].querySelectorAll('.g-clue');if(s.c<cl.length){s.box.dataset.c=s.c+1;clueApply(id);}}
+function clueAnswer(id){var s=clueState(id);var a=s.box.querySelectorAll('.g-round')[s.r].dataset.a;s.box.querySelectorAll('.g-cand').forEach(function(c){c.classList.toggle('ans',c.dataset.n===a);});}
+function clueRound(id){var s=clueState(id);var n=s.box.querySelectorAll('.g-round').length;s.box.dataset.r=(s.r+1)%n;s.box.dataset.c=0;clueApply(id);}
+var WORDS=[['LISTEN','👂'],['READ','📖'],['WRITE','✍️'],['WATCH','📺']];
+function wordInit(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10);var w=WORDS[n][0];box.dataset.k=0;var h='';for(var i=0;i<w.length;i++)h+='<div class="g-lt"></div>';box.querySelector('.g-word').innerHTML=h;box.querySelector('.g-wemoji').textContent='';}
+function wordNext(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),k=parseInt(box.dataset.k||'0',10),w=WORDS[n][0];
+ if(k<w.length){box.querySelectorAll('.g-lt')[k].textContent=w[k];box.dataset.k=k+1;if(k+1===w.length)box.querySelector('.g-wemoji').textContent=WORDS[n][1];}}
+function wordShow(id){var box=document.getElementById(id);var n=parseInt(box.dataset.w||'0',10),w=WORDS[n][0];box.querySelectorAll('.g-lt').forEach(function(l,i){l.textContent=w[i];});box.dataset.k=w.length;box.querySelector('.g-wemoji').textContent=WORDS[n][1];}
+function wordAgain(id){var box=document.getElementById(id);box.dataset.w=(parseInt(box.dataset.w||'0',10)+1)%WORDS.length;wordInit(id);}
 </script>
 </body>
 </html>
