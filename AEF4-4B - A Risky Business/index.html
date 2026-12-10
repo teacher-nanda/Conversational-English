@@ -880,6 +880,16 @@
   </div></div>
 </div>
 
+<div class="slide" id="s-sp-a">
+  <div class="banner banner-speaking">💬 Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>If … ?</h2>
+    <p class="instruction">Spin the roulette and finish the sentence. Say if it is always true or only a possibility.</p>
+    <div class="sp-card" id="spa-card"><div class="sp-k">Ready?</div><div class="sp-q" id="spa-q">Press Spin.</div><div class="sp-h" id="spa-h"></div></div>
+    <div class="btn-row"><button class="btn-check" onclick="spaSpin()">🎡 Spin</button></div>
+  </div></div>
+</div>
+
 <!-- ============ GRAMMAR: FUTURE TIME CLAUSES ============ -->
 <div class="slide" id="s-gram-future">
   <div class="banner banner-grammar">📐 Grammar</div>
@@ -990,6 +1000,17 @@
   </div></div>
 </div>
 
+<div class="slide" id="s-sp-b">
+  <div class="banner banner-speaking">💬 Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>Make a plan</h2>
+    <p class="instruction">Spin the machine. Make a true sentence about your own plans.</p>
+    <div class="sp-reels"><div class="sp-reel first" id="spb-1">?</div><div class="sp-reel" id="spb-2">?</div></div>
+    <div class="sp-h" style="font-size:1.2rem;margin:-4px 0 12px;">Use will in the second part of the sentence.</div>
+    <div class="btn-row"><button class="btn-check" onclick="spbSpin()">🎰 Spin</button></div>
+  </div></div>
+</div>
+
 <!-- ============ GRAMMAR BANK: CIRCLE THE CORRECT FORM ============ -->
 <div class="slide" id="s-gram-ex3">
   <div class="banner banner-grammar">📐 Grammar</div>
@@ -1076,6 +1097,16 @@
       <button class="btn-suggest" onclick="toggleSuggested('gex5-sugg')">💡 Suggested Answers</button>
     </div>
     <div class="suggest-box" id="gex5-sugg"><ol><li>…you're sure it's in good condition.</li><li>…you're afraid of needles.</li><li>…someone has an accident.</li><li>…they are at least 14 years old.</li><li>…you have a problem when you're on vacation.</li><li>…destroy the old one immediately.</li><li>…you've told someone where you're going.</li><li>…you'll need to learn the language.</li></ol></div>
+  </div></div>
+</div>
+
+<div class="slide" id="s-sp-c">
+  <div class="banner banner-speaking">💬 Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>Safety advice</h2>
+    <p class="instruction">Choose a picture. A friend needs your advice. Give advice with the word on the card.</p>
+    <div class="sp-grid"><button class="sp-tile" id="spc-t0" onclick="spcOpen(0)">🧗</button><button class="sp-tile" id="spc-t1" onclick="spcOpen(1)">🌊</button><button class="sp-tile" id="spc-t2" onclick="spcOpen(2)">🚗</button><button class="sp-tile" id="spc-t3" onclick="spcOpen(3)">🏔️</button><button class="sp-tile" id="spc-t4" onclick="spcOpen(4)">🔌</button><button class="sp-tile" id="spc-t5" onclick="spcOpen(5)">✈️</button></div>
+    <div class="sp-card" id="spc-card"><div class="sp-k">Choose a picture</div><div class="sp-q" id="spc-q">Your friend is waiting for your advice.</div><div id="spc-u"></div></div>
   </div></div>
 </div>
 
@@ -1356,8 +1387,8 @@
 <script>
 /* ===================== SLIDE NAV DATA ===================== */
 function trPick(b,i){var s=b.closest(".content");s.querySelectorAll(".tr-tab").forEach(function(x,n){x.classList.toggle("on",n==i)});s.querySelectorAll(".tr-panel").forEach(function(x,n){x.classList.toggle("on",n==i);if(n!=i){var a=x.querySelector("audio");if(a)a.pause();}});}
-var slideIds = ["s1", "s-leadin", "s-listen1", "s-listen2", "s-listen2b", "s-audio-transcripts", "s-speak1", "s-gram-meaning", "s-gram-ex0", "s-gram-future", "s-gram-ex1", "s-gram-ex2", "s-gram-ex2b", "s-gram-ex3", "s-gram-ex4", "s-gram-ex5", "s-read1", "s-read2", "s-read2b", "hw-cover", "hw-gr1-slide", "hw-gr2-slide", "hw-gr3-slide", "hw-gr4-slide", "hw-vocab-slide", "hw-write-slide"];
-var slideLabels = ["Cover", "Warm-Up – The Man in the Lawn Chair", "Listening – Score the Risks", "Listening – Are You a Risk-Taker?", "Listening – Who Said It?", "Listening – Audio & Transcripts", "Speaking – Risk Bingo", "Grammar – Zero & First Conditionals", "Grammar – Zero or First?", "Grammar – Future Time Clauses", "Grammar – Match the Sentence Halves", "Grammar – Look More Closely at the Form", "Grammar – Possible or Always?", "Grammar – Circle the Correct Form", "Grammar – Complete with a Time Expression", "Grammar – Finish the Sentences", "Reading – Label the Photos", "Reading – Read and Explain", "Reading – Find the Reasons", "Homework Cover", "HW1 – Zero & First Conditionals", "HW2 – Correct Form", "HW3 – Rewrite with a Time Expression", "HW4 – About You: Time Clauses", "HW5 – Words from the Article", "HW6 – Would You Try an Extreme Sport?"];
+var slideIds = ["s1", "s-leadin", "s-listen1", "s-listen2", "s-listen2b", "s-audio-transcripts", "s-speak1", "s-gram-meaning", "s-gram-ex0", "s-sp-a", "s-gram-future", "s-gram-ex1", "s-gram-ex2", "s-gram-ex2b", "s-sp-b", "s-gram-ex3", "s-gram-ex4", "s-gram-ex5", "s-sp-c", "s-read1", "s-read2", "s-read2b", "hw-cover", "hw-gr1-slide", "hw-gr2-slide", "hw-gr3-slide", "hw-gr4-slide", "hw-vocab-slide", "hw-write-slide"];
+var slideLabels = ["Cover", "Warm-Up – The Man in the Lawn Chair", "Listening – Score the Risks", "Listening – Are You a Risk-Taker?", "Listening – Who Said It?", "Listening – Audio & Transcripts", "Speaking – Risk Bingo", "Grammar – Zero & First Conditionals", "Grammar – Zero or First?", "Speaking – If … ?", "Grammar – Future Time Clauses", "Grammar – Match the Sentence Halves", "Grammar – Look More Closely at the Form", "Grammar – Possible or Always?", "Speaking – Make a Plan", "Grammar – Circle the Correct Form", "Grammar – Complete with a Time Expression", "Grammar – Finish the Sentences", "Speaking – Safety Advice", "Reading – Label the Photos", "Reading – Read and Explain", "Reading – Find the Reasons", "Homework Cover", "HW1 – Zero & First Conditionals", "HW2 – Correct Form", "HW3 – Rewrite with a Time Expression", "HW4 – About You: Time Clauses", "HW5 – Words from the Article", "HW6 – Would You Try an Extreme Sport?"];
 
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
@@ -1983,6 +2014,68 @@ document.getElementById('prevBtn').disabled = true;
   new MutationObserver(upd).observe(document.getElementById('deck'),{attributes:true,subtree:true,attributeFilter:['class']});
   upd();
 })();
+</script>
+<style id="sp-css">
+.sp-card{background:var(--paper,#fff);border:2px solid var(--ink,#14161F);border-radius:18px;box-shadow:6px 6px 0 var(--ink,#14161F);padding:22px 30px;max-width:900px;margin:10px 0 14px;}
+.sp-card .sp-k{font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange,#FF5A36);margin-bottom:6px;}
+.sp-card .sp-q{font-size:2rem;font-weight:800;line-height:1.25;color:var(--ink,#14161F);}
+.sp-card .sp-h{font-size:1.15rem;margin-top:10px;color:#4a4a55;}
+.sp-reels{display:flex;gap:16px;align-items:stretch;max-width:980px;margin:10px 0 14px;flex-wrap:wrap;}
+.sp-reel{flex:1;min-width:260px;background:var(--paper,#fff);border:2px solid var(--ink,#14161F);border-radius:18px;box-shadow:6px 6px 0 var(--ink,#14161F);padding:20px 24px;text-align:center;font-size:1.9rem;font-weight:800;min-height:96px;display:flex;align-items:center;justify-content:center;}
+.sp-reel.first{background:var(--yellow,#FFD23F);}
+.sp-reel.spin{opacity:.55;}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:10px 0 14px;}
+.sp-tile{font:inherit;cursor:pointer;background:var(--paper,#fff);border:2px solid var(--ink,#14161F);border-radius:16px;box-shadow:5px 5px 0 var(--ink,#14161F);padding:14px 16px;font-size:3rem;line-height:1;}
+.sp-tile.done{opacity:.35;}
+.sp-tile.on{background:var(--yellow,#FFD23F);}
+.sp-use{display:inline-block;background:var(--ink,#14161F);color:var(--yellow,#FFD23F);font-weight:800;border-radius:999px;padding:4px 16px;font-size:1.3rem;margin-top:10px;}
+</style>
+<script id="sp-js">
+var SPA=["If you don’t sleep enough, …","If it rains this weekend, …","If you mix red and blue, …","If I win the lottery tomorrow, …","If you forget your phone at home, …","If the internet goes down tonight, …","If you leave milk outside the fridge, …","If a friend calls you at 3 a.m., …","If you eat too much sugar, …","If you miss the last bus, …"],spaPool=[];
+function spaSpin(){var q=document.getElementById('spa-q'),k=document.querySelector('#spa-card .sp-k');if(!spaPool.length){spaPool=SPA.slice();for(var i=spaPool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=spaPool[i];spaPool[i]=spaPool[j];spaPool[j]=t;}}
+ var n=0,iv=setInterval(function(){q.textContent=SPA[Math.floor(Math.random()*SPA.length)];n++;if(n>9){clearInterval(iv);q.textContent=spaPool.pop();k.textContent='Finish the sentence';document.getElementById('spa-h').textContent='Always true, or only possible? Tell me.';}},70);}
+var SPB1=["When","As soon as","Until","Before","After"],SPB2=["I get home tonight","this lesson finishes","I’m on vacation","I get paid","I wake up tomorrow","I’m hungry"],spbLast=-1;
+function spbSpin(){var a=document.getElementById('spb-1'),b=document.getElementById('spb-2'),n=0;a.classList.add('spin');b.classList.add('spin');
+ var iv=setInterval(function(){a.textContent=SPB1[Math.floor(Math.random()*SPB1.length)];b.textContent=SPB2[Math.floor(Math.random()*SPB2.length)];n++;if(n>10){clearInterval(iv);var i=Math.floor(Math.random()*SPB1.length),j;do{j=Math.floor(Math.random()*SPB2.length);}while(j===spbLast);spbLast=j;a.textContent=SPB1[i];b.textContent=SPB2[j];a.classList.remove('spin');b.classList.remove('spin');}},80);}
+var SPC=[["Your friend wants to climb a mountain alone.","unless"],["Your cousin is going swimming in the ocean tomorrow.","in case"],["A friend wants to drive eight hours tonight.","before"],["Your brother is hiking in the mountains this weekend.","as soon as"],["A friend is fixing a light by himself.","until"],["Your sister is flying alone to a new city tomorrow.","when"]];
+function spcOpen(i){document.getElementById('spc-q').textContent=SPC[i][0];document.querySelector('#spc-card .sp-k').textContent='What do you say?';document.getElementById('spc-u').innerHTML='<span class="sp-use">'+SPC[i][1]+'</span>';[].forEach.call(document.querySelectorAll('.sp-tile'),function(t){t.classList.remove('on');});var t=document.getElementById('spc-t'+i);t.classList.add('on','done');}
+</script>
+<style id="phrases-css">
+.g-card{display:grid !important;grid-template-columns:auto 1fr;column-gap:22px;row-gap:0;align-items:center;text-align:left !important;min-height:0 !important;width:fit-content;min-width:420px;max-width:640px;margin:6px auto 10px !important;padding:12px 30px !important;}
+.g-card .g-e{grid-row:1/3;font-size:2.4rem !important;}
+.g-card .g-t{font-size:2.1rem !important;margin:0 !important;}
+.g-card .g-x{font-size:1.3rem !important;min-height:0 !important;}
+.wb-bank,.wo-bank{display:inline-flex !important;flex-wrap:wrap;width:fit-content !important;max-width:100%;vertical-align:top;}
+.sticky-bank .wb-bank.typed{display:inline-flex !important;flex-wrap:wrap;width:auto !important;max-width:100%;}
+.ph-wrap{position:absolute;right:26px;bottom:78px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;}
+.ph-btn{font:inherit;font-size:1.02rem;font-weight:700;color:#2F6F73;background:#fff;border:1.5px solid #2F6F73;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(18,52,59,.12);}
+.ph-btn:hover{background:#EAF3F1;}
+.ph-bubble{display:none;position:relative;background:#FFF8E6;border:1.5px solid #E3CF9A;border-radius:18px;padding:12px 20px 12px;margin-bottom:12px;min-width:270px;max-width:400px;box-shadow:0 6px 18px rgba(18,52,59,.16);}
+.ph-wrap.open .ph-bubble{display:block;}
+.ph-bubble:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#FFF8E6;border-right:1.5px solid #E3CF9A;border-bottom:1.5px solid #E3CF9A;transform:rotate(45deg);}
+.ph-title{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9A7A2E;margin-bottom:6px;}
+.ph-line{font-size:1.2rem;line-height:1.45;color:#12343B;font-weight:600;padding-left:16px;position:relative;}
+.ph-line:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#E0B94A;}
+</style>
+<script id="phrases-data">var PH_DEFAULT=[],PH_BY_ID={"s-speak1": ["I would / wouldn’t ___, because ___.", "It depends on ___."], "s-sp-a": ["If ___, ___.", "It’s always true.", "It’s only possible."], "s-sp-b": ["As soon as I ___, I’ll ___.", "I won’t ___ until I ___.", "Before I ___, I’ll ___."], "s-sp-c": ["Don’t ___ unless ___.", "Take ___ in case ___.", "Call me as soon as ___."]};</script>
+<script id="phrases-js">
+(function(){var D=window.PH_DEFAULT||[],M=window.PH_BY_ID||{};
+document.querySelectorAll('.slide').forEach(function(s){var l=M[s.id];if(!l||!l.length||s.querySelector('.ph-wrap'))return;
+var w=document.createElement('div');w.className='ph-wrap';
+w.innerHTML='<div class="ph-bubble"><div class="ph-title">Useful phrases</div>'+l.map(function(t){return '<div class="ph-line">'+t+'</div>';}).join('')+'</div><button class="ph-btn" type="button" onclick="this.parentNode.classList.toggle(\'open\')">\ud83d\udcac Useful phrases</button>';
+s.appendChild(w);});})();
+
+(function(){function fix(row){var w=document.createTreeWalker(row,NodeFilter.SHOW_TEXT),n,A=null,B=null,Bn=null;
+ while(n=w.nextNode()){var t=n.textContent.trim();if(!t)continue;if(A===null&&/^A(\s|$)/.test(t)){A=n;}else if(A!==null&&Bn===null&&/^B(\s|$)/.test(t)){Bn=n;}}
+ if(!A||!Bn)return;function left(nd){var r=document.createRange();r.setStart(nd,nd.textContent.search(/\S/));r.setEnd(nd,nd.textContent.search(/\S/)+1);return r.getBoundingClientRect().left;}
+ var k=(row.offsetWidth?row.getBoundingClientRect().width/row.offsetWidth:1)||1;var dx=left(A)-left(Bn);if(Math.abs(dx)<=4||dx<0)return;
+ var el=Bn;while(el.parentNode!==row){var q=el.previousSibling,hasBr=false;while(q){if(q.nodeName==='BR'){hasBr=true;break;}q=q.previousSibling;}if(hasBr)break;el=el.parentNode;}var host=el.parentNode;var s=el,e=el;
+ while(s.previousSibling&&s.previousSibling.nodeName!=='BR')s=s.previousSibling;
+ while(e.nextSibling&&e.nextSibling.nodeName!=='BR')e=e.nextSibling;
+ var sp=document.createElement('span');sp.style.cssText='display:inline-block;padding-left:'+Math.round(dx/k)+'px;';host.insertBefore(sp,s);
+ var cur=s;while(cur){var nx=cur.nextSibling,last=(cur===e);sp.appendChild(cur);if(last)break;cur=nx;}}
+ function run(){document.querySelectorAll('.slide').forEach(function(s){var was=s.classList.contains('active');if(!was)s.classList.add('active');s.querySelectorAll('.ex-row').forEach(fix);if(!was)s.classList.remove('active');});}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);else run();})();
 </script>
 </body>
 </html>

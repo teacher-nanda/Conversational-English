@@ -2543,6 +2543,7 @@ function clueRound(id){var s=clueState(id);var n=s.box.querySelectorAll('.g-roun
 .g-card .g-e{grid-row:1/3;font-size:2.4rem !important;}
 .g-card .g-t{font-size:2.1rem !important;margin:0 !important;}
 .g-card .g-x{font-size:1.3rem !important;min-height:0 !important;}
+.wb-bank,.wo-bank{display:inline-flex !important;flex-wrap:wrap;width:fit-content !important;max-width:100%;vertical-align:top;}
 .sticky-bank .wb-bank.typed{display:inline-flex !important;flex-wrap:wrap;width:auto !important;max-width:100%;}
 .ph-wrap{position:absolute;right:26px;bottom:78px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;}
 .ph-btn{font:inherit;font-size:1.02rem;font-weight:700;color:#2F6F73;background:#fff;border:1.5px solid #2F6F73;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(18,52,59,.12);}
@@ -2554,10 +2555,10 @@ function clueRound(id){var s=clueState(id);var n=s.box.querySelectorAll('.g-roun
 .ph-line{font-size:1.2rem;line-height:1.45;color:#12343B;font-weight:600;padding-left:16px;position:relative;}
 .ph-line:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:#E0B94A;}
 </style>
-<script id="phrases-data">var PH_DEFAULT=["He’s / She’s ___.", "He’s not ___.", "Is he ___?", "Yes, he is. / No, he’s not.", "Where’s he from?", "Who’s she?"],PH_BY_ID={"s-g-clue": ["He’s not ___.", "She’s not ___.", "He’s / She’s ___."], "s-g-fix": ["No, he’s not.", "He’s not ___. He’s ___.", "She’s not ___. She’s ___."], "s-g-ask": ["Is he ___?", "Is she ___?", "Are they ___?", "Yes, he is. / No, he’s not."]};</script>
+<script id="phrases-data">var PH_DEFAULT=[],PH_BY_ID={"s-g-clue": ["He’s / She’s ___.", "He’s / She’s from ___."], "s-g-ask": ["Is he ___?", "Is she ___?", "Are they ___?", "Yes, he is. / No, he’s not."], "s-g-fix": ["No, he’s not.", "He’s not ___. He’s ___.", "She’s not ___. She’s ___."], "s-lp2": ["This is ___.", "These are ___.", "He’s / She’s ___.", "He’s not ___."], "s-5a": ["His / Her name’s ___.", "He’s / She’s from ___."], "s-5b": ["Is he / she ___?", "Where’s he / she from?", "Yes, he is. / No, he’s not."], "s-fin": ["He’s / She’s ___.", "He’s not ___.", "Is he ___?", "Where’s he from?"]};</script>
 <script id="phrases-js">
 (function(){var D=window.PH_DEFAULT||[],M=window.PH_BY_ID||{};
-document.querySelectorAll('.slide').forEach(function(s){if(!s.querySelector('.banner-speaking')||s.id==='s-5b')return;var l=M[s.id]||D;if(!l.length||s.querySelector('.ph-wrap'))return;
+document.querySelectorAll('.slide').forEach(function(s){var l=M[s.id];if(!l||!l.length||s.querySelector('.ph-wrap'))return;
 var w=document.createElement('div');w.className='ph-wrap';
 w.innerHTML='<div class="ph-bubble"><div class="ph-title">Useful phrases</div>'+l.map(function(t){return '<div class="ph-line">'+t+'</div>';}).join('')+'</div><button class="ph-btn" type="button" onclick="this.parentNode.classList.toggle(\'open\')">\ud83d\udcac Useful phrases</button>';
 s.appendChild(w);});})();
