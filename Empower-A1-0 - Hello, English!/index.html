@@ -2264,5 +2264,9 @@ s.appendChild(w);});})();
  function run(){document.querySelectorAll('.slide').forEach(function(s){var was=s.classList.contains('active');if(!was)s.classList.add('active');s.querySelectorAll('.ex-row').forEach(fix);if(!was)s.classList.remove('active');});}
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);else run();})();
 </script>
+<script id="center-js">
+(function(){function c(){[].forEach.call(document.querySelectorAll('input.ans-input[data-ans]'),function(i){var a=i.getAttribute('data-ans')||'';if(a&&!/\s/.test(a.trim()))i.style.textAlign='center';});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',c);else c();})();
+</script>
 </body>
 </html>

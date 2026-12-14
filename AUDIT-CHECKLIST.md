@@ -80,3 +80,13 @@ Run: `python3 audit_emp.py <lesson index.html>` — it must print `AUDIT: OK`. T
 65. SPEAKING FREQUENCY: never more than 4-5 consecutive non-speaking slides (listening, grammar, vocabulary, writing, pronunciation) before a speaking activity or game. Audit: list slide labels per lesson and measure runs; add a game after the topic that was just practiced.
 66. USEFUL PHRASES BUBBLE: every speaking/game slide (banner "Speaking...") has the "💬 Useful phrases" button at the bottom right that opens a speech bubble with 3-6 phrases taken only from that lesson (data in phrases_lib.py: per-lesson default + per-slide overrides; script id phrases-js). New speaking slides in future lessons must get it too. Not on teacher-only pages.
 67. GAME CARDS are compact and sized to their content (emoji + name + detail in one row, max ~640px wide): never a big box for a short word like "Ana - Brazil".
+
+- Blanks: when the answer is one word, the typed text is centered in the blank (script center_apply.py adds it to every Empower A1 lesson; multi-word answers stay left-aligned).
+
+- Homework order: the Final challenge and every speaking game/activity go BEFORE the homework cover; the homework section holds only things the student does alone (writing, matching, listening checks, AI practice). Run ~/w/audit_hw_order.py after every build (lists any non-homework slide after the first homework slide). 2A had the Final challenge after the homework cover; fixed.
+
+- Two-column exercises: numbers must read down the left column then down the right (1-4 left, 5-8 right). An example counts as item 1 in the left column when the exercise count (without the example) is odd; it gets its own line only when the count is even. Audited all Empower A1 lessons (fixed 2A HW4 /h/ /w/ and Unit 1 Review HW2). Slides with 6+ numbered items in one column are checked by hand (readings beside a text and picture grids are fine).
+
+- Object/picture crops taken from the book (vocabulary pages): always cut off the printed caption under the picture (e.g. "a knife (knives)") and verify on a contact sheet before use.
+- Rows built with a click-and-place blank must wrap the blank in a font-size span inside the ex-row, and every slide with a bank + 10-12 rows needs tighter row/bank CSS so Check Answers stays visible (2B build: build2b_*.py).
+- Pictures inside flex rows need flex:none so they are never squeezed (distorted).
