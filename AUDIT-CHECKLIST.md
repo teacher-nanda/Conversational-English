@@ -90,3 +90,8 @@ Run: `python3 audit_emp.py <lesson index.html>` — it must print `AUDIT: OK`. T
 - Object/picture crops taken from the book (vocabulary pages): always cut off the printed caption under the picture (e.g. "a knife (knives)") and verify on a contact sheet before use.
 - Rows built with a click-and-place blank must wrap the blank in a font-size span inside the ex-row, and every slide with a bank + 10-12 rows needs tighter row/bank CSS so Check Answers stays visible (2B build: build2b_*.py).
 - Pictures inside flex rows need flex:none so they are never squeezed (distorted).
+
+- Slides render zoomed (about 1.25x): measure with real bounding boxes, not CSS px. Photo-only slides: height <= ~360 css px when the instruction sits beside the photo.
+- Pre-filled first letters: use data-pre on the input and the resetSlide wrapper (JS2B) so Reset restores the letter.
+- Slide titles/labels never carry numbers ("Numbers", not "Numbers 1"); keep "HW1 —" for homework.
+- Games must differ in format: X-ray silhouettes, Pack-your-bag chain, dice with next number. Seven differences comes before the long number list (as in the book).
