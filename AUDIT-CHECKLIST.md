@@ -101,3 +101,5 @@ Run: `python3 audit_emp.py <lesson index.html>` — it must print `AUDIT: OK`. T
 - Fonts: Lora titles + Nunito Sans body, regular weight for text; bold only for instructions and deliberate highlights.
 - B1+ slides may scroll; only fix cases where Check Answers or a sticky word bank ends up unreachable.
 - No number badges on word/sentence options; no boxed question cards; no review/self-assessment slide; lesson ends with a speaking challenge.
+- NEVER use "Listening", "Part 1/2/3", "Round 2", "Idea 1" or any number/letter/book reference in a slide title, label or instruction ("listen to Part 2" → "listen to the conversation"). Grep every deck for these before delivering.
+- Homework slide titles DO keep our numbering (HW1 — Title, HW2 — Title…), also in the navigation labels. Do not strip it.
