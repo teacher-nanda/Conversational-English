@@ -95,3 +95,9 @@ Run: `python3 audit_emp.py <lesson index.html>` — it must print `AUDIT: OK`. T
 - Pre-filled first letters: use data-pre on the input and the resetSlide wrapper (JS2B) so Reset restores the letter.
 - Slide titles/labels never carry numbers ("Numbers", not "Numbers 1"); keep "HW1 —" for homework.
 - Games must differ in format: X-ray silhouettes, Pack-your-bag chain, dice with next number. Seven differences comes before the long number list (as in the book).
+
+## Added Dec 2026 (B1+ 2C)
+- Slide titles must never give away the answer to the question below them (e.g. a title "A coffee accident" over "What just happened?"). Use neutral titles such as "Listening — Part 1".
+- Fonts: Lora titles + Nunito Sans body, regular weight for text; bold only for instructions and deliberate highlights.
+- B1+ slides may scroll; only fix cases where Check Answers or a sticky word bank ends up unreachable.
+- No number badges on word/sentence options; no boxed question cards; no review/self-assessment slide; lesson ends with a speaking challenge.
