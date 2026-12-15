@@ -109,3 +109,20 @@ Run: `python3 audit_emp.py <lesson index.html>` — it must print `AUDIT: OK`. T
 - Grammar theory = click-to-open cards (title first); example sentences highlight the target form, one audio button per example.
 - Linking-sounds style exercises: clickable gaps between words, Check marks right/wrong only.
 - No placeholder text in any answer/notes box (all Empower lessons audited Dec 2026).
+
+## Added Dec 15 2026 (Empower B1+ 3A review)
+- Grammar/explanation slides: target forms highlighted in color; explanations and answers in a designed colored box (e.g. colored tense chips), never plain text.
+- No "Show answers" button in the instruction row at the top; reveal buttons go after the exercise. No answer reveal on gist/prediction slides.
+- Comprehension questions: numbered; Check Answers after the questions shows the book's answer under each question.
+- Every answer key must come from the Teacher's Book or the Workbook answer key (WB answer key is at the back of the Workbook pages); homework from the Workbook uses the WB key.
+- After building, verify the saved file on the Mac (the lesson folder's index.html that the course homepage opens), not only the cloud copy.
+
+- Answer boxes/inputs: font size must never be smaller than the surrounding lesson text (inherit it); audit computed input font-size vs parent on every slide (added Dec 15 2026).
+- Tense colors consistent in the whole lesson: simple past teal #1F6F78, past continuous blue #2F5FA8, past perfect red #B24A2B; audit every slide that names or marks a tense (added Dec 15 2026).
+- Audit ALL answer controls (typed boxes, choice chips/options, free boxes) computed font-size >= surrounding text on every slide; script: compare control font-size vs parent (added Dec 15 2026).
+- Homework order must follow the Workbook order exactly (e.g. 3A: 1a, 1b, 2a, 2b, 3a); no invented extra pages (e.g. "Next lesson" page). Question/prompt text on slides is 1.3rem (20.8px) minimum; audit all text sizes each build (added Dec 15 2026).
+- FIRST RULE: typed short-answer boxes centered and all the same size per exercise (longest answer); measure widths per slide every build (added Dec 15 2026).
+- FORBIDDEN: boxed/bordered examples. Example = identical blank filled in green; only the book-marked item is filled, never other blanks in the same sentence (added Dec 15 2026).
+- Cover buttons (#navHw Homework, #navHome All Courses) must never move on hover: #nav button:hover translateY(-2px) overrides their translateY(-50%) and makes them jump away from the cursor. Every lesson needs the nav-cover transform !important line; test hover position stays identical (added Dec 15 2026).
+- Matching: book order of both halves, numbers left / letters right on cream, audit every matching slide incl. homework (added Dec 15 2026).
+- Click-and-match blanks: never boxed; tinted field + thin underline, centered; example same blank in green. Homework order = order taught in the lesson (vocab, pronunciation, grammar), audit every lesson (added Dec 15 2026).
