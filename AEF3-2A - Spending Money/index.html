@@ -390,6 +390,16 @@
 </style>
 <style id="font-boost">html{font-size:110%;}</style>
 <style id="nx-vocab">
+
+.wy-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;margin-top:8px;}
+.wy-card{min-height:300px;}
+.wy-table{background:#fff;border:2.5px solid #1E6B8C;border-radius:14px;box-shadow:3px 3px 0 #CFE3EC;overflow:hidden;}
+.wy-table{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;}
+.wy-h{grid-column:1/-1;background:#1E6B8C;color:#fff;font-weight:800;font-size:1.2rem;padding:8px 18px;}
+.wy-v:nth-child(odd){border-left:1px solid #DCE8EE;}
+.wy-v{font-size:1.3rem;font-weight:600;color:#1C2B3A;padding:5px 18px;border-top:1px solid #DCE8EE;cursor:pointer;line-height:1.3;}
+.wy-v.used{text-decoration:line-through;color:#9AA5AC;font-weight:400;}
+.wy-card.done .nx-big{color:#1A5030;font-weight:800 !important;}
 .nx-card{background:#fff;border:2.5px solid #1F7A4D;border-radius:16px;padding:20px 26px;box-shadow:4px 4px 0 #CFE6D8;text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
 .nx-tag{display:inline-block;background:#1E6B8C;color:#fff;border-radius:999px;padding:3px 14px;font-size:.9rem;font-weight:700;letter-spacing:.03em;}
 .nx-big{font-size:1.55rem;font-weight:700;color:#1A5030;line-height:1.5;}
@@ -618,11 +628,16 @@
 <div class="slide" id="s-interview">
   <div class="banner banner-speaking">&#128172; Speaking</div>
   <div class="slide-main"><div class="content">
-    <h2>Money interview</h2>
-    <p class="instruction">Roll the dice and answer the question. Give me details and examples.</p>
-<div class="nx-card"><div class="nx-emoji" id="mi-die">&#127922;</div><div class="nx-big" id="mi-verb" style="font-size:2.1rem;">Roll the dice</div><div class="nx-big" id="mi-q" style="font-size:1.4rem;font-weight:600;color:#1C2B3A;"></div></div>
-    <div class="nx-row"><button class="btn-check" onclick="miRoll()">&#127922; Roll</button><span class="nx-count" id="mi-cnt"></span></div>
-    <div class="nx-row" style="margin-top:6px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I think&hellip; <b>because</b>&hellip;<br>The last time I&hellip;<br>If I could, I&rsquo;d&hellip;<br>What about you?</div>
+    <h2>What would you do?</h2>
+    <p class="instruction">Look at the situation.<br>Choose a verb from the table and tell me what you would say or do.</p>
+    <div class="wy-layout">
+      <div>
+        <div class="nx-card wy-card"><div class="nx-emoji" id="wy-e">&#127922;</div><div class="nx-big" id="wy-t" style="font-size:1.5rem;font-weight:600;color:#1C2B3A;">Press the button for a situation</div></div>
+        <div class="nx-row"><button class="btn-check" onclick="wyNext()">&#127922; Random situation</button><span class="nx-count" id="wy-cnt"></span></div>
+        <div class="nx-row" style="margin-top:6px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;d <b>borrow</b>&hellip; / I&rsquo;d probably <b>save</b>&hellip;<br>If I were you, I&rsquo;d&hellip;<br>That would <b>cost</b> too much, so&hellip;<br>I wouldn&rsquo;t&hellip; because&hellip;</div>
+      </div>
+      <div class="wy-table"><div class="wy-h">Money verbs</div><div class="wy-v" onclick="this.classList.toggle('used')">be worth</div><div class="wy-v" onclick="this.classList.toggle('used')">borrow</div><div class="wy-v" onclick="this.classList.toggle('used')">can&rsquo;t afford</div><div class="wy-v" onclick="this.classList.toggle('used')">charge</div><div class="wy-v" onclick="this.classList.toggle('used')">cost</div><div class="wy-v" onclick="this.classList.toggle('used')">earn</div><div class="wy-v" onclick="this.classList.toggle('used')">inherit</div><div class="wy-v" onclick="this.classList.toggle('used')">invest</div><div class="wy-v" onclick="this.classList.toggle('used')">lend</div><div class="wy-v" onclick="this.classList.toggle('used')">owe</div><div class="wy-v" onclick="this.classList.toggle('used')">raise</div><div class="wy-v" onclick="this.classList.toggle('used')">save</div><div class="wy-v" onclick="this.classList.toggle('used')">waste</div></div>
+    </div>
   </div></div>
 </div>
 
@@ -1846,7 +1861,7 @@
 <script>
 /* ===================== SLIDE NAV DATA ===================== */
 var slideIds = ["s1", "s-leadin", "s-vocab2", "s-vocab3", "s-interview", "s-vocab4", "s-prepdeck", "s-vocab5", "s-pickside", "s-vocab6", "s-picstory", "s-budget", "s-pron1", "s-pron2", "s-speak-money", "s-read1", "s-read1b", "s-read2", "s-read3", "s-speak-whatabout", "s-gram-meaning", "s-gram-ppsp", "s-gram-pp-meaning", "s-gram-form", "s-gram-pron", "s-gram-ex2", "s-gram-ex3", "s-speak-ever", "s-listen-scam", "s-listen-email", "s-listen2", "s-spin", "hw-cover", "hw-voc1", "hw-voc2", "hw-voc3", "hw-voc4", "hw-pron1", "hw-gram1", "hw-gram2", "hw-gram3"];
-var slideLabels = ["Cover", "Lead-in – Don Marquis Quote", "Vocabulary – True or False", "Vocabulary – Money Verbs", "Speaking – Money Interview", "Vocabulary – Money Prepositions", "Speaking – Money Phrases", "Vocabulary – Money Nouns", "Speaking – Which Would You Choose?", "Vocabulary – Phrasal Verbs", "Speaking – Sam’s Story", "Speaking – Budget Challenge", "Pronunciation – The Letter O", "Pronunciation – The Letters OR & Dictation", "Speaking – Money Q&A", "Reading – No-Spend Year (Prediction)", "Reading – No-Spend Year (Article + Matching)", "Reading – True or False", "Reading – Compound Nouns", "Speaking – What About You?", "Grammar – Analyzing", "Grammar – Complete the Conversation", "Grammar – PP vs SP Meaning", "Grammar – Present Perfect Form", "Grammar – Pronunciation (Weak 've)", "Grammar – Grammar Bank Ex A", "Grammar – Grammar Bank Ex B", "Speaking – Have You Ever...?", "Speaking – What's a Scam?", "Reading – A Scam Email", "Reading – Correct the Email", "Speaking – Spin & Speak (Review)", "Homework Cover", "HW1 – Choose the Verb", "HW2 – Prepositions", "HW3 – Bank Advertisement", "HW4 – Phrasal Verbs Personalized", "HW5 – Pronunciation O and OR", "HW6 – Select the Correct Answer", "HW7 – Complete the Conversations", "HW8 – Reorder the Questions"];
+var slideLabels = ["Cover", "Lead-in – Don Marquis Quote", "Vocabulary – True or False", "Vocabulary – Money Verbs", "Speaking – What would you do?", "Vocabulary – Money Prepositions", "Speaking – Money Phrases", "Vocabulary – Money Nouns", "Speaking – Which Would You Choose?", "Vocabulary – Phrasal Verbs", "Speaking – Sam’s Story", "Speaking – Budget Challenge", "Pronunciation – The Letter O", "Pronunciation – The Letters OR & Dictation", "Speaking – Money Q&A", "Reading – No-Spend Year (Prediction)", "Reading – No-Spend Year (Article + Matching)", "Reading – True or False", "Reading – Compound Nouns", "Speaking – What About You?", "Grammar – Analyzing", "Grammar – Complete the Conversation", "Grammar – PP vs SP Meaning", "Grammar – Present Perfect Form", "Grammar – Pronunciation (Weak 've)", "Grammar – Grammar Bank Ex A", "Grammar – Grammar Bank Ex B", "Speaking – Have You Ever...?", "Speaking – What's a Scam?", "Reading – A Scam Email", "Reading – Correct the Email", "Speaking – Spin & Speak (Review)", "Homework Cover", "HW1 – Choose the Verb", "HW2 – Prepositions", "HW3 – Bank Advertisement", "HW4 – Phrasal Verbs Personalized", "HW5 – Pronunciation O and OR", "HW6 – Select the Correct Answer", "HW7 – Complete the Conversations", "HW8 – Reorder the Questions"];
 
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
@@ -2600,13 +2615,13 @@ document.getElementById('prevBtn').disabled = true;
 </script>
 <script>
 function nxGrp(btn){var b=btn.nextElementSibling;b.classList.toggle('show');btn.classList.toggle('open');}
-var MI=[["earn","Which job do you think should earn much more than it does today? Why?"],["inherit","Should parents leave all their money to their children when they die? Why (not)?"],["raise","How would you raise money to start your own business?"],["invest","Would you rather invest your money in a business or keep it in a bank? Why?"],["cost","What is something that costs much more than people think?"],["be worth","What is something you own that isn&rsquo;t worth much money, but is worth a lot to you?"],["charge","Should airlines and hotels be allowed to charge extra for things like bags, Wi-Fi or seat choice? Why (not)?"],["waste","What is something you think is a waste of money, but other people love? Why?"],["save","What is one small thing people could do every day to save money?"],["can&rsquo;t afford","What is something that most people can&rsquo;t afford today, but could in the past?"],["borrow","What would you borrow from a friend without thinking twice, and what would you never borrow?"],["lend","If a friend asked you to lend them a large amount of money, what would you ask them first?"],["owe","Who do you owe a favor to, and why?"]];
-var miUsed=[],miT=null;
-function miRoll(){
-  if(miUsed.length>=MI.length)miUsed=[];var n;do{n=Math.floor(Math.random()*MI.length);}while(miUsed.indexOf(n)>-1);miUsed.push(n);
-  var v=document.getElementById('mi-verb'),q=document.getElementById('mi-q'),d=document.getElementById('mi-die');q.innerHTML='';clearInterval(miT);var c=0;
-  miT=setInterval(function(){v.innerHTML=MI[Math.floor(Math.random()*MI.length)][0];d.style.transform='rotate('+(c*90)+'deg)';c++;if(c>9){clearInterval(miT);v.innerHTML=MI[n][0];q.innerHTML=MI[n][1];d.style.transform='';}},70);
-  document.getElementById('mi-cnt').textContent=miUsed.length+' / '+MI.length;
+var WY=[["&#128184;","A friend asks if you can help with $50 until Friday. What do you say?"],["&#127958;&#65039;","You want a big trip next summer, but you have almost nothing in your bank account. What&rsquo;s your plan?"],["&#128095;","You see designer sneakers in a shop window. The price tag says $400. What do you think?"],["&#127869;&#65039;","You go out to lunch and your friend pays for both of you. What do you say to her?"],["&#127974;","A relative you hardly knew has left you a large amount of money. What are you going to do with it?"],["&#129534;","You look at your phone bill and see an extra fee you didn&rsquo;t expect. What do you tell the company?"],["&#128444;&#65039;","A stranger looks at an old painting in your grandmother&rsquo;s house and says it&rsquo;s a rare piece. How do you react?"],["&#127979;","Your school wants a new library, but there is no money for it. What can the students do?"],["&#128187;","Your laptop breaks and you need a new one this week. What are your options?"],["&#127918;","A friend bought a $70 game and has played it twice. What do you tell him?"]];
+var wyUsed=[];
+function wyNext(){
+  if(wyUsed.length>=WY.length){wyUsed=[];}
+  var n;do{n=Math.floor(Math.random()*WY.length);}while(wyUsed.indexOf(n)>-1);wyUsed.push(n);
+  document.getElementById('wy-e').innerHTML=WY[n][0];document.getElementById('wy-t').innerHTML=WY[n][1];
+  document.getElementById('wy-cnt').textContent=wyUsed.length+' / '+WY.length;
 }
 var NX={
  pd:{items:[
