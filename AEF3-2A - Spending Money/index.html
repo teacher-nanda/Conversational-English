@@ -438,7 +438,68 @@
 .nx-pan .day{font-weight:800;color:#1E6B8C;font-size:1.05rem;}
 .nx-pan .em{font-size:2.6rem;line-height:1.25;letter-spacing:4px;}
 .nx-pan.hid .em{font-size:3rem;color:#9AA5AC;}
-</style></head>
+</style>
+<style id="emp-audit">
+/* click-and-place blanks: tinted field, no line, no box, centered, fixed width per slide */
+.wb-blank{border:none !important;border-bottom:none !important;background:#EDE5D2;border-radius:6px;box-shadow:none;width:var(--bw,110px);min-width:var(--bw,110px);box-sizing:border-box;padding:2px 8px;margin:0 3px;vertical-align:middle;line-height:1.55;min-height:1.9em;text-align:center;color:#1C2B3A;font-weight:700}
+.wb-blank.filled{background:#EDE5D2;color:#A8571E}
+.wb-blank.correct{background:#DDF1E4;color:#1A7A4A}
+.wb-blank.wrong{background:#F9E0DA;color:#C4614A}
+/* examples = same widget, filled, green, no box */
+.ans-input.ex-filled{background:#DDF1E4;border-bottom:2px solid #1A7A4A;color:#1A7A4A;cursor:default}
+.circ-opt.ex{cursor:default}
+.circ-opt.picked.correct.ex{border-color:#1A7A4A;background:#E3F5EA;color:#1A7A4A}
+.circ-opt.dim{opacity:.6;color:#8A8F94;background:#F2F3F2;border-color:#DADDDA;text-decoration:line-through;font-weight:400}
+.example-badge{background:none !important;color:inherit !important;width:auto !important;height:auto !important;display:inline !important;border-radius:0 !important;font-weight:400 !important;margin:0 4px 0 0 !important;font-size:inherit !important}
+.ex-row .example-badge::after,.q-num .example-badge::after{content:'.'}
+.mv-ctx .example-badge{font-weight:700 !important;margin-right:8px !important}
+.q-num .example-badge::after{content:''}
+/* matching colors: never green/red before Check */
+.match-item.c7{border-color:#6B5B3E;background:#EFE9DA;box-shadow:0 0 0 2px rgba(107,91,62,.25)}
+.match-item.picking{border-color:#2A5A9E;box-shadow:0 0 0 2px rgba(42,90,158,.2)}
+.mv-wordbank{position:sticky;top:0;z-index:6}
+#vocab3 .ans-input{text-align:center}
+.slide-main .wb-bank.book-style,.slide-main .classify-bank,.slide-main .mv-wordbank{position:sticky !important;top:0;z-index:7;background:#F5F6F5}
+.slide-main .classify-bank{padding:8px 0}
+/* final challenge + AI */
+.fc-card{background:#fff;border:2.5px solid #1F7A4D;border-radius:16px;padding:26px;text-align:center;min-height:190px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:700;color:#1A5030;line-height:1.4;box-shadow:4px 4px 0 #CFE6D8}
+.fc-card.done{background:linear-gradient(135deg,#1F7A4D,#2E7D9E);color:#fff;border-color:#1A5030;font-size:2.4rem}
+.fc-card.time{background:#FBEAE6;color:#C4614A;border-color:#C4614A}
+.fc-stats{display:flex;gap:26px;justify-content:center;font-size:1.2rem;font-weight:700;color:#1C2B3A;margin-top:12px}
+.ai-box{background:#fff;border:2px solid #CFD8D2;border-radius:12px;padding:16px 20px;font-size:1.05rem;line-height:1.7;color:#1C2B3A}
+.ai-check label{display:block;font-size:1.05rem;margin:6px 0;cursor:pointer}
+</style>
+
+<style id="rd2-style">#s-read2 .tf-col{max-height:calc(100vh - 340px);min-height:360px;overflow-y:auto;padding-right:8px}
+#s-read2 .article-box.article-scroll{max-height:calc(100vh - 340px);min-height:360px}
+#s-read2 .tf-q{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #D9E3DC;border-left:5px solid #1F7A4D;border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+#s-read2 .tf-q:nth-child(even){border-left-color:#1B6E94}
+#s-read2 .tf-n{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#1F7A4D;color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+#s-read2 .tf-q:nth-child(even) .tf-n{background:#1B6E94}
+#s-read2 .tf-t{font-size:1.2rem;line-height:1.5;margin-bottom:8px}
+#s-read2 .tf-o .circ-opt{margin-right:8px}
+
+#s-read2 .article-box h3{font-size:1.5rem}
+#s-read2 .article-box p{font-size:1.25rem;line-height:1.7}
+#s-read2 .article-box p.pa-odd,#s-read2 .article-box p.pa-even{padding:12px 16px;border-radius:10px;margin-bottom:10px}
+#s-read2 .article-box p.pa-odd{background:#FFFFFF}
+#s-read2 .article-box p.pa-even{background:#E8F1EA}
+#s-read2 .para-letter{width:26px;height:26px;font-size:.95rem}
+#s-read2 .ex-row{font-size:1.2rem}
+#s-read2 .circ-opt{font-size:1.15rem}
+
+.ps-sug{display:none;margin-top:8px;background:#EDF6F0;border-left:4px solid #1F7A4D;border-radius:8px;padding:8px 10px;font-size:1.05rem;line-height:1.5;color:#1A5030;text-align:left;font-weight:500;letter-spacing:0}
+.ps-sug.show{display:block}
+.ps-sbtn{margin-top:6px;font-size:.95rem !important;padding:5px 12px !important}
+.nx-pan.ps-open{min-height:210px}
+
+#s-read1b .article-box h3{font-size:1.5rem}
+#s-read1b .article-box p{font-size:1.25rem;line-height:1.7}
+#s-read1b .article-box p.pa-odd,#s-read1b .article-box p.pa-even{padding:12px 16px;border-radius:10px;margin-bottom:10px}
+#s-read1b .article-box p.pa-odd{background:#FFFFFF}
+#s-read1b .article-box p.pa-even{background:#E8F1EA}
+</style>
+</head>
 <body>
 <button id="homeBtn" onclick="goTo(0)">🏠</button>
 <button id="notesBtn" onclick="toggleNotes()">📝 Notes</button>
@@ -547,7 +608,7 @@
   <div class="banner banner-vocab">📚 Vocabulary</div>
   <div class="slide-main"><div class="content">
     <h2>Money Verbs</h2>
-    <p class="instruction">Complete the sentences with a verb from the list in the correct form. Tap a word once you've used it.</p>
+    <p class="instruction">Complete the sentences with a verb from the list in the correct form.</p>
     <div class="mv-wordbank">
       <span class="mv-word" onclick="mvWordToggle(this)">be worth</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">borrow</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">can't afford</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">charge</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">cost</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">earn</span> &nbsp;&nbsp; <span class="mv-used" style="cursor:default;">inherit</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">invest</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">lend</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">owe</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">raise</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">save</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">waste</span>
     </div>
@@ -555,7 +616,7 @@
       <div class="mv-row">
         <div class="mv-ctx"><span class="example-badge">1</span>My uncle died and left me $5,000.</div>
         <div class="mv-arrow">&rarr;</div>
-        <div class="mv-tgt">I'm going to <span style="color:#1A5030;font-weight:800;">inherit</span> $5,000.</div>
+        <div class="mv-tgt">I'm going to <input class="ans-input ex-filled" value="inherit" readonly> $5,000.</div>
       </div>
       <div class="mv-row">
         <div class="mv-ctx"><b>2</b>&nbsp; I put some money aside every week for my next vacation.</div>
@@ -642,7 +703,7 @@
 </div>
 
 <!-- ============ VOCABULARY: MONEY PREPOSITIONS ============ -->
-<div class="slide" id="s-vocab4">
+<div class="slide" style="--bw:100px" id="s-vocab4">
   <div class="banner banner-vocab">📚 Vocabulary</div>
   <div class="slide-main"><div class="content">
     <h2>Money Prepositions</h2>
@@ -662,15 +723,15 @@
         <div class="fixed-two-col" id="vocab4">
           <div>
             <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> Would you like to <b>pay</b> cash or <span class="wb-blank filled correct" style="cursor:default;">by</span> credit card?</div>
-            <div class="ex-row">2. I <b>paid</b> <span class="wb-blank" data-ans="for" onclick="wbPlace(this)">______</span> the dinner last night.</div>
-            <div class="ex-row">3. I <b>spent</b> $100 <span class="wb-blank" data-ans="on" onclick="wbPlace(this)">______</span> books yesterday.</div>
-            <div class="ex-row">4. My uncle <b>invested</b> all his money <span class="wb-blank" data-ans="in" onclick="wbPlace(this)">______</span> real estate.</div>
+            <div class="ex-row">2. I <b>paid</b> <span class="wb-blank" data-ans="for" onclick="wbPlace(this)">&nbsp;</span> the dinner last night.</div>
+            <div class="ex-row">3. I <b>spent</b> $100 <span class="wb-blank" data-ans="on" onclick="wbPlace(this)">&nbsp;</span> books yesterday.</div>
+            <div class="ex-row">4. My uncle <b>invested</b> all his money <span class="wb-blank" data-ans="in" onclick="wbPlace(this)">&nbsp;</span> real estate.</div>
           </div>
           <div>
-            <div class="ex-row">5. I don't like <b>lending</b> money <span class="wb-blank" data-ans="to" onclick="wbPlace(this)">______</span> friends.</div>
-            <div class="ex-row">6. I <b>borrowed</b> a lot of money <span class="wb-blank" data-ans="from" onclick="wbPlace(this)">______</span> the bank.</div>
-            <div class="ex-row">7. They <b>charged</b> me $120 <span class="wb-blank" data-ans="for" onclick="wbPlace(this)">______</span> a haircut!</div>
-            <div class="ex-row">8. I never <b>get</b> <span class="wb-blank" data-ans="into" onclick="wbPlace(this)">______</span> debt. I hate owing people money.</div>
+            <div class="ex-row">5. I don't like <b>lending</b> money <span class="wb-blank" data-ans="to" onclick="wbPlace(this)">&nbsp;</span> friends.</div>
+            <div class="ex-row">6. I <b>borrowed</b> a lot of money <span class="wb-blank" data-ans="from" onclick="wbPlace(this)">&nbsp;</span> the bank.</div>
+            <div class="ex-row">7. They <b>charged</b> me $120 <span class="wb-blank" data-ans="for" onclick="wbPlace(this)">&nbsp;</span> a haircut!</div>
+            <div class="ex-row">8. I never <b>get</b> <span class="wb-blank" data-ans="into" onclick="wbPlace(this)">&nbsp;</span> debt. I hate owing people money.</div>
           </div>
         </div>
         <div class="btn-row">
@@ -703,16 +764,15 @@
     <p class="instruction">Finish the phrase, fix the mistake, or answer about yourself. Say the whole sentence.</p>
 <div class="nx-card" id="pd-card"><span class="nx-tag" id="pd-tag"></span><div class="nx-emoji" id="pd-emo"></div><div class="nx-big" id="pd-txt">Press Next to start</div><div class="nx-ans" id="pd-ans"></div></div>
     <div class="nx-row"><button class="btn-suggest" id="pd-show" onclick="nxShow('pd')" style="display:none;">Show answer</button><button class="btn-check" onclick="nxNext('pd')">&#9654; Next</button><span class="nx-count" id="pd-cnt"></span></div>
-    <div class="nx-row" style="margin-top:6px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I paid <b>for</b>&hellip; / I paid <b>by</b>&hellip;<br>I spent $&hellip; <b>on</b>&hellip;<br>I never spend money <b>on</b>&hellip;<br>I pay <b>by</b> card <b>for</b>&hellip;</div>
   </div></div>
 </div>
 
 <!-- ============ VOCABULARY: MONEY NOUNS ============ -->
-<div class="slide" id="s-vocab5">
+<div class="slide" style="--bw:277px" id="s-vocab5">
   <div class="banner banner-vocab">📚 Vocabulary</div>
   <div class="slide-main"><div class="content">
     <h2>Money Nouns</h2>
-    <p class="instruction">Match the nouns and definitions. Click a word in the bank, then click the blank it belongs in.</p>
+    <p class="instruction">Match the nouns to the definitions.</p>
     <div class="pv-layout">
       <div>
         <div class="wb-bank book-style" id="vocab5-bank">
@@ -727,13 +787,13 @@
         </div>
         <div id="vocab5">
           <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> <span class="wb-blank filled correct" style="cursor:default;">bill</span> — a piece of paper that shows how much money you have to pay for something</div>
-          <div class="ex-row">2. <span class="wb-blank" data-ans="salary" onclick="wbPlace(this)">______</span> — the money you get for the work you do</div>
-          <div class="ex-row">3. <span class="wb-blank" data-ans="tax" onclick="wbPlace(this)">______</span> — money that you pay to the government</div>
-          <div class="ex-row">4. <span class="wb-blank" data-ans="loan" onclick="wbPlace(this)">______</span> — money that somebody (or a bank) lends you</div>
-          <div class="ex-row">5. <span class="wb-blank" data-ans="budget" onclick="wbPlace(this)">______</span> — money that you have available and a plan of how to spend it, e.g., a vacation</div>
-          <div class="ex-row">6. <span class="wb-blank" data-ans="mortgage" onclick="wbPlace(this)">______</span> — money that you borrow from a bank to buy a house</div>
-          <div class="ex-row">7. <span class="wb-blank" data-ans="contactless payment" onclick="wbPlace(this)">______</span> — a fast way of paying where you hold your card or phone over a reader and don't use your PIN</div>
-          <div class="ex-row">8. <span class="wb-blank" data-ans="insurance" onclick="wbPlace(this)">______</span> — money that you pay to a company and then they pay if you are sick or injured, or if you lose or break something</div>
+          <div class="ex-row">2. <span class="wb-blank" data-ans="salary" onclick="wbPlace(this)">&nbsp;</span> — the money you get for the work you do</div>
+          <div class="ex-row">3. <span class="wb-blank" data-ans="tax" onclick="wbPlace(this)">&nbsp;</span> — money that you pay to the government</div>
+          <div class="ex-row">4. <span class="wb-blank" data-ans="loan" onclick="wbPlace(this)">&nbsp;</span> — money that somebody (or a bank) lends you</div>
+          <div class="ex-row">5. <span class="wb-blank" data-ans="budget" onclick="wbPlace(this)">&nbsp;</span> — money that you have available and a plan of how to spend it, e.g., a vacation</div>
+          <div class="ex-row">6. <span class="wb-blank" data-ans="mortgage" onclick="wbPlace(this)">&nbsp;</span> — money that you borrow from a bank to buy a house</div>
+          <div class="ex-row">7. <span class="wb-blank" data-ans="contactless payment" onclick="wbPlace(this)">&nbsp;</span> — a fast way of paying where you hold your card or phone over a reader and don't use your PIN</div>
+          <div class="ex-row">8. <span class="wb-blank" data-ans="insurance" onclick="wbPlace(this)">&nbsp;</span> — money that you pay to a company and then they pay if you are sick or injured, or if you lose or break something</div>
         </div>
         <div class="btn-row">
           <button class="btn-check" onclick="checkWbSlide('vocab5')">Check Answers</button>
@@ -766,7 +826,7 @@
 </div>
 
 <!-- ============ VOCABULARY: PHRASAL VERBS WITH MONEY ============ -->
-<div class="slide" id="s-vocab6">
+<div class="slide" style="--bw:100px" id="s-vocab6">
   <div class="banner banner-vocab">📚 Vocabulary</div>
   <div class="slide-main"><div class="content">
     <h2>Money Phrasal Verbs</h2>
@@ -780,10 +840,10 @@
           <span class="wb-tile" data-val="out" onclick="wbPick(this)">out</span>
         </div>
         <div id="vocab6">
-          <div class="ex-row">1. I took <span class="wb-blank" data-ans="out" onclick="wbPlace(this)">______</span> $200 from an ATM.</div>
-          <div class="ex-row">2. When can you pay me <span class="wb-blank" data-ans="back" onclick="wbPlace(this)">______</span> the money I lent you?</div>
-          <div class="ex-row">3. I have to live <span class="wb-blank" data-ans="off" onclick="wbPlace(this)">______</span> my parents while I'm in college.</div>
-          <div class="ex-row">4. It's difficult for me and my wife to live <span class="wb-blank" data-ans="on" onclick="wbPlace(this)">______</span> only one salary.</div>
+          <div class="ex-row">1. I took <span class="wb-blank" data-ans="out" onclick="wbPlace(this)">&nbsp;</span> $200 from an ATM.</div>
+          <div class="ex-row">2. When can you pay me <span class="wb-blank" data-ans="back" onclick="wbPlace(this)">&nbsp;</span> the money I lent you?</div>
+          <div class="ex-row">3. I have to live <span class="wb-blank" data-ans="off" onclick="wbPlace(this)">&nbsp;</span> my parents while I'm in college.</div>
+          <div class="ex-row">4. It's difficult for me and my wife to live <span class="wb-blank" data-ans="on" onclick="wbPlace(this)">&nbsp;</span> only one salary.</div>
         </div>
         <div class="btn-row">
           <button class="btn-check" onclick="checkWbSlide('vocab6')">Check Answers</button>
@@ -807,23 +867,10 @@
 <div class="slide" id="s-picstory">
   <div class="banner banner-speaking">&#128172; Speaking</div>
   <div class="slide-main"><div class="content">
-    <h2>Sam&rsquo;s story</h2>
-    <p class="instruction">Tell the story of Sam&rsquo;s month, picture by picture.</p>
+    <h2>Picture story</h2>
+    <p class="instruction">Tell the story, picture by picture.</p>
 <div class="nx-grid4" id="ps-grid"></div>
-    <div class="nx-row"><button class="btn-check" onclick="psNext()">&#9654; Next picture</button><button class="btn-suggest" onclick="psAlt()">Another ending</button><button class="btn-reset" onclick="psReset()">Reset</button></div>
-    <div class="nx-row" style="margin-top:6px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">Sam <b>took out</b> $&hellip; from the ATM.<br>He has to <b>pay</b> his friend <b>back</b>.<br>He <b>lives off</b> his parents.<br>He has to <b>live on</b> $&hellip; a day.</div>
-  </div></div>
-</div>
-
-<div class="slide" id="s-budget">
-  <div class="banner banner-speaking">&#128172; Speaking</div>
-  <div class="slide-main"><div class="content">
-    <h2>Budget challenge</h2>
-    <p class="instruction">Plan how to use $1,000 this month. Then tell me about your choices.</p>
-<div class="nx-left" id="bd-left">$1,000 left</div>
-    <div class="nx-bud" id="bd-rows"></div>
-    <div class="nx-row"><button class="btn-reset" onclick="nxBudReset()">Reset</button></div>
-    <div class="nx-row" style="margin-top:6px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I spend $&hellip; <b>on</b>&hellip;<br>I <b>save</b> $&hellip; every month.<br>I <b>pay for</b>&hellip;<br>I don&rsquo;t want to <b>waste</b> money on&hellip;<br>I might have to <b>borrow</b> some money <b>from</b>&hellip;</div>
+    <div class="nx-row"><button class="btn-check" onclick="psNext()">&#9654; Next picture</button><button class="btn-suggest" onclick="psAlt()">Another ending</button><button class="btn-check" onclick="psNew()">&#127922; New story</button><button class="btn-reset" onclick="psReset()">Reset</button><span class="nx-count" id="ps2-cnt"></span></div>
   </div></div>
 </div>
 
@@ -888,7 +935,7 @@
   <div class="banner banner-pron">🔊 Pronunciation</div>
   <div class="slide-main"><div class="content">
     <h2>The sound of <span class="o-hl">OR</span></h2>
-    <p class="instruction">Look at some words with the letters <i>or</i>. How is <i>or</i> usually pronounced when it's stressed? Click the two words that are different.</p>
+    <p class="instruction">Look at some words with the letters <i>or</i>. How is <i>or</i> usually pronounced when it's stressed? Which two words are different?</p>
     <div class="card" id="pron2-or-words" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
       <span class="wb-tile or-pick" data-ans="no" onclick="orPickToggle(this)">aff<span class="o-hl">or</span>d</span>
       <span class="wb-tile or-pick" data-ans="no" onclick="orPickToggle(this)">m<span class="o-hl">or</span>tgage</span>
@@ -930,15 +977,16 @@
   <div class="banner banner-speaking">💬 Speaking</div>
   <div class="slide-main"><div class="content">
     <h2>Money Q&amp;A</h2>
-    <p class="instruction">Click the coin to draw a question.<br>Read it aloud, answer it, and ask a follow-up question if you can.<br>If you don't want to answer, say <i>"I'm sorry, I'd rather not talk about that."</i></p>
+    <p class="instruction">Draw a question.<br>Read it aloud, answer it, and ask a follow-up question if you can.<br>If you don't want to answer, say <i>"I'm sorry, I'd rather not talk about that."</i></p>
     <div class="money-jar-wrap">
       <div class="money-jar-coin" id="money-jar-coin" onclick="drawMoneyQuestion()">🪙</div>
       <div>
         <button class="btn-reset" onclick="resetMoneyJar()">🔄 Reshuffle</button>
       </div>
-      <div class="money-jar-card" id="money-jar-question">Click the coin to draw your first question!</div>
+      <div class="money-jar-card" id="money-jar-question">Your first question is waiting!</div>
       <div class="money-jar-counter" id="money-jar-counter">0 / 12 questions drawn</div>
     </div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;d rather not talk about that.<br>I think&hellip; because&hellip;<br>The last time I&hellip;<br>What about you?</div>
   </div></div>
 </div>
 
@@ -967,18 +1015,18 @@
   <div class="banner banner-reading">📖 Reading</div>
   <div class="slide-main"><div class="content">
     <h2>No-Spend Year</h2>
-    <p class="instruction">Read the article and match paragraphs A&ndash;G to topics 1&ndash;7. Use the words in <b>bold</b> to help you. Click a letter, then click the topic it matches.</p>
+    <p class="instruction">Read the article and match paragraphs A&ndash;G to topics 1&ndash;7. Use the words in <b>bold</b> to help you.</p>
     <div class="match-wrap read-article-match" id="read1b-match">
       <div class="article-box article-scroll">
         <h3>One woman's "no-spend year," and how she survived</h3>
         <p style="font-weight:800;color:#8A1E1E;">She rode her bike 120 miles to a wedding, and her lunch budget was just 65¢ a day.</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="2" onclick="matchPick(this)">A</span>Michelle McGagh, a 34-year-old journalist, had a mortgage of $290,000 that she wanted to reduce. Last November, she looked at her finances and she discovered that every year she spent a lot of money unnecessarily — for example, $2,000 hanging out with friends, $1,400 in restaurants, and $500 on coffees. So she made a radical plan — to stop spending money for a year. She continued to pay her internet, gas, and electricity bills, and allowed herself $40 a week to buy food and household essentials. But she couldn't spend money on anything else — no clothes, no buses or flights, no meals out, no coffees, and no cosmetics.</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="6" onclick="matchPick(this)">B</span>She cooked large quantities of curry and bolognese sauce, which lasted her a week, which she ate with rice or pasta. It was cheap and healthy, but also "really boring." She also experimented with homemade cleaning products and beauty treatments, like using vinegar for cleaning or olive oil as moisturizer, but she decided that most of them didn't really work.</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="3" onclick="matchPick(this)">C</span>At first, she tried to see her friends as often as before. She rode her bike 120 miles to be at a friend's wedding, and camped in their yard to avoid paying for a hotel room. The following weekend, she rode 60 miles to meet friends. But she couldn't join them for dinner in a restaurant, and when they went out, she drank tap water. In the end, she simply went out less, which made her feel more isolated.</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="1" onclick="matchPick(this)">D</span>Of course, she couldn't afford to travel, so she missed a trip to the beach with friends. Her only vacation was a bike trip where again she camped. Here, for the first and only time in the year, she bought food that she had not cooked herself — French fries for $2.50.</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="4" onclick="matchPick(this)">E</span>At the end of the year, she had saved $29,000. She was much slimmer and in better shape — over the year, she had ridden her bike 6,500 miles. She says she now feels freer and happier because she appreciates the simple things in life. She also gained confidence and a sense of adventure.</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="7" onclick="matchPick(this)">F</span>But she learned the hard way that you can't really socialize if you don't want to spend money. The evening after her year-long challenge ended, she celebrated by treating her friends to a night out. But she has not gone back to her past spending habits. She occasionally pays to socialize and go on vacation. She has even taken a taxi. But after buying some new clothes and some perfume, she insists, "I have absolutely no interest in buying anything else."</p>
-        <p><span class="match-item para-letter-pick" data-side="right" data-pair="5" onclick="matchPick(this)">G</span>So what's her key tip for those who want to save? "Whenever you open your wallet, think about whether what you are buying is something you need or something you want. We all say, 'I need to buy this.' Most of the time, we want to buy it. Maybe we don't know the difference between needing something and wanting something anymore."</p>
+        <p class="pa-odd"><span class="match-item para-letter-pick" data-side="right" data-pair="2" onclick="matchPick(this)">A</span>Michelle McGagh, a 34-year-old journalist, had a mortgage of $290,000 that she wanted to reduce. Last November, she looked at her finances and she discovered that every year she spent a lot of money unnecessarily — for example, $2,000 hanging out with friends, $1,400 in restaurants, and $500 on coffees. So she made a radical plan — to stop spending money for a year. She continued to pay her internet, gas, and electricity bills, and allowed herself $40 a week to buy food and household essentials. But she couldn't spend money on anything else — no clothes, no buses or flights, no meals out, no coffees, and no cosmetics.</p>
+        <p class="pa-even"><span class="match-item para-letter-pick" data-side="right" data-pair="6" onclick="matchPick(this)">B</span>She cooked large quantities of curry and bolognese sauce, which lasted her a week, which she ate with rice or pasta. It was cheap and healthy, but also "really boring." She also experimented with homemade cleaning products and beauty treatments, like using vinegar for cleaning or olive oil as moisturizer, but she decided that most of them didn't really work.</p>
+        <p class="pa-odd"><span class="match-item para-letter-pick" data-side="right" data-pair="3" onclick="matchPick(this)">C</span>At first, she tried to see her friends as often as before. She rode her bike 120 miles to be at a friend's wedding, and camped in their yard to avoid paying for a hotel room. The following weekend, she rode 60 miles to meet friends. But she couldn't join them for dinner in a restaurant, and when they went out, she drank tap water. In the end, she simply went out less, which made her feel more isolated.</p>
+        <p class="pa-even"><span class="match-item para-letter-pick" data-side="right" data-pair="1" onclick="matchPick(this)">D</span>Of course, she couldn't afford to travel, so she missed a trip to the beach with friends. Her only vacation was a bike trip where again she camped. Here, for the first and only time in the year, she bought food that she had not cooked herself — French fries for $2.50.</p>
+        <p class="pa-odd"><span class="match-item para-letter-pick" data-side="right" data-pair="4" onclick="matchPick(this)">E</span>At the end of the year, she had saved $29,000. She was much slimmer and in better shape — over the year, she had ridden her bike 6,500 miles. She says she now feels freer and happier because she appreciates the simple things in life. She also gained confidence and a sense of adventure.</p>
+        <p class="pa-even"><span class="match-item para-letter-pick" data-side="right" data-pair="7" onclick="matchPick(this)">F</span>But she learned the hard way that you can't really socialize if you don't want to spend money. The evening after her year-long challenge ended, she celebrated by treating her friends to a night out. But she has not gone back to her past spending habits. She occasionally pays to socialize and go on vacation. She has even taken a taxi. But after buying some new clothes and some perfume, she insists, "I have absolutely no interest in buying anything else."</p>
+        <p class="pa-odd"><span class="match-item para-letter-pick" data-side="right" data-pair="5" onclick="matchPick(this)">G</span>So what's her key tip for those who want to save? "Whenever you open your wallet, think about whether what you are buying is something you need or something you want. We all say, 'I need to buy this.' Most of the time, we want to buy it. Maybe we don't know the difference between needing something and wanting something anymore."</p>
         <p class="glossary-note">Adapted from The Times</p>
       </div>
       <div>
@@ -1009,23 +1057,23 @@
       <div class="article-box article-scroll">
         <h3>One woman's "no-spend year," and how she survived</h3>
         <p style="font-weight:800;color:#8A1E1E;">She rode her bike 120 miles to a wedding, and her lunch budget was just 65¢ a day.</p>
-        <p><span class="para-letter">A</span>Michelle McGagh, a 34-year-old journalist, had a mortgage of $290,000 that she wanted to reduce. Last November, she looked at her finances and she discovered that every year she spent a lot of money unnecessarily — for example, $2,000 hanging out with friends, $1,400 in restaurants, and $500 on coffees. So she made a radical plan — to stop spending money for a year. She continued to pay her internet, gas, and electricity bills, and allowed herself $40 a week to buy food and household essentials. But she couldn't spend money on anything else — no clothes, no buses or flights, no meals out, no coffees, and no cosmetics.</p>
-        <p><span class="para-letter">B</span>She cooked large quantities of curry and bolognese sauce, which lasted her a week, which she ate with rice or pasta. It was cheap and healthy, but also "really boring." She also experimented with homemade cleaning products and beauty treatments, like using vinegar for cleaning or olive oil as moisturizer, but she decided that most of them didn't really work.</p>
-        <p><span class="para-letter">C</span>At first, she tried to see her friends as often as before. She rode her bike 120 miles to be at a friend's wedding, and camped in their yard to avoid paying for a hotel room. The following weekend, she rode 60 miles to meet friends. But she couldn't join them for dinner in a restaurant, and when they went out, she drank tap water. In the end, she simply went out less, which made her feel more isolated.</p>
-        <p><span class="para-letter">D</span>Of course, she couldn't afford to travel, so she missed a trip to the beach with friends. Her only vacation was a bike trip where again she camped. Here, for the first and only time in the year, she bought food that she had not cooked herself — French fries for $2.50.</p>
-        <p><span class="para-letter">E</span>At the end of the year, she had saved $29,000. She was much slimmer and in better shape — over the year, she had ridden her bike 6,500 miles. She says she now feels freer and happier because she appreciates the simple things in life. She also gained confidence and a sense of adventure.</p>
-        <p><span class="para-letter">F</span>But she learned the hard way that you can't really socialize if you don't want to spend money. The evening after her year-long challenge ended, she celebrated by treating her friends to a night out. But she has not gone back to her past spending habits. She occasionally pays to socialize and go on vacation. She has even taken a taxi. But after buying some new clothes and some perfume, she insists, "I have absolutely no interest in buying anything else."</p>
-        <p><span class="para-letter">G</span>So what's her key tip for those who want to save? "Whenever you open your wallet, think about whether what you are buying is something you need or something you want. We all say, 'I need to buy this.' Most of the time, we want to buy it. Maybe we don't know the difference between needing something and wanting something anymore."</p>
+        <p class="pa-odd"><span class="para-letter">A</span>Michelle McGagh, a 34-year-old journalist, had a mortgage of $290,000 that she wanted to reduce. Last November, she looked at her finances and she discovered that every year she spent a lot of money unnecessarily — for example, $2,000 hanging out with friends, $1,400 in restaurants, and $500 on coffees. So she made a radical plan — to stop spending money for a year. She continued to pay her internet, gas, and electricity bills, and allowed herself $40 a week to buy food and household essentials. But she couldn't spend money on anything else — no clothes, no buses or flights, no meals out, no coffees, and no cosmetics.</p>
+        <p class="pa-even"><span class="para-letter">B</span>She cooked large quantities of curry and bolognese sauce, which lasted her a week, which she ate with rice or pasta. It was cheap and healthy, but also "really boring." She also experimented with homemade cleaning products and beauty treatments, like using vinegar for cleaning or olive oil as moisturizer, but she decided that most of them didn't really work.</p>
+        <p class="pa-odd"><span class="para-letter">C</span>At first, she tried to see her friends as often as before. She rode her bike 120 miles to be at a friend's wedding, and camped in their yard to avoid paying for a hotel room. The following weekend, she rode 60 miles to meet friends. But she couldn't join them for dinner in a restaurant, and when they went out, she drank tap water. In the end, she simply went out less, which made her feel more isolated.</p>
+        <p class="pa-even"><span class="para-letter">D</span>Of course, she couldn't afford to travel, so she missed a trip to the beach with friends. Her only vacation was a bike trip where again she camped. Here, for the first and only time in the year, she bought food that she had not cooked herself — French fries for $2.50.</p>
+        <p class="pa-odd"><span class="para-letter">E</span>At the end of the year, she had saved $29,000. She was much slimmer and in better shape — over the year, she had ridden her bike 6,500 miles. She says she now feels freer and happier because she appreciates the simple things in life. She also gained confidence and a sense of adventure.</p>
+        <p class="pa-even"><span class="para-letter">F</span>But she learned the hard way that you can't really socialize if you don't want to spend money. The evening after her year-long challenge ended, she celebrated by treating her friends to a night out. But she has not gone back to her past spending habits. She occasionally pays to socialize and go on vacation. She has even taken a taxi. But after buying some new clothes and some perfume, she insists, "I have absolutely no interest in buying anything else."</p>
+        <p class="pa-odd"><span class="para-letter">G</span>So what's her key tip for those who want to save? "Whenever you open your wallet, think about whether what you are buying is something you need or something you want. We all say, 'I need to buy this.' Most of the time, we want to buy it. Maybe we don't know the difference between needing something and wanting something anymore."</p>
         <p class="glossary-note">Adapted from The Times</p>
       </div>
-      <div>
-        <div class="ex-row">1. Michelle could use public transportation during her "no-spend year."<br><button class="circ-opt" data-group="rtf-1" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-1" data-correct="False" onclick="circPick(this)">False</button></div>
-        <div class="ex-row">2. She was often hungry because she couldn't afford to buy food.<br><button class="circ-opt" data-group="rtf-2" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-2" data-correct="False" onclick="circPick(this)">False</button></div>
-        <div class="ex-row">3. At her friend's wedding, she slept in a tent.<br><button class="circ-opt" data-group="rtf-3" data-correct="True" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-3" data-correct="True" onclick="circPick(this)">False</button></div>
-        <div class="ex-row">4. She never had ready-made or take-out food.<br><button class="circ-opt" data-group="rtf-4" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-4" data-correct="False" onclick="circPick(this)">False</button></div>
-        <div class="ex-row">5. She didn't lose any weight during the year.<br><button class="circ-opt" data-group="rtf-5" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-5" data-correct="False" onclick="circPick(this)">False</button></div>
-        <div class="ex-row">6. Nowadays, she spends less than she used to.<br><button class="circ-opt" data-group="rtf-6" data-correct="True" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-6" data-correct="True" onclick="circPick(this)">False</button></div>
-        <div class="ex-row">7. She thinks that when we buy something, we should ask ourselves why.<br><button class="circ-opt" data-group="rtf-7" data-correct="True" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-7" data-correct="True" onclick="circPick(this)">False</button></div>
+      <div class="tf-col">
+        <div class="ex-row tf-q"><span class="tf-n">1</span><div class="tf-b"><div class="tf-t">Michelle could use public transportation during her "no-spend year."</div><div class="tf-o"><button class="circ-opt" data-group="rtf-1" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-1" data-correct="False" onclick="circPick(this)">False</button></div></div></div>
+        <div class="ex-row tf-q"><span class="tf-n">2</span><div class="tf-b"><div class="tf-t">She was often hungry because she couldn't afford to buy food.</div><div class="tf-o"><button class="circ-opt" data-group="rtf-2" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-2" data-correct="False" onclick="circPick(this)">False</button></div></div></div>
+        <div class="ex-row tf-q"><span class="tf-n">3</span><div class="tf-b"><div class="tf-t">At her friend's wedding, she slept in a tent.</div><div class="tf-o"><button class="circ-opt" data-group="rtf-3" data-correct="True" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-3" data-correct="True" onclick="circPick(this)">False</button></div></div></div>
+        <div class="ex-row tf-q"><span class="tf-n">4</span><div class="tf-b"><div class="tf-t">She never had ready-made or take-out food.</div><div class="tf-o"><button class="circ-opt" data-group="rtf-4" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-4" data-correct="False" onclick="circPick(this)">False</button></div></div></div>
+        <div class="ex-row tf-q"><span class="tf-n">5</span><div class="tf-b"><div class="tf-t">She didn't lose any weight during the year.</div><div class="tf-o"><button class="circ-opt" data-group="rtf-5" data-correct="False" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-5" data-correct="False" onclick="circPick(this)">False</button></div></div></div>
+        <div class="ex-row tf-q"><span class="tf-n">6</span><div class="tf-b"><div class="tf-t">Nowadays, she spends less than she used to.</div><div class="tf-o"><button class="circ-opt" data-group="rtf-6" data-correct="True" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-6" data-correct="True" onclick="circPick(this)">False</button></div></div></div>
+        <div class="ex-row tf-q"><span class="tf-n">7</span><div class="tf-b"><div class="tf-t">She thinks that when we buy something, we should ask ourselves why.</div><div class="tf-o"><button class="circ-opt" data-group="rtf-7" data-correct="True" onclick="circPick(this)">True</button><button class="circ-opt" data-group="rtf-7" data-correct="True" onclick="circPick(this)">False</button></div></div></div>
         <div class="btn-row">
           <button class="btn-check" onclick="checkCircSlide('s-read2')">Check Answers</button>
           <button class="btn-reset" onclick="resetCircSlide('s-read2')">Reset</button>
@@ -1078,6 +1126,17 @@
 </div>
 
 <!-- ============ SPEAKING: WHAT ABOUT YOU? ============ -->
+<div class="slide" id="s-sp-interview">
+  <div class="banner banner-speaking">&#128172; Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>Interview with Michelle</h2>
+    <p class="instruction">You are Michelle McGagh on a TV show.<br>Answer the reporter&rsquo;s questions with details from your year.</p>
+    <div class="nx-card"><div class="nx-emoji">&#127908;</div><div class="nx-big" id="iv-q" style="font-size:1.6rem;font-weight:600;color:#1C2B3A;">Ready? The interview begins now.</div></div>
+    <div class="nx-row"><button class="btn-check" onclick="ivNext()">&#9654; Next question</button><button class="btn-reset" onclick="ivReset()">Reset</button><span class="nx-count" id="iv-cnt"></span></div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">Well, I decided to&hellip; because&hellip;<br>The hardest thing was&hellip;<br>I couldn&rsquo;t afford to&hellip;, so I&hellip;<br>These days, I&hellip;</div>
+  </div></div>
+</div>
+
 <div class="slide" id="s-speak-whatabout">
   <div class="banner banner-speaking">💬 Speaking</div>
   <div class="slide-main"><div class="content">
@@ -1101,6 +1160,7 @@
         <img src="ChatGPT Image Jul 17, 2026, 08_39_58 PM.png" alt="A woman thinking between shopping (bags, shoes, coffee) or saving money (piggy bank, house, growing savings)" class="lead-img">
       </div>
     </div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;d spend less on&hellip;<br>To save money, I&rsquo;d&hellip;<br>I couldn&rsquo;t&hellip; because&hellip;<br>What would you do?</div>
   </div></div>
 </div>
 
@@ -1116,20 +1176,20 @@
       </div>
       <div>
         <div style="max-height:460px;overflow-y:auto;padding-right:6px;">
-          <div class="ex-row"><b>Keisha</b> I <sup>1</sup><em>haven't seen</em> those sneakers before. Are they new?</div>
-          <div class="ex-row"><b>Daniel</b> Yes. I <sup>2</sup><span class="text-blank"></span> them today. Do you like them?</div>
-          <div class="ex-row"><b>Keisha</b> They're OK. How much <sup>3</sup><span class="text-blank"></span> they <span class="text-blank"></span>?</div>
-          <div class="ex-row"><b>Daniel</b> Oh, not much. They <sup>4</sup><span class="text-blank"></span> a bargain. Under $100.</div>
+          <div class="ex-row"><b>Keisha</b> I <em>haven't seen</em> those sneakers before. Are they new?</div>
+          <div class="ex-row"><b>Daniel</b> Yes. I <span class="text-blank"></span> them today. Do you like them?</div>
+          <div class="ex-row"><b>Keisha</b> They're OK. How much <span class="text-blank"></span> they <span class="text-blank"></span>?</div>
+          <div class="ex-row"><b>Daniel</b> Oh, not much. They <span class="text-blank"></span> a bargain. Under $100.</div>
           <div class="ex-row"><b>Keisha</b> You mean $99.99. That isn't cheap for a pair of sneakers. Anyway, we can't afford to buy new clothes right now.</div>
           <div class="ex-row"><b>Daniel</b> Why not?</div>
-          <div class="ex-row"><b>Keisha</b> <sup>5</sup><span class="text-blank"></span> you <span class="text-blank"></span> this?</div>
+          <div class="ex-row"><b>Keisha</b> <span class="text-blank"></span> you <span class="text-blank"></span> this?</div>
           <div class="ex-row"><b>Daniel</b> No. What is it?</div>
-          <div class="ex-row"><b>Keisha</b> The electricity bill. It <sup>6</sup><span class="text-blank"></span> this morning. And we <sup>7</sup><span class="text-blank"></span> the house insurance yet.</div>
-          <div class="ex-row"><b>Daniel</b> Well, what about the iPad you <sup>8</sup><span class="text-blank"></span> last week?</div>
+          <div class="ex-row"><b>Keisha</b> The electricity bill. It <span class="text-blank"></span> this morning. And we <span class="text-blank"></span> the house insurance yet.</div>
+          <div class="ex-row"><b>Daniel</b> Well, what about the iPad you <span class="text-blank"></span> last week?</div>
           <div class="ex-row"><b>Keisha</b> What about it?</div>
-          <div class="ex-row"><b>Daniel</b> You <sup>9</sup><span class="text-blank"></span> a new one. The old one <sup>10</sup><span class="text-blank"></span> just fine.</div>
-          <div class="ex-row"><b>Keisha</b> But I <sup>11</sup><span class="text-blank"></span> the new model.</div>
-          <div class="ex-row"><b>Daniel</b> Well, I <sup>12</sup><span class="text-blank"></span> some new sneakers.</div>
+          <div class="ex-row"><b>Daniel</b> You <span class="text-blank"></span> a new one. The old one <span class="text-blank"></span> just fine.</div>
+          <div class="ex-row"><b>Keisha</b> But I <span class="text-blank"></span> the new model.</div>
+          <div class="ex-row"><b>Daniel</b> Well, I <span class="text-blank"></span> some new sneakers.</div>
         </div>
         <div class="btn-row">
           <button class="btn-suggest" onclick="toggleSuggested('gm-sugg')">💡 What are they arguing about?</button>
@@ -1152,20 +1212,20 @@
       </div>
       <div>
         <div id="gram-ex1">
-          <div class="ex-row"><b>Keisha</b> I <sup>1</sup><span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">haven't seen</span> (see) those sneakers before. Are they new?</div>
-          <div class="ex-row"><b>Daniel</b> Yes. I <sup>2</sup><input class="ans-input" data-ans="bought"> (buy) them today. Do you like them?</div>
-          <div class="ex-row"><b>Keisha</b> They're OK. How much <sup>3</sup><input class="ans-input" data-ans="did"> they <input class="ans-input" data-ans="cost">? (cost)</div>
-          <div class="ex-row"><b>Daniel</b> Oh, not much. They <sup>4</sup><input class="ans-input" data-ans="were"> (be) a bargain. Under $100.</div>
+          <div class="ex-row"><b>Keisha</b> I <span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">haven't seen</span> (see) those sneakers before. Are they new?</div>
+          <div class="ex-row"><b>Daniel</b> Yes. I <input class="ans-input" data-ans="bought"> (buy) them today. Do you like them?</div>
+          <div class="ex-row"><b>Keisha</b> They're OK. How much <input class="ans-input" data-ans="did"> they <input class="ans-input" data-ans="cost">? (cost)</div>
+          <div class="ex-row"><b>Daniel</b> Oh, not much. They <input class="ans-input" data-ans="were"> (be) a bargain. Under $100.</div>
           <div class="ex-row"><b>Keisha</b> You mean $99.99. That isn't cheap for a pair of sneakers. Anyway, we can't afford to buy new clothes right now.</div>
           <div class="ex-row"><b>Daniel</b> Why not?</div>
-          <div class="ex-row"><b>Keisha</b> <sup>5</sup><input class="ans-input" data-ans="Have"> you <input class="ans-input" data-ans="seen"> this? (see)</div>
+          <div class="ex-row"><b>Keisha</b> <input class="ans-input" data-ans="Have"> you <input class="ans-input" data-ans="seen"> this? (see)</div>
           <div class="ex-row"><b>Daniel</b> No. What is it?</div>
-          <div class="ex-row"><b>Keisha</b> The electricity bill. It <sup>6</sup><input class="ans-input" data-ans="came"> (come) this morning. And we <sup>7</sup><input class="ans-input" data-ans="haven't paid"> (not pay) the house insurance yet.</div>
-          <div class="ex-row"><b>Daniel</b> Well, what about the iPad you <sup>8</sup><input class="ans-input" data-ans="bought"> (buy) last week?</div>
+          <div class="ex-row"><b>Keisha</b> The electricity bill. It <input class="ans-input" data-ans="came"> (come) this morning. And we <input class="ans-input" data-ans="haven't paid"> (not pay) the house insurance yet.</div>
+          <div class="ex-row"><b>Daniel</b> Well, what about the iPad you <input class="ans-input" data-ans="bought"> (buy) last week?</div>
           <div class="ex-row"><b>Keisha</b> What about it?</div>
-          <div class="ex-row"><b>Daniel</b> You <sup>9</sup><input class="ans-input" data-ans="didn't need"> (not need) a new one. The old one <sup>10</sup><input class="ans-input" data-ans="worked"> (work) just fine.</div>
-          <div class="ex-row"><b>Keisha</b> But I <sup>11</sup><input class="ans-input" data-ans="needed"> (need) the new model.</div>
-          <div class="ex-row"><b>Daniel</b> Well, I <sup>12</sup><input class="ans-input" data-ans="needed"> (need) some new sneakers.</div>
+          <div class="ex-row"><b>Daniel</b> You <input class="ans-input" data-ans="didn't need"> (not need) a new one. The old one <input class="ans-input" data-ans="worked"> (work) just fine.</div>
+          <div class="ex-row"><b>Keisha</b> But I <input class="ans-input" data-ans="needed"> (need) the new model.</div>
+          <div class="ex-row"><b>Daniel</b> Well, I <input class="ans-input" data-ans="needed"> (need) some new sneakers.</div>
         </div>
         <div class="audio-box" style="margin-top:14px;">
           <audio controls src="AEF3e_Level_3_SB_2.08.mp3" style="width:100%;"></audio>
@@ -1335,6 +1395,39 @@
 </div>
 
 <!-- ============ GRAMMAR: GRAMMAR BANK EX A ============ -->
+<div class="slide" id="s-speak-ever">
+  <div class="banner banner-speaking">💬 Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>Have you ever…?</h2>
+    <p class="instruction">Draw a question. Answer it — if your answer is <i>yes</i>, give more information using the simple past.</p>
+    <div class="card" style="background:#FDF3EC;border-left:6px solid #C4614A;font-size:1.06rem;line-height:1.6;margin-bottom:20px;">
+      <p style="margin:0 0 2px;"><em style="color:#7B8794;font-weight:700;font-style:italic;">example</em></p>
+      <p style="margin:0 0 4px;"><i style="color:#C4614A;font-weight:700;">Have you ever saved for something for a long time?</i></p>
+      <p style="margin:0 0 16px;padding-left:20px;">Yes, I saved for six months to make the down payment on my car.<br><i style="color:#C4614A;font-weight:700;">How much was the down payment?</i></p>
+      <p style="margin:0 0 4px;"><i style="color:#C4614A;font-weight:700;">Have you ever lent money to somebody who didn't pay you back?</i></p>
+      <p style="margin:0;padding-left:20px;">No, I haven't. But my brother lent me some money last week and I haven't paid him back yet.</p>
+    </div>
+    <div class="cn-exercise-layout" style="grid-template-columns:1fr 1.3fr;align-items:center;">
+      <div style="text-align:center;">
+        <div class="money-jar-coin" id="ever-piggy" onclick="drawEverQuestion()">🐷</div>
+        <div>
+          <button class="btn-reset" onclick="resetEverJar()">🔄 Reshuffle</button>
+        </div>
+        <div class="money-jar-counter" id="ever-counter">0 / 10 questions drawn</div>
+      </div>
+      <div>
+        <div class="money-jar-card" id="ever-question">Your first question is waiting!</div>
+        <div class="btn-row" id="ever-markrow" style="display:none;">
+          <button class="btn-check" onclick="markEver('yes')">✓ Yes</button>
+          <button class="btn-reset" onclick="markEver('no')">✗ No</button>
+        </div>
+      </div>
+    </div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">Yes, I have. I&hellip; last year.<br>No, I never have, but I&rsquo;d like to.<br>How much did it cost?<br>When did you&hellip;?</div>
+  </div></div>
+</div>
+
+<!-- ============ SPEAKING: WHAT'S A SCAM? ============ -->
 <div class="slide" id="s-gram-ex2">
   <div class="banner banner-grammar">📐 Grammar</div>
   <div class="slide-main"><div class="content">
@@ -1424,38 +1517,17 @@
 </div>
 
 <!-- ============ SPEAKING: HAVE YOU EVER...? ============ -->
-<div class="slide" id="s-speak-ever">
-  <div class="banner banner-speaking">💬 Speaking</div>
+<div class="slide" id="s-sp-2t1l">
+  <div class="banner banner-speaking">&#128172; Speaking</div>
   <div class="slide-main"><div class="content">
-    <h2>Have you ever…?</h2>
-    <p class="instruction">Click the piggy bank to draw a question. Answer it — if your answer is <i>yes</i>, give more information using the simple past.</p>
-    <div class="card" style="background:#FDF3EC;border-left:6px solid #C4614A;font-size:1.06rem;line-height:1.6;margin-bottom:20px;">
-      <p style="margin:0 0 2px;"><em style="color:#7B8794;font-weight:700;font-style:italic;">example</em></p>
-      <p style="margin:0 0 4px;"><i style="color:#C4614A;font-weight:700;">Have you ever saved for something for a long time?</i></p>
-      <p style="margin:0 0 16px;padding-left:20px;">Yes, I saved for six months to make the down payment on my car.<br><i style="color:#C4614A;font-weight:700;">How much was the down payment?</i></p>
-      <p style="margin:0 0 4px;"><i style="color:#C4614A;font-weight:700;">Have you ever lent money to somebody who didn't pay you back?</i></p>
-      <p style="margin:0;padding-left:20px;">No, I haven't. But my brother lent me some money last week and I haven't paid him back yet.</p>
-    </div>
-    <div class="cn-exercise-layout" style="grid-template-columns:1fr 1.3fr;align-items:center;">
-      <div style="text-align:center;">
-        <div class="money-jar-coin" id="ever-piggy" onclick="drawEverQuestion()">🐷</div>
-        <div>
-          <button class="btn-reset" onclick="resetEverJar()">🔄 Reshuffle</button>
-        </div>
-        <div class="money-jar-counter" id="ever-counter">0 / 10 questions drawn</div>
-      </div>
-      <div>
-        <div class="money-jar-card" id="ever-question">Click the piggy bank to draw your first question!</div>
-        <div class="btn-row" id="ever-markrow" style="display:none;">
-          <button class="btn-check" onclick="markEver('yes')">✓ Yes</button>
-          <button class="btn-reset" onclick="markEver('no')">✗ No</button>
-        </div>
-      </div>
-    </div>
+    <h2>Two truths and a lie</h2>
+    <p class="instruction">Look at the topic.<br>Say three sentences about it: two true and one false.<br>Can I find the lie?</p>
+    <div class="nx-card"><div class="nx-emoji" id="tl-e">&#127922;</div><div class="nx-big" id="tl-t" style="font-size:1.7rem;font-weight:600;color:#1C2B3A;">Press the button for a topic</div></div>
+    <div class="nx-row"><button class="btn-check" onclick="tlNext()">&#127922; New topic</button><span class="nx-count" id="tl-cnt"></span></div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;ve never&hellip; / I&rsquo;ve already&hellip;<br>Last year, I&hellip;<br>I haven&rsquo;t&hellip; yet.<br>I think number&hellip; is the lie, because&hellip;</div>
   </div></div>
 </div>
 
-<!-- ============ SPEAKING: WHAT'S A SCAM? ============ -->
 <div class="slide" id="s-listen-scam">
   <div class="banner banner-speaking">💬 Speaking</div>
   <div class="slide-main"><div class="content">
@@ -1478,6 +1550,7 @@
         <img src="markus-winkler-FjyseC7iV3k-unsplash.jpg" alt="Wooden Scrabble tiles spelling the word SCAM on a table" class="lead-img">
       </div>
     </div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I think it&rsquo;s a scam because&hellip;<br>A warning sign is&hellip;<br>Once, I got a message that&hellip;<br>Have you ever&hellip;?</div>
   </div></div>
 </div>
 
@@ -1522,11 +1595,22 @@
 </div>
 
 <!-- ============ SPEAKING: SPIN & SPEAK (LESSON REVIEW) ============ -->
+<div class="slide" id="s-sp-scam">
+  <div class="banner banner-speaking">&#128172; Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>Scam or not?</h2>
+    <p class="instruction">Read the situation.<br>Ask me two questions, then decide what to do and explain why.</p>
+    <div class="nx-card"><div class="nx-emoji" id="sc-e">&#128222;</div><div class="nx-big" id="sc-t" style="font-size:1.6rem;font-weight:600;color:#1C2B3A;">Press the button for a situation</div></div>
+    <div class="nx-row"><button class="btn-check" onclick="scNext()">&#128222; New situation</button><span class="nx-count" id="sc-cnt"></span></div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">That sounds like a scam because&hellip;<br>Can you tell me&hellip;?<br>I&rsquo;d never give my&hellip;<br>I&rsquo;m going to check with&hellip; first.</div>
+  </div></div>
+</div>
+
 <div class="slide" id="s-spin">
   <div class="banner banner-speaking">💬 Speaking</div>
   <div class="slide-main"><div class="content" style="display:flex;flex-direction:column;align-items:center;padding:6px 16px;">
     <h2 style="text-align:center;margin-bottom:4px;">Spin &amp; Speak!</h2>
-    <p class="inst-light" style="text-align:center;margin-bottom:10px;">Click the wheel to get a prompt. Answer using the present perfect or the simple past, where it fits.</p>
+    <p class="inst-light" style="text-align:center;margin-bottom:10px;">Spin the wheel. Answer using the present perfect or the simple past, where it fits.</p>
     <div style="display:flex;gap:20px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%;">
       <div style="display:flex;flex-direction:column;align-items:center;">
         <canvas id="spinWheel" width="340" height="340" style="cursor:pointer;border-radius:50%;box-shadow:0 4px 20px rgba(0,0,0,.18);" onclick="spinWheelFn()"></canvas>
@@ -1548,10 +1632,24 @@
         <em style="color:#999;">None yet.</em>
       </div>
     </div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;ve never&hellip;<br>The last time I&hellip;<br>I&rsquo;ve already&hellip; but I haven&rsquo;t&hellip; yet.<br>How about you?</div>
   </div></div>
 </div>
 
 <!-- ============ HOMEWORK COVER ============ -->
+
+<div class="slide" id="s-fin">
+  <div class="banner banner-speaking">&#128172; Speaking</div>
+  <div class="slide-main"><div class="content">
+    <h2>Final challenge: beat the clock</h2>
+    <p class="instruction">Finish each sentence with your own story.<br>How many can you answer in one minute?</p>
+    <div class="fc-card" id="fc-card">Press Start</div>
+    <div class="nx-row"><button class="btn-check" onclick="fcStart()">Start 60 seconds</button><button class="btn-reset" onclick="fcNext()">Next</button></div>
+    <div class="fc-stats"><span>Time: <b id="fc-t">60</b></span><span>Answered: <b id="fc-a">0</b></span><span>Record: <b id="fc-r">0</b></span></div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">The last time I&hellip;<br>I&rsquo;ve never&hellip; but I&hellip;<br>I&rsquo;d&hellip; because&hellip;<br>It cost&hellip; / It was worth&hellip;</div>
+  </div></div>
+</div>
+
 <div class="slide" id="hw-cover">
   <div class="title-inner">
     <div class="hw-badge">📝 Homework</div>
@@ -1567,7 +1665,7 @@
     <p class="instruction">Select the correct verb to complete each sentence.</p>
     <div class="fixed-two-col">
       <div>
-        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> My sister <span style="color:#1A5030;font-weight:800;">wastes ✓</span> / <span style="color:#aaa;text-decoration:line-through;">saves</span> a lot of money on clothes she never wears.</div>
+        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> My sister <button class="circ-opt picked correct ex" disabled>wastes</button> <button class="circ-opt dim ex" disabled>saves</button> a lot of money on clothes she never wears.</div>
         <div class="ex-row">2. I can't <button class="circ-opt" data-group="hwv1-2" data-correct="afford" onclick="circPick(this)">pay</button> <button class="circ-opt" data-group="hwv1-2" data-correct="afford" onclick="circPick(this)">afford</button> to buy a house of my own.</div>
         <div class="ex-row">3. You'll have to <button class="circ-opt" data-group="hwv1-3" data-correct="save" onclick="circPick(this)">save</button> <button class="circ-opt" data-group="hwv1-3" data-correct="save" onclick="circPick(this)">waste</button> a lot of money if you want to travel around the world next year.</div>
         <div class="ex-row">4. We still <button class="circ-opt" data-group="hwv1-4" data-correct="owe" onclick="circPick(this)">owe</button> <button class="circ-opt" data-group="hwv1-4" data-correct="owe" onclick="circPick(this)">earn</button> the bank a lot of money.</div>
@@ -1599,7 +1697,7 @@
     <p class="instruction">Complete the sentences with the correct preposition.</p>
     <div class="fixed-two-col" id="hwv2">
       <div>
-        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> I'll pay <span style="color:#1A5030;font-weight:800;">for</span> the meal if you get the drinks.</div>
+        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> I'll pay <input class="ans-input small ex-filled" value="for" readonly> the meal if you get the drinks.</div>
         <div class="ex-row">2. They charged us $10 <input class="ans-input small" data-ans="for"> a bottle of water.</div>
         <div class="ex-row">3. My friends got <input class="ans-input small" data-ans="into"> debt when they bought their new house.</div>
         <div class="ex-row">4. We borrowed some money <input class="ans-input small" data-ans="from"> my parents.</div>
@@ -1621,7 +1719,7 @@
 </div>
 
 <!-- ============ HW3: VOCABULARY — BANK ADVERTISEMENT ============ -->
-<div class="slide" id="hw-voc3">
+<div class="slide" style="--bw:277px" id="hw-voc3">
   <div class="banner banner-hw">📝 Homework</div>
   <div class="slide-main"><div class="content">
     <h2>HW3 — Complete the advertisement</h2>
@@ -1638,9 +1736,9 @@
     <div class="article-box" id="hwv3">
       <h3>What's so good about WIN-WIN Bank?</h3>
       <p>WIN-WIN Bank provides all the traditional banking services while using the latest technology.</p>
-      <p><b>What's new</b><br>Use our WIN-WIN phone app to manage your money and pay your <span class="wb-blank filled correct" style="cursor:default;">bills</span>. For extra convenience, sign up for <span class="wb-blank" data-ans="contactless payment" onclick="wbPlace(this)">______</span> and you'll never have to carry cash with you again.</p>
-      <p><b>What hasn't changed</b><br>Need money for a car or a vacation? We'll give you a <span class="wb-blank" data-ans="loan" onclick="wbPlace(this)">______</span> of up to $10,000 for whatever you want to buy. If you're buying a house, we can give you a <span class="wb-blank" data-ans="mortgage" onclick="wbPlace(this)">______</span> at one of the lowest interest rates on the market.</p>
-      <p><b>Someone to talk to</b><br>Finding it hard to get to the end of the month? Our advisors can help you plan a <span class="wb-blank" data-ans="budget" onclick="wbPlace(this)">______</span> to make your money go farther. If you're working, they can give you advice on how to manage your <span class="wb-blank" data-ans="salary" onclick="wbPlace(this)">______</span> each month and how much <span class="wb-blank" data-ans="tax" onclick="wbPlace(this)">______</span> you should be paying.</p>
+      <p><b>What's new</b><br>Use our WIN-WIN phone app to manage your money and pay your <span class="wb-blank filled correct" style="cursor:default;">bills</span>. For extra convenience, sign up for <span class="wb-blank" data-ans="contactless payment" onclick="wbPlace(this)">&nbsp;</span> and you'll never have to carry cash with you again.</p>
+      <p><b>What hasn't changed</b><br>Need money for a car or a vacation? We'll give you a <span class="wb-blank" data-ans="loan" onclick="wbPlace(this)">&nbsp;</span> of up to $10,000 for whatever you want to buy. If you're buying a house, we can give you a <span class="wb-blank" data-ans="mortgage" onclick="wbPlace(this)">&nbsp;</span> at one of the lowest interest rates on the market.</p>
+      <p><b>Someone to talk to</b><br>Finding it hard to get to the end of the month? Our advisors can help you plan a <span class="wb-blank" data-ans="budget" onclick="wbPlace(this)">&nbsp;</span> to make your money go farther. If you're working, they can give you advice on how to manage your <span class="wb-blank" data-ans="salary" onclick="wbPlace(this)">&nbsp;</span> each month and how much <span class="wb-blank" data-ans="tax" onclick="wbPlace(this)">&nbsp;</span> you should be paying.</p>
       <p>So, if you're looking for a new bank, just remember: WIN-WIN has it all!</p>
     </div>
     <div class="btn-row">
@@ -1660,7 +1758,7 @@
       <span class="mv-word" onclick="mvWordToggle(this)">live off</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">live on</span> &nbsp;&nbsp; <span class="mv-word" onclick="mvWordToggle(this)">pay back</span> &nbsp;&nbsp; <span class="mv-used" style="cursor:default;">take out</span>
     </div>
     <div id="hwv4">
-      <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> How often do you use an ATM? How much money do you usually <span style="color:#1A5030;font-weight:800;">take out</span>?</div>
+      <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> How often do you use an ATM? How much money do you usually <input class="ans-input ex-filled" value="take out" readonly>?</div>
       <div class="ex-row">2. When was the last time you lent money to somebody? How long did it take them to <input class="ans-input small" data-ans="pay"> you <input class="ans-input small" data-ans="back">?</div>
       <div class="ex-row">3. Why do young people sometimes <input class="ans-input" data-ans="live off"> their parents?</div>
       <div class="ex-row">4. What's the smallest amount of money you think you could <input class="ans-input" data-ans="live on"> for a month? What would you spend it on?</div>
@@ -1693,7 +1791,7 @@
     <div style="border:1.5px solid #E0E6E0;border-radius:12px;overflow:hidden;margin-bottom:22px;">
       <div style="display:grid;grid-template-columns:160px 1fr;column-gap:36px;border-bottom:1px solid #E8ECE8;align-items:center;">
         <div style="text-align:center;padding:12px;background:#FAFBFA;border-right:1px solid #E8ECE8;"><img src="sound-up.png" alt="up" style="height:88px;max-width:100%;"><div style="font-size:1.05rem;font-weight:700;color:#1C2B3A;margin-top:2px;">up</div></div>
-        <div style="padding:12px 18px 12px 4px;font-size:1.06rem;line-height:1.7;"><span class="example-badge">1</span><em style="color:#7B8794;font-weight:700;">(example)</em> money &nbsp; nothing &nbsp; <span style="color:#1A5030;font-weight:800;">sorry ✓</span> &nbsp; won</div>
+        <div style="padding:12px 18px 12px 4px;font-size:1.06rem;line-height:1.7;"><span class="example-badge">1</span><em style="color:#7B8794;font-weight:700;">(example)</em> <button class="circ-opt dim ex" disabled>money</button><button class="circ-opt dim ex" disabled>nothing</button><button class="circ-opt picked correct ex" disabled>sorry</button><button class="circ-opt dim ex" disabled>won</button></div>
       </div>
       <div style="display:grid;grid-template-columns:160px 1fr;column-gap:36px;border-bottom:1px solid #E8ECE8;align-items:center;">
         <div style="text-align:center;padding:12px;background:#FAFBFA;border-right:1px solid #E8ECE8;"><img src="sound-clock.png" alt="clock" style="height:88px;max-width:100%;"><div style="font-size:1.05rem;font-weight:700;color:#1C2B3A;margin-top:2px;">clock</div></div>
@@ -1705,10 +1803,10 @@
       </div>
     </div>
     <p class="instruction">Decide if the <i>or</i> pairs below have the same (S) or different (D) pronunciation.</p>
-    <div class="card" style="text-align:center;margin-bottom:14px;">
-      <span class="example-badge">1</span><em style="color:#7B8794;font-weight:700;">(example)</em> afford / organized — <span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">S</span>
+    <div class="ex-row" style="text-align:center;margin-bottom:10px;">
+      <span class="example-badge">1</span><em style="color:#7B8794;font-weight:700;">(example)</em> afford / organized — <input class="ans-input small ex-filled" value="S" readonly>
       &nbsp;&nbsp;&nbsp;&nbsp;
-      <span class="example-badge">2</span><em style="color:#7B8794;font-weight:700;">(example)</em> store / worse — <span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">D</span>
+      <span class="example-badge">2</span><em style="color:#7B8794;font-weight:700;">(example)</em> store / worse — <input class="ans-input small ex-filled" value="D" readonly>
     </div>
     <div id="hwp1-typed" class="fixed-two-col">
       <div>
@@ -1735,7 +1833,7 @@
     <p class="instruction">Select the correct form to complete each sentence.</p>
     <div class="fixed-two-col">
       <div>
-        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> <span style="color:#1A5030;font-weight:800;">I've never owed ✓</span> / <span style="color:#aaa;text-decoration:line-through;">never owed</span> any money to the bank in my life.</div>
+        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em> <button class="circ-opt picked correct ex" disabled>I've never owed</button> <button class="circ-opt dim ex" disabled>never owed</button> any money to the bank in my life.</div>
         <div class="ex-row">2. Rachel wants to buy a house, but she <button class="circ-opt" data-group="hwg1-2" data-correct="hasn't saved" onclick="circPick(this)">hasn't saved</button> <button class="circ-opt" data-group="hwg1-2" data-correct="hasn't saved" onclick="circPick(this)">didn't save</button> enough money yet.</div>
         <div class="ex-row">3. They <button class="circ-opt" data-group="hwg1-3" data-correct="charged" onclick="circPick(this)">'ve charged</button> <button class="circ-opt" data-group="hwg1-3" data-correct="charged" onclick="circPick(this)">charged</button> us too much for our meal last night.</div>
         <div class="ex-row">4. Paul <button class="circ-opt" data-group="hwg1-4" data-correct="didn't inherit" onclick="circPick(this)">hasn't inherited</button> <button class="circ-opt" data-group="hwg1-4" data-correct="didn't inherit" onclick="circPick(this)">didn't inherit</button> anything from his grandmother when she died.</div>
@@ -1764,7 +1862,7 @@
     <p class="instruction">Complete the conversations with the correct form of the verb in parentheses.</p>
     <div class="fixed-two-col" id="hwg2">
       <div>
-        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em><br><b>A:</b> When <span style="color:#1A5030;font-weight:800;">did</span> your son <span style="color:#1A5030;font-weight:800;">buy</span> his car?<br><b>B:</b> When he <span style="color:#1A5030;font-weight:800;">passed</span> his driver's test last month. (pass)</div>
+        <div class="ex-row"><span class="example-badge">1</span><em>(example)</em><br><b>A:</b> When <input class="ans-input small ex-filled" value="did" readonly> your son <input class="ans-input small ex-filled" value="buy" readonly> his car?<br><b>B:</b> When he <input class="ans-input small ex-filled" value="passed" readonly> his driver's test last month. (pass)</div>
         <div class="ex-row">2.<br><b>A:</b> How much money <input class="ans-input small" data-ans="did"> you <input class="ans-input small" data-ans="borrow"> from your sister yesterday?<br><b>B:</b> About $100, but I <input class="ans-input small" data-ans="have"> <input class="ans-input small" data-ans="spent"> it already. (borrow / spend)</div>
         <div class="ex-row">3.<br><b>A:</b> <input class="ans-input small" data-ans="Have"> you <input class="ans-input small" data-ans="found"> a new apartment yet?<br><b>B:</b> Yes, and the bank <input class="ans-input small" data-ans="has"> <input class="ans-input small" data-ans="agreed"> to give me a mortgage. (find / agree)</div>
       </div>
@@ -1792,9 +1890,9 @@
           <div class="q-item">
             <div class="q-num"><span class="example-badge">1</span><em>(example)</em></div>
             <div class="q-part"><b>a</b> you / buy a house</div>
-            <div class="q-ans-ex">Have you ever bought a house?</div>
+            <input class="ans-input qline ex-filled" value="Have you ever bought a house?" readonly>
             <div class="q-part"><b>b</b> when / you / buy it</div>
-            <div class="q-ans-ex">When did you buy it?</div>
+            <input class="ans-input qline ex-filled" value="When did you buy it?" readonly>
           </div>
           <div class="q-item">
             <div class="q-num">2</div>
@@ -1843,6 +1941,20 @@
   </div></div>
 </div>
 
+<div class="slide" id="hw-ai">
+  <div class="banner banner-hw">&#128221; Homework</div>
+  <div class="slide-main"><div class="content">
+    <h2>HW9 &mdash; Practice with AI</h2>
+    <p class="instruction">Copy the prompt and paste it into an AI chat.<br>Practice talking about money, then read the feedback carefully.</p>
+    <div class="ai-box" id="ai-prompt">You are my English conversation partner. I am a B1 student. We are going to practice talking about money with money verbs (borrow, lend, owe, save, waste, earn, charge, cost, invest), prepositions (pay for, spend on, borrow from, lend to), and the present perfect and simple past. Ask me one question at a time (for example: What did you last borrow, and did you give it back?). Wait for my answer before you continue. After EVERY answer I give, correct my mistakes (verb choice, prepositions, present perfect vs. simple past) and write the correct sentence before you continue. If my answer is correct, say so in a few words. Ask me to give details, not just yes or no. After about 10 messages, give me feedback and tell me my three most common mistakes.</div>
+    <div class="nx-row"><button class="btn-check" onclick="aiCopy(this)">Copy prompt</button></div>
+    <div class="ai-box ai-check" style="margin-top:12px;"><b style="color:#A8571E;">After the chat</b>
+      <label><input type="checkbox"> I wrote down two mistakes the AI corrected.</label>
+      <label><input type="checkbox"> I used the present perfect and the simple past correctly in my answers.</label></div>
+  </div></div>
+</div>
+
+
 <!-- ============ REVIEW: VIRTUAL BREAKOUT ============ -->
 <!-- SLIDES_PLACEHOLDER -->
 
@@ -1860,8 +1972,8 @@
 
 <script>
 /* ===================== SLIDE NAV DATA ===================== */
-var slideIds = ["s1", "s-leadin", "s-vocab2", "s-vocab3", "s-interview", "s-vocab4", "s-prepdeck", "s-vocab5", "s-pickside", "s-vocab6", "s-picstory", "s-budget", "s-pron1", "s-pron2", "s-speak-money", "s-read1", "s-read1b", "s-read2", "s-read3", "s-speak-whatabout", "s-gram-meaning", "s-gram-ppsp", "s-gram-pp-meaning", "s-gram-form", "s-gram-pron", "s-gram-ex2", "s-gram-ex3", "s-speak-ever", "s-listen-scam", "s-listen-email", "s-listen2", "s-spin", "hw-cover", "hw-voc1", "hw-voc2", "hw-voc3", "hw-voc4", "hw-pron1", "hw-gram1", "hw-gram2", "hw-gram3"];
-var slideLabels = ["Cover", "Lead-in – Don Marquis Quote", "Vocabulary – True or False", "Vocabulary – Money Verbs", "Speaking – What would you do?", "Vocabulary – Money Prepositions", "Speaking – Money Phrases", "Vocabulary – Money Nouns", "Speaking – Which Would You Choose?", "Vocabulary – Phrasal Verbs", "Speaking – Sam’s Story", "Speaking – Budget Challenge", "Pronunciation – The Letter O", "Pronunciation – The Letters OR & Dictation", "Speaking – Money Q&A", "Reading – No-Spend Year (Prediction)", "Reading – No-Spend Year (Article + Matching)", "Reading – True or False", "Reading – Compound Nouns", "Speaking – What About You?", "Grammar – Analyzing", "Grammar – Complete the Conversation", "Grammar – PP vs SP Meaning", "Grammar – Present Perfect Form", "Grammar – Pronunciation (Weak 've)", "Grammar – Grammar Bank Ex A", "Grammar – Grammar Bank Ex B", "Speaking – Have You Ever...?", "Speaking – What's a Scam?", "Reading – A Scam Email", "Reading – Correct the Email", "Speaking – Spin & Speak (Review)", "Homework Cover", "HW1 – Choose the Verb", "HW2 – Prepositions", "HW3 – Bank Advertisement", "HW4 – Phrasal Verbs Personalized", "HW5 – Pronunciation O and OR", "HW6 – Select the Correct Answer", "HW7 – Complete the Conversations", "HW8 – Reorder the Questions"];
+var slideIds = ["s1", "s-leadin", "s-vocab2", "s-vocab3", "s-interview", "s-vocab4", "s-prepdeck", "s-vocab5", "s-pickside", "s-vocab6", "s-picstory", "s-pron1", "s-pron2", "s-speak-money", "s-read1", "s-read1b", "s-read2", "s-read3", "s-sp-interview", "s-speak-whatabout", "s-gram-meaning", "s-gram-ppsp", "s-gram-pp-meaning", "s-gram-form", "s-gram-pron", "s-speak-ever", "s-gram-ex2", "s-gram-ex3", "s-sp-2t1l", "s-listen-scam", "s-listen-email", "s-listen2", "s-sp-scam", "s-spin", "s-fin", "hw-cover", "hw-voc1", "hw-voc2", "hw-voc3", "hw-voc4", "hw-pron1", "hw-gram1", "hw-gram2", "hw-gram3", "hw-ai"];
+var slideLabels = ["Cover", "Lead-in – Don Marquis Quote", "Vocabulary – True or False", "Vocabulary – Money Verbs", "Speaking – What would you do?", "Vocabulary – Money Prepositions", "Speaking – Money Phrases", "Vocabulary – Money Nouns", "Speaking – Which Would You Choose?", "Vocabulary – Phrasal Verbs", "Speaking – Picture Story", "Pronunciation – The Letter O", "Pronunciation – The Letters OR & Dictation", "Speaking – Money Q&A", "Reading – No-Spend Year (Prediction)", "Reading – No-Spend Year (Article + Matching)", "Reading – True or False", "Reading – Compound Nouns", "Speaking – Interview with Michelle", "Speaking – What About You?", "Grammar – Analyzing", "Grammar – Complete the Conversation", "Grammar – PP vs SP Meaning", "Grammar – Present Perfect Form", "Grammar – Pronunciation (Weak 've)", "Speaking – Have You Ever...?", "Grammar – Grammar Bank Ex A", "Grammar – Grammar Bank Ex B", "Speaking – Two Truths and a Lie", "Speaking – What's a Scam?", "Reading – A Scam Email", "Reading – Correct the Email", "Speaking – Scam or Not?", "Speaking – Spin & Speak (Review)", "Speaking – Final Challenge", "Homework Cover", "HW1 – Choose the Verb", "HW2 – Prepositions", "HW3 – Bank Advertisement", "HW4 – Phrasal Verbs Personalized", "HW5 – Pronunciation O and OR", "HW6 – Select the Correct Answer", "HW7 – Complete the Conversations", "HW8 – Reorder the Questions", "HW9 – Practice with AI"];
 
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
@@ -2062,8 +2174,9 @@ function circPick(btn){
   var group = btn.dataset.group;
   var box = btn.closest('.slide');
   var wasPicked = btn.classList.contains('picked');
-  box.querySelectorAll('.circ-opt[data-group="'+group+'"]').forEach(function(b){ b.classList.remove('picked'); });
-  if (!wasPicked) btn.classList.add('picked');
+  var grp = box.querySelectorAll('.circ-opt[data-group="'+group+'"]');
+  grp.forEach(function(b){ b.classList.remove('picked','dim'); });
+  if (!wasPicked) { btn.classList.add('picked'); grp.forEach(function(b){ if(b!==btn) b.classList.add('dim'); }); }
 }
 function circScope(sid){
   var el = document.getElementById(sid);
@@ -2085,7 +2198,7 @@ function checkCircSlide(sid){
 }
 function resetCircSlide(sid){
   var box = circScope(sid);
-  box.querySelectorAll('.circ-opt[data-group]').forEach(function(b){ b.classList.remove('picked','correct','wrong'); });
+  box.querySelectorAll('.circ-opt[data-group]').forEach(function(b){ b.classList.remove('picked','correct','wrong','dim'); });
 }
 
 /* ===================== GENERIC: COLOUR-PAIR MATCH ===================== */
@@ -2225,7 +2338,7 @@ function wbPlace(blank){
   if (blank.classList.contains('filled')) {
     var tile = blank._tileRef;
     if (tile) tile.classList.remove('used');
-    blank.textContent = '______';
+    blank.textContent = '\u00a0';
     blank.classList.remove('filled','correct','wrong');
     blank._tileRef = null;
     return;
@@ -2241,6 +2354,7 @@ function wbPlace(blank){
 function checkWbSlide(sid){
   var box = document.getElementById(sid);
   box.querySelectorAll('.wb-blank').forEach(function(b){
+    if (!b.dataset.ans) return;
     b.classList.remove('correct','wrong');
     if (!b.classList.contains('filled')) return;
     if (norm(b.textContent) === norm(b.dataset.ans)) b.classList.add('correct');
@@ -2250,7 +2364,7 @@ function checkWbSlide(sid){
 function resetWbSlide(sid){
   var box = document.getElementById(sid);
   var slideEl = box.closest('.slide') || box;
-  box.querySelectorAll('.wb-blank').forEach(function(b){ b.textContent='______'; b.classList.remove('filled','correct','wrong'); b._tileRef=null; });
+  box.querySelectorAll('.wb-blank').forEach(function(b){ if(!b.dataset.ans) return; b.textContent='\u00a0'; b.classList.remove('filled','correct','wrong'); b._tileRef=null; });
   slideEl.querySelectorAll('.wb-tile').forEach(function(t){ t.classList.remove('used','selected'); });
   wbSelected = {};
 }
@@ -2331,7 +2445,7 @@ function drawMoneyQuestion(){
 }
 function resetMoneyJar(){
   moneyDrawn = [];
-  document.getElementById('money-jar-question').textContent = 'Click the coin to draw your first question!';
+  document.getElementById('money-jar-question').textContent = 'Your first question is waiting!';
   document.getElementById('money-jar-counter').textContent = '0 / ' + moneyQuestions.length + ' questions drawn';
 }
 
@@ -2389,7 +2503,7 @@ function markEver(val){
 function resetEverJar(){
   everDrawn = [];
   var display = document.getElementById('ever-question');
-  display.textContent = 'Click the piggy bank to draw your first question!';
+  display.textContent = 'Your first question is waiting!';
   display.classList.remove('ever-yes','ever-no');
   document.getElementById('ever-counter').textContent = '0 / ' + everQuestions.length + ' questions drawn';
   document.getElementById('ever-markrow').style.display = 'none';
@@ -2614,6 +2728,22 @@ document.getElementById('prevBtn').disabled = true;
 })();
 </script>
 <script>
+
+var FCP=["Name something you would never lend to anyone.","Something you can&rsquo;t afford right now&hellip;","Tell me about a time you borrowed something.","Something that is worth every cent&hellip;","A time a company charged you too much&hellip;","What do you owe someone? (a favor counts!)","Where would you invest $10,000?","Something you have wasted money on&hellip;","How could students raise money for a good cause?","Something you have inherited (an object or a habit)&hellip;","Something that cost more than you expected&hellip;","A job that should earn more money&hellip;"];
+var fcQ=[],fcT=null,fcA=0,fcR=0,fcLeft=60,fcOn=false;
+function fcShuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fcShow(h,c){var e=document.getElementById('fc-card');e.className='fc-card'+(c?' '+c:'');e.innerHTML=h;}
+function fcStart(){clearInterval(fcT);fcQ=fcShuffle(FCP);fcA=0;fcLeft=60;fcOn=true;document.getElementById('fc-a').textContent=0;document.getElementById('fc-t').textContent=60;fcNext(true);fcT=setInterval(function(){fcLeft--;document.getElementById('fc-t').textContent=fcLeft;if(fcLeft<=0){clearInterval(fcT);fcOn=false;if(fcA>fcR){fcR=fcA;document.getElementById('fc-r').textContent=fcR;}fcShow('Time is up! Answered: '+fcA,'time');}},1000);}
+function fcNext(first){if(!fcOn)return;if(!first){fcA++;document.getElementById('fc-a').textContent=fcA;}if(!fcQ.length){clearInterval(fcT);fcOn=false;if(fcA>fcR){fcR=fcA;document.getElementById('fc-r').textContent=fcR;}fcShow('Done!','done');return;}fcShow(fcQ.shift());}
+function aiCopy(b){var t=document.getElementById('ai-prompt').innerText;try{navigator.clipboard.writeText(t);}catch(e){}b.textContent='Copied!';setTimeout(function(){b.textContent='Copy prompt';},1500);}
+
+var IV=["Michelle, why did you decide to stop spending money for a whole year?","What was the hardest thing to give up?","What did you eat during the year, and what did you think of the food?","Tell us about the 120-mile bike ride to your friend&rsquo;s wedding.","How did your friends react, and how did you feel about going out less?","You saved $29,000. What does that money mean to you now?","What was the first thing you did when the year ended?","Would you recommend a no-spend year to our viewers? Why (not)?"],ivI=-1;
+function ivNext(){if(ivI<IV.length-1)ivI++;document.getElementById('iv-q').innerHTML=IV[ivI];document.getElementById('iv-cnt').textContent=(ivI+1)+' / '+IV.length;}
+function ivReset(){ivI=-1;document.getElementById('iv-q').innerHTML='Ready? The interview begins now.';document.getElementById('iv-cnt').textContent='';}
+var TL=[["&#128717;&#65039;","Something you have bought online"],["&#129309;","A time you borrowed or lent money"],["&#127873;","A present you gave or received"],["&#129297;","A bargain you found"],["&#128184;","Money you wasted on something"],["&#127974;","Something you have saved up for"],["&#9992;&#65039;","A trip you have taken"],["&#127869;&#65039;","A restaurant you have been to"],["&#128241;","An app or a device you have paid for"],["&#128279;","Something you have never bought, even though you wanted to"]],tlUsed=[];
+function tlNext(){if(tlUsed.length>=TL.length)tlUsed=[];var n;do{n=Math.floor(Math.random()*TL.length);}while(tlUsed.indexOf(n)>-1);tlUsed.push(n);document.getElementById('tl-e').innerHTML=TL[n][0];document.getElementById('tl-t').innerHTML=TL[n][1];document.getElementById('tl-cnt').textContent=tlUsed.length+' / '+TL.length;}
+var SCS=[["&#128222;","A caller says you have won a free trip, but you must pay a $50 fee first."],["&#128231;","An email says your bank account is blocked and asks for your password."],["&#128172;","A text says you owe the tax office $300 and must pay today."],["&#128241;","A website sells a brand-new $900 phone for only $90."],["&#128100;","A friend writes from a new number and asks you to lend him $200 right now."],["&#128682;","A man at your door says your electricity bill is overdue and wants cash."]],scUsed=[];
+function scNext(){if(scUsed.length>=SCS.length)scUsed=[];var n;do{n=Math.floor(Math.random()*SCS.length);}while(scUsed.indexOf(n)>-1);scUsed.push(n);document.getElementById('sc-e').innerHTML=SCS[n][0];document.getElementById('sc-t').innerHTML=SCS[n][1];document.getElementById('sc-cnt').textContent=scUsed.length+' / '+SCS.length;}
 function nxGrp(btn){var b=btn.nextElementSibling;b.classList.toggle('show');btn.classList.toggle('open');}
 var WY=[["&#128184;","A friend asks if you can help with $50 until Friday. What do you say?"],["&#127958;&#65039;","You want a big trip next summer, but you have almost nothing in your bank account. What&rsquo;s your plan?"],["&#128095;","You see designer sneakers in a shop window. The price tag says $400. What do you think?"],["&#127869;&#65039;","You go out to lunch and your friend pays for both of you. What do you say to her?"],["&#127974;","A relative you hardly knew has left you a large amount of money. What are you going to do with it?"],["&#129534;","You look at your phone bill and see an extra fee you didn&rsquo;t expect. What do you tell the company?"],["&#128444;&#65039;","A stranger looks at an old painting in your grandmother&rsquo;s house and says it&rsquo;s a rare piece. How do you react?"],["&#127979;","Your school wants a new library, but there is no money for it. What can the students do?"],["&#128187;","Your laptop breaks and you need a new one this week. What are your options?"],["&#127918;","A friend bought a $70 game and has played it twice. What do you tell him?"]];
 var wyUsed=[];
@@ -2646,12 +2776,19 @@ function nxNext(key){
   document.getElementById(key+'-cnt').textContent=st.used.length+' / '+d.length;
 }
 function nxShow(key){document.getElementById(key+'-ans').classList.toggle('show');}
-var PS=[["Monday","&#127975;<br>&#128181;&#128181;"],["Wednesday","&#127918;&#127829;<br>&#128717;&#65039;"],["Friday","&#129489;&#8205;&#129309;&#8205;&#129489;<br>&#128184;&#10067;"],["A month later","&#127968;&#128104;&#8205;&#128105;&#8205;&#128102;<br>&#129387;"]];
-var PS_ALT=["A month later","&#128188;&#9989;<br>&#129309;&#128181;"],psShown=0,psAltOn=false;
-function psDraw(){var h='';PS.forEach(function(p,i){var d=(psAltOn&&i===3)?PS_ALT:p;h+=i<psShown?'<div class="nx-pan"><div class="day">'+d[0]+'</div><div class="em">'+d[1]+'</div></div>':'<div class="nx-pan hid"><div class="em">?</div></div>';});document.getElementById('ps-grid').innerHTML=h;}
+var PSS=[
+ {p:[["Monday","&#127975;<br>&#128181;&#128181;"],["Wednesday","&#127918;&#127829;<br>&#128717;&#65039;"],["Friday","&#129489;&#8205;&#129309;&#8205;&#129489;<br>&#128184;&#10067;"],["A month later","&#127968;&#128104;&#8205;&#128105;&#8205;&#128102;<br>&#129387;"]],alt:["A month later","&#128188;&#9989;<br>&#129309;&#128181;"]},
+ {p:[["Saturday","&#128095;&#128717;&#65039;<br>&#128179;"],["Sunday","&#129534;<br>&#128561;"],["Monday","&#127974;<br>&#129489;&#8205;&#128188;&#129309;"],["A month later","&#128055;<br>&#128176;&#9989;"]],alt:["A month later","&#129534;<br>&#128308;&#128543;"]},
+ {p:[["Tuesday","&#128220;<br>&#128116;&#128330;&#65039;"],["Wednesday","&#127974;<br>&#128200;"],["Friday","&#128663;<br>&#10024;&#128722;"],["A year later","&#128142;<br>&#127969;"]],alt:["A year later","&#128201;<br>&#128556;"]},
+ {p:[["Week 1","&#127979;<br>&#128218;&#10060;"],["Week 2","&#128692;&#8205;&#9792;&#65039;<br>&#127914;"],["Week 3","&#129689;&#129689;<br>&#129689;&#129689;"],["Week 4","&#127979;<br>&#128218;&#127881;"]],alt:["Week 4","&#127783;&#65039;<br>&#127979;&#10060;"]}
+],psIdx=0,psUsed=[0],psShown=0,psAltOn=false;
+var PS_SUG=[{"s": ["On Monday, Sam took out $200 from the ATM. It was all the money he had for the month.", "He spent half of it on video games and pizza. He wasted a lot of money.", "His friends wanted to go out on Friday, but he couldn&rsquo;t afford it. He had to borrow $50 and promised to pay it back.", "A month later, Sam was living off his parents. He had to live on very little money."], "a": "A month later, Sam found a job. He earned enough to pay his friend back."}, {"s": ["On Saturday, Maya bought a pair of expensive sneakers with her credit card.", "The next day, she saw the bill. The shop had charged her $300, and the shoes weren&rsquo;t worth it.", "On Monday, she went to the bank and asked to borrow some money to pay the bill.", "A month later, she had saved enough money and paid back the bank."], "a": "A month later, she still owed the bank a lot of money. She couldn&rsquo;t afford a vacation."}, {"s": ["Leo&rsquo;s grandfather died, and Leo inherited $50,000.", "On Wednesday, he invested half of it and saved the rest in the bank.", "On Friday, he couldn&rsquo;t wait: he spent some of it on a new car and expensive clothes.", "A year later, his investment was worth much more, and he bought a small house."], "a": "A year later, he had lost money on his investment and had to sell the car."}, {"s": ["The school didn&rsquo;t have enough money to buy new books.", "The next week, the students organized a bike ride and a school fair to raise money.", "In three weeks, they raised $2,000. People gave more money than they expected.", "In the end, the school could afford all the books, and everyone celebrated."], "a": "It rained on the day of the fair, so they raised very little money."}],psOpen={};
+function psDraw(){var st=PSS[psIdx],h='';st.p.forEach(function(p,i){var alt=(psAltOn&&i===3),d=alt?st.alt:p,sg=alt?PS_SUG[psIdx].a:PS_SUG[psIdx].s[i],k=psIdx+'_'+i+(alt?'a':'');h+=i<psShown?'<div class="nx-pan"><div class="day">'+d[0]+'</div><div class="em">'+d[1]+'</div><button class="btn-suggest ps-sbtn" onclick="psSug(\''+k+'\')">&#128161; Suggested answer</button><div class="ps-sug'+(psOpen[k]?' show':'')+'">'+sg+'</div></div>':'<div class="nx-pan hid"><div class="em">?</div></div>';});document.getElementById('ps-grid').innerHTML=h;var c=document.getElementById('ps2-cnt');if(c)c.textContent='Story '+psUsed.length+' / '+PSS.length;}
+function psSug(k){psOpen[k]=!psOpen[k];psDraw();}
 function psNext(){if(psShown<4)psShown++;psDraw();}
 function psAlt(){if(psShown<4)return;psAltOn=!psAltOn;psDraw();}
-function psReset(){psShown=0;psAltOn=false;psDraw();}
+function psReset(){psShown=0;psAltOn=false;psOpen={};psDraw();}
+function psNew(){if(psUsed.length>=PSS.length)psUsed=[];var n;do{n=Math.floor(Math.random()*PSS.length);}while(psUsed.indexOf(n)>-1&&psUsed.length<PSS.length);if(psUsed.length===0&&n===psIdx&&PSS.length>1){do{n=Math.floor(Math.random()*PSS.length);}while(n===psIdx);}psUsed.push(n);psIdx=n;psShown=0;psAltOn=false;psOpen={};psDraw();}
 var NX_SIDE=[['&#127869;&#65039;','Split the bill equally','&#10135;','Everyone pays for what they ate'],['&#128241;','Buy a new phone every year','&#128295;','Use one phone for many years'],['&#128188;','A high salary','&#127796;','More free time'],['&#127873;','Give an expensive gift','&#128140;','Give a cheap, thoughtful gift'],['&#127961;&#65039;','Live in a big, expensive city','&#127969;','Live in a small, cheap town']];
 var nxSideUsed=[];
 function nxSide(){
@@ -2664,6 +2801,7 @@ function nxPick(x){var a=document.getElementById('psA'),b=document.getElementByI
 var NX_BUD=[['&#127968;','Rent or mortgage'],['&#128722;','Groceries'],['&#127869;&#65039;','Eating out'],['&#9992;&#65039;','Vacation'],['&#128717;&#65039;','Shopping'],['&#128737;&#65039;','Insurance'],['&#128055;','Savings'],['&#128179;','Loan payment'],['&#128241;','Phone and internet'],['&#127873;','Gifts']];
 var nxBud=NX_BUD.map(function(){return 0;});
 function nxBudDraw(){
+  if(!document.getElementById('bd-rows'))return;
   var h='';NX_BUD.forEach(function(c,i){h+='<div class="nx-brow"><span>'+c[0]+'</span><span class="nm">'+c[1]+'</span><button onclick="nxBudAdd('+i+',-50)">&minus;</button><span class="amt">$'+nxBud[i]+'</span><button onclick="nxBudAdd('+i+',50)">+</button></div>';});
   document.getElementById('bd-rows').innerHTML=h;
   var left=1000-nxBud.reduce(function(a,b){return a+b;},0);var el=document.getElementById('bd-left');
