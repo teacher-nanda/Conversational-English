@@ -387,6 +387,72 @@
   }
   #s1 .title-inner, #hw-cover .title-inner { position:relative; z-index:2; }
   @media print { #s1::after, #hw-cover::after { display:none !important; } }
+.cn-circle .cn-cw{cursor:pointer;padding:2px 10px;border-radius:14px;transition:all .15s}.cn-circle .cn-cw:hover{background:rgba(255,255,255,.7)}.cn-circle .cn-cw.found{background:#1B6E94;color:#fff;text-decoration:line-through}
+
+.slide .ppm-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.slide .ppm-col{background:#fff;border-radius:16px;padding:16px 18px 12px;box-shadow:0 2px 10px rgba(30,40,60,.08);border-top:6px solid var(--c)}
+.slide .ppm-pp{--c:#1B6E94;--t:#EAF3F8}
+.slide .ppm-sp{--c:#B8651B;--t:#FBF0E4}
+.slide .ppm-head{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.slide .ppm-tag{align-self:flex-start;background:var(--c);color:#fff;font-weight:800;font-size:1.2rem;padding:5px 16px;border-radius:20px}
+.slide .ppm-sub{font-size:1.1rem;font-weight:600;color:var(--c)}
+.slide .ppm-tl{width:100%;height:auto;max-height:84px;display:block;margin:2px 0 8px}
+.slide .ppm-ex{background:var(--t);border-radius:12px;padding:10px 16px;margin-bottom:10px}
+.slide .ppm-ex p{margin:6px 0;font-size:1.2rem;line-height:1.5}
+.slide .ppm-ex b{color:var(--c)}
+.slide .ppm-ccq{margin:0;padding-left:20px;font-size:1.1rem}
+.slide .ppm-cmp-title{margin:22px 0 10px;font-weight:800;font-size:1.25rem;color:#3A4756;letter-spacing:.04em;text-transform:uppercase}
+.slide .ppm-cmp{display:grid;grid-template-columns:1fr 44px 1fr;gap:12px 8px;align-items:stretch}
+.slide .ppm-pair{background:var(--t);border-radius:12px;padding:10px 16px;border-left:6px solid var(--c)}
+.slide .ppm-pair p{margin:0;font-size:1.25rem}
+.slide .ppm-pair b{color:var(--c)}
+.slide .ppm-pair span{display:block;margin-top:4px;font-size:1.05rem;color:#4A5663}
+.slide .ppm-vs{align-self:center;justify-self:center;width:38px;height:38px;border-radius:50%;background:#3A4756;color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.slide .ppm-rule{margin-top:20px;display:flex;gap:16px;align-items:center;background:#2F3E52;color:#fff;border-radius:14px;padding:14px 20px;font-size:1.2rem;line-height:1.55}
+.slide .ppm-rule>b{background:#fff;color:#2F3E52;padding:4px 14px;border-radius:16px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.05em}
+.slide .ppm-chip-pp,.slide .ppm-chip-sp{font-weight:800;padding:1px 10px;border-radius:10px;color:#fff}
+.slide .ppm-chip-pp{background:#1B6E94}
+.slide .ppm-chip-sp{background:#B8651B}
+.slide .ppm-ccq .ccq-reveal-btn{background:var(--c);color:#fff}
+.slide .ppm-ccq .ccq-answer{color:#2F3E52}
+.slide .ppm-note{margin-top:6px;padding:10px 14px;border-left:5px solid #B8651B;background:#FBF0E4;border-radius:10px;font-size:1.1rem;color:#4A3A2A}
+.slide .ppm-ex u{text-decoration-color:currentColor;text-underline-offset:3px}
+.slide .ppm-ex .hl{background:#FFE9A8;border-radius:4px;padding:0 3px}
+
+/* font-size floor audit: nothing below 1.05rem for lesson text */
+.ccq-reveal-btn{font-size:.95rem !important}
+.para-letter,.match-item.para-letter-pick{font-size:1.05rem !important;width:28px !important;height:28px !important}
+.circ-num{font-size:1.05rem !important;width:28px;height:28px}
+.step-label,.nx-count,.money-jar-counter,.ppm-vs{font-size:1.05rem !important}
+.match-col-head,#s-listen-scam h4{font-size:1.1rem !important}
+#s-gram-ex2 .card{font-size:1.1rem !important}
+#hw-voc4 .ex-row span:not([class]){font-size:1.1rem !important}
+.slide .ppm-vs{width:40px;height:40px}
+#hw-voc4 span[style*="5A3E8C"]{font-size:1.1rem !important}
+
+#s-speak-ever .ev-example{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,40,60,.08);padding:14px 20px;margin-bottom:20px;border-top:6px solid #1B6E94}
+#s-speak-ever .ev-ex-label{display:inline-block;background:#3A4756;color:#fff;font-weight:800;font-size:1.05rem;padding:3px 14px;border-radius:14px;margin-bottom:6px}
+#s-speak-ever .ev-pair{margin:6px 0 10px}
+#s-speak-ever .ev-pair p{margin:4px 0;padding:7px 14px;border-radius:10px;font-size:1.15rem;line-height:1.5}
+#s-speak-ever .ev-q{background:#EAF3F8;border-left:5px solid #1B6E94;color:#14516E;font-weight:700}
+#s-speak-ever .ev-a,#s-speak-ever .ev-fu{background:#FBF0E4;border-left:5px solid #B8651B;color:#1C2B3A;margin-left:28px !important}
+#s-speak-ever .ev-fu{color:#8A4A10;font-weight:700}
+#s-speak-ever .ev-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+#s-speak-ever .ev-chip-pp,#s-speak-ever .ev-chip-sp{font-size:1.05rem;font-weight:700;color:#fff;padding:2px 12px;border-radius:12px}
+#s-speak-ever .ev-chip-pp{background:#1B6E94}
+#s-speak-ever .ev-chip-sp{background:#B8651B}
+#s-speak-ever .ev-draw{width:190px;height:190px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle at 35% 30%,#3C8EB5,#1B6E94 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(27,110,148,.35);transition:transform .15s;user-select:none}
+#s-speak-ever .ev-draw:hover{transform:scale(1.05)}
+#s-speak-ever .ev-draw.flip{animation:coinFlip .08s linear}
+#s-speak-ever .ev-q-mark{font-size:5rem;font-weight:800;line-height:1;font-family:Georgia,serif}
+#s-speak-ever .ev-draw-t{font-size:1.05rem;font-weight:700;margin-top:4px}
+#s-speak-ever .money-jar-card.ev-card{background:#EAF3F8;border:2px solid #1B6E94;border-top:6px solid #1B6E94;color:#14516E;font-size:1.4rem;max-width:none;margin:0 0 14px}
+#s-speak-ever .money-jar-card.ev-card.ever-yes{background:#FBF0E4;border-color:#B8651B;color:#7A410C}
+#s-speak-ever .money-jar-card.ev-card.ever-no{background:#E9ECF0;border-color:#5B6B7C;color:#2F3E52}
+#s-speak-ever .money-jar-counter{color:#3A4756}
+#s-speak-ever #ever-markrow .btn-check{background:#B8651B}
+#s-speak-ever #ever-markrow .btn-reset{background:#E9ECF0;color:#2F3E52}
+input.ans-input:not(.wide):not(.qline):not(.half){text-align:center}
 </style>
 <style id="font-boost">html{font-size:110%;}</style>
 <style id="nx-vocab">
@@ -472,10 +538,10 @@
 
 <style id="rd2-style">#s-read2 .tf-col{max-height:calc(100vh - 340px);min-height:360px;overflow-y:auto;padding-right:8px}
 #s-read2 .article-box.article-scroll{max-height:calc(100vh - 340px);min-height:360px}
-#s-read2 .tf-q{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #D9E3DC;border-left:5px solid #1F7A4D;border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-#s-read2 .tf-q:nth-child(even){border-left-color:#1B6E94}
-#s-read2 .tf-n{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#1F7A4D;color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
-#s-read2 .tf-q:nth-child(even) .tf-n{background:#1B6E94}
+#s-read2 .tf-q{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #D9E3DC;border-left:5px solid #1B6E94;border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+#s-read2 .tf-q:nth-child(even){border-left-color:#7A4E9E}
+#s-read2 .tf-n{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#1B6E94;color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+#s-read2 .tf-q:nth-child(even) .tf-n{background:#7A4E9E}
 #s-read2 .tf-t{font-size:1.2rem;line-height:1.5;margin-bottom:8px}
 #s-read2 .tf-o .circ-opt{margin-right:8px}
 
@@ -761,7 +827,7 @@
   <div class="banner banner-speaking">&#128172; Speaking</div>
   <div class="slide-main"><div class="content">
     <h2>Money phrases</h2>
-    <p class="instruction">Finish the phrase, fix the mistake, or answer about yourself. Say the whole sentence.</p>
+    <p class="instruction">Finish the phrase, fix the mistake, or answer about yourself.<br>Say the whole sentence.</p>
 <div class="nx-card" id="pd-card"><span class="nx-tag" id="pd-tag"></span><div class="nx-emoji" id="pd-emo"></div><div class="nx-big" id="pd-txt">Press Next to start</div><div class="nx-ans" id="pd-ans"></div></div>
     <div class="nx-row"><button class="btn-suggest" id="pd-show" onclick="nxShow('pd')" style="display:none;">Show answer</button><button class="btn-check" onclick="nxNext('pd')">&#9654; Next</button><span class="nx-count" id="pd-cnt"></span></div>
   </div></div>
@@ -887,7 +953,7 @@
         <li>3. Would you like jam or h____ on your toast? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Reveal</button><span class="ccq-answer">honey</span></li>
       </ul>
     </div>
-    <p class="instruction" style="margin-top:18px;">Look at some words with the letter <i>o</i>. Put them in the correct column.</p>
+    <p class="instruction" style="margin-top:18px;">Look at some words with the letter <i>o</i>.<br>Put them in the correct column.</p>
     <div class="classify-bank" id="pron1-bank">
       <span class="classify-chip used">b<span class="o-hl">o</span>rr<span class="o-hl">o</span>w</span>
       <span class="classify-chip" data-ans="phone" onclick="classifyPick(this)">cl<span class="o-hl">o</span>thes</span>
@@ -935,7 +1001,7 @@
   <div class="banner banner-pron">🔊 Pronunciation</div>
   <div class="slide-main"><div class="content">
     <h2>The sound of <span class="o-hl">OR</span></h2>
-    <p class="instruction">Look at some words with the letters <i>or</i>. How is <i>or</i> usually pronounced when it's stressed? Which two words are different?</p>
+    <p class="instruction">Look at some words with the letters <i>or</i>.<br>How is <i>or</i> usually pronounced when it's stressed?<br>Which two words are different?</p>
     <div class="card" id="pron2-or-words" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
       <span class="wb-tile or-pick" data-ans="no" onclick="orPickToggle(this)">aff<span class="o-hl">or</span>d</span>
       <span class="wb-tile or-pick" data-ans="no" onclick="orPickToggle(this)">m<span class="o-hl">or</span>tgage</span>
@@ -953,7 +1019,7 @@
     <div class="audio-box" style="margin-bottom:0;">
       <audio controls src="AEF3e_Level_3_SB_2.06.mp3" style="width:100%;"></audio>
     </div>
-    <p class="instruction" style="margin-top:22px;margin-bottom:10px;">Listen and write the six sentences you hear. Then practice saying them.</p>
+    <p class="instruction" style="margin-top:22px;margin-bottom:10px;">Listen and write the six sentences you hear.<br>Then practice saying them.</p>
     <div class="audio-box" style="margin-bottom:0;">
       <audio controls src="AEF3e_Level_3_SB_2.07.mp3" style="width:100%;"></audio>
     </div>
@@ -1015,7 +1081,7 @@
   <div class="banner banner-reading">📖 Reading</div>
   <div class="slide-main"><div class="content">
     <h2>No-Spend Year</h2>
-    <p class="instruction">Read the article and match paragraphs A&ndash;G to topics 1&ndash;7. Use the words in <b>bold</b> to help you.</p>
+    <p class="instruction">Read the article and match paragraphs A&ndash;G to topics 1&ndash;7.<br>Use the words in <b>bold</b> to help you.</p>
     <div class="match-wrap read-article-match" id="read1b-match">
       <div class="article-box article-scroll">
         <h3>One woman's "no-spend year," and how she survived</h3>
@@ -1052,7 +1118,7 @@
   <div class="banner banner-reading">📖 Reading</div>
   <div class="slide-main"><div class="content">
     <h2>No-Spend Year</h2>
-    <p class="instruction">Select True or False. There's one sentence for each paragraph — try to correct the false ones.</p>
+    <p class="instruction">Select True or False.<br>There's one sentence for each paragraph — try to correct the false ones.</p>
     <div class="cn-layout" style="display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;">
       <div class="article-box article-scroll">
         <h3>One woman's "no-spend year," and how she survived</h3>
@@ -1104,11 +1170,9 @@
 
     <div class="step-block">
       <div class="step-label">Step 2</div>
-      <p class="instruction">Now search the text extracts. Mark six compound nouns that begin with the words in the circle.</p>
+      <p class="instruction">Now search the text extracts.<br>Mark six compound nouns that begin with the words in the circle.</p>
       <div class="cn-exercise-layout">
-        <div class="cn-circle">
-          <span>olive</span><span>electricity</span><span>cleaning</span><span>bike</span><span>beauty</span><span>tap</span>
-        </div>
+        <div class="cn-circle"><span class="cn-cw" onclick="this.classList.toggle('found')">olive</span><span class="cn-cw" onclick="this.classList.toggle('found')">electricity</span><span class="cn-cw" onclick="this.classList.toggle('found')">cleaning</span><span class="cn-cw" onclick="this.classList.toggle('found')">bike</span><span class="cn-cw" onclick="this.classList.toggle('found')">beauty</span><span class="cn-cw" onclick="this.classList.toggle('found')">tap</span></div>
         <div id="read3-cn-words">
           <p class="cn-sentence"><span class="para-letter">A</span>She continued to pay her internet, gas, and <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">electricity</span> <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">bills</span>, and allowed herself $40 a week to buy food and household essentials.</p>
           <p class="cn-sentence"><span class="para-letter">B</span>She also experimented with homemade <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">cleaning</span> <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">products</span> and <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">beauty</span> <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">treatments</span>, like using vinegar for cleaning or <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">olive</span> <span class="or-pick cn-word" data-ans="yes" onclick="orPickToggle(this)">oil</span> as moisturizer.</p>
@@ -1118,7 +1182,7 @@
       </div>
       <div class="btn-row">
         <button class="btn-check" onclick="checkOrPick('read3-cn-words')">Check Answers</button>
-        <button class="btn-reset" onclick="resetOrPick('read3-cn-words')">Reset</button>
+        <button class="btn-reset" onclick="resetOrPick('read3-cn-words');document.querySelectorAll('.cn-cw').forEach(function(e){e.classList.remove('found')})">Reset</button>
       </div>
     </div>
 
@@ -1169,7 +1233,7 @@
   <div class="banner banner-grammar">📐 Grammar</div>
   <div class="slide-main"><div class="content">
     <h2>Analyzing</h2>
-    <p class="instruction">Read the conversation ignoring the blanks. What are they arguing about?</p>
+    <p class="instruction">Read the conversation ignoring the blanks.<br>What are they arguing about?</p>
     <div class="cn-exercise-layout" style="grid-template-columns:1fr 1fr;align-items:start;">
       <div class="lead-img-wrap">
         <img src="ChatGPT Image Jul 16, 2026, 08_30_33 PM.png" alt="A woman looks annoyed thinking 'More new sneakers?' while a man smiles thinking 'She'll never notice my new sneakers.'" class="lead-img">
@@ -1205,7 +1269,7 @@
   <div class="banner banner-grammar">📐 Grammar</div>
   <div class="slide-main"><div class="content">
     <h2>Complete the Conversation</h2>
-    <p class="instruction">Read the conversation again and put the verbs in the present perfect or the simple past. Then listen and check.</p>
+    <p class="instruction">Read the conversation again and put the verbs in the present perfect or the simple past.<br>Then listen and check.</p>
     <div class="cn-exercise-layout" style="grid-template-columns:.55fr 1.45fr;align-items:start;">
       <div class="lead-img-wrap">
         <img src="ChatGPT Image Jul 16, 2026, 08_30_33 PM.png" alt="A woman looks annoyed thinking 'More new sneakers?' while a man smiles thinking 'She'll never notice my new sneakers.'" class="lead-img">
@@ -1246,65 +1310,32 @@
     <h2>Present Perfect or Simple Past? — Meaning</h2>
     <p class="instruction">Look at the examples below.</p>
 
-    <div class="cn-exercise-layout" style="grid-template-columns:1fr 1fr;align-items:start;">
-      <div class="step-block" style="margin-bottom:0;">
-        <span class="step-label">Step 1 · Past experiences</span>
-        <div class="card" style="background:#EDF6F0;border-left:6px solid #1F7A4D;">
-          <p style="margin:0 0 6px;"><i>I<b>'ve</b> inherited some money, but I <b>haven't</b> spent it.</i></p>
-          <p style="margin:0 0 6px;"><i>Sally <b>has</b> never met Bill's ex-wife.</i></p>
-          <p style="margin:0;"><i><b>Have</b> you ever lost your credit card?</i></p>
-        </div>
-        <div class="ccq-box" style="margin-top:12px;">
-          <ul class="ccq-list">
-            <li>Do these sentences tell us exactly <b>when</b> these things happened? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">No — we don't know when Sally met people, or when the credit card was lost.</span></li>
-            <li>So do we use the present perfect for a specific past moment, or for past <b>experiences</b> with no specific time? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">For past experiences, with no specific time mentioned.</span></li>
-          </ul>
-        </div>
+    <div class="ppm-grid">
+      <div class="ppm-col ppm-pp">
+        <div class="ppm-head"><span class="ppm-tag">Present perfect</span><span class="ppm-sub">Past experiences · no specific time</span></div>
+        <svg class="ppm-tl" viewBox="0 0 320 82" aria-hidden="true"><line x1="6" y1="40" x2="310" y2="40" stroke="#9DB7C6" stroke-width="3"/><rect x="14" y="24" width="214" height="32" rx="14" fill="#CFE3EE" stroke="#1B6E94" stroke-width="2" stroke-dasharray="5 4"/><text x="121" y="47" text-anchor="middle" font-size="19" font-weight="700" fill="#1B6E94">sometime before now</text><circle cx="262" cy="40" r="9" fill="#1B6E94"/><text x="262" y="74" text-anchor="middle" font-size="19" font-weight="700" fill="#1B6E94">NOW</text></svg>
+        <div class="ppm-ex"><p><i>I<b>&rsquo;ve</b> inherited some money, but I <b>haven&rsquo;t</b> spent it.</i></p><p><i>Sally <b>has</b> never met Bill&rsquo;s ex-wife.</i></p><p><i><b>Have</b> you ever lost your credit card?</i></p></div>
+        <ul class="ccq-list ppm-ccq"><li>Do these sentences tell us exactly <b>when</b> these things happened? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">No &mdash; we don&rsquo;t know when Sally met people, or when the credit card was lost.</span></li><li>So do we use the present perfect for a specific past moment, or for past <b>experiences</b> with no specific time? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">For past experiences, with no specific time mentioned.</span></li></ul>
       </div>
-
-      <div class="step-block" style="margin-bottom:0;">
-        <span class="step-label">Step 2 · Finished actions, specific time</span>
-        <div class="card" style="background:#FDF0EC;border-left:6px solid #A8571E;">
-          <p style="margin:0 0 6px;"><i>They <b>got</b> married <span class="hl-mark">last year</span>.</i></p>
-          <p style="margin:0 0 6px;"><i>I <b>didn't have</b> time to do my homework.</i></p>
-          <p style="margin:0;"><i>What time <b>did</b> you <b>wake up</b> <span class="hl-mark">this morning</span>?</i></p>
-        </div>
-        <div class="ccq-box" style="margin-top:12px;">
-          <ul class="ccq-list">
-            <li>Do <i>last year</i> and <i>this morning</i> tell us exactly <b>when</b>? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Yes — both give a specific, known time.</span></li>
-            <li>So do we use the simple past for experiences with no time, or for finished actions when we know/say exactly when? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">For finished actions, when the time is mentioned or understood.</span></li>
-          </ul>
-        </div>
+      <div class="ppm-col ppm-sp">
+        <div class="ppm-head"><span class="ppm-tag">Simple past</span><span class="ppm-sub">Finished actions · specific time</span></div>
+        <svg class="ppm-tl" viewBox="0 0 320 82" aria-hidden="true"><line x1="6" y1="40" x2="310" y2="40" stroke="#D9BC9E" stroke-width="3"/><circle cx="90" cy="40" r="11" fill="#B8651B"/><text x="90" y="22" text-anchor="middle" font-size="19" font-weight="700" fill="#B8651B">last year</text><circle cx="262" cy="40" r="9" fill="#8A8F94"/><text x="262" y="74" text-anchor="middle" font-size="19" font-weight="700" fill="#6B7075">NOW</text></svg>
+        <div class="ppm-ex"><p><i>They <b>got</b> married <span class="hl-mark">last year</span>.</i></p><p><i>I <b>didn&rsquo;t have</b> time to do my homework.</i></p><p><i>What time <b>did</b> you <b>wake up</b> <span class="hl-mark">this morning</span>?</i></p></div>
+        <ul class="ccq-list ppm-ccq"><li>Do <i>last year</i> and <i>this morning</i> tell us exactly <b>when</b>? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Yes &mdash; both give a specific, known time.</span></li><li>So do we use the simple past for experiences with no time, or for finished actions when we know/say exactly when? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">For finished actions, when the time is mentioned or understood.</span></li></ul>
       </div>
     </div>
 
-    <div class="step-block">
-      <span class="step-label">Step 3 · Compare them</span>
-      <div class="cn-exercise-layout" style="grid-template-columns:1fr 1fr;">
-        <div class="card" style="background:#EDF6F0;border-left:6px solid #1F7A4D;margin-bottom:0;">
-          <p style="margin:0;"><i>I<b>'ve been</b> to Miami twice.</i></p>
-          <p class="inst-light" style="margin:6px 0 0;">(= in my life up to now — no specific time)</p>
-        </div>
-        <div class="card" style="background:#FDF0EC;border-left:6px solid #A8571E;margin-bottom:0;">
-          <p style="margin:0;"><i>I <b>went</b> there in 2010 and 2016.</i></p>
-          <p class="inst-light" style="margin:6px 0 0;">(= on two specific occasions)</p>
-        </div>
-      </div>
-      <div class="cn-exercise-layout" style="grid-template-columns:1fr 1fr;margin-top:14px;">
-        <div class="card" style="background:#EDF6F0;border-left:6px solid #1F7A4D;margin-bottom:0;">
-          <p style="margin:0;"><i>I<b>'ve bought</b> a new computer.</i></p>
-          <p class="inst-light" style="margin:6px 0 0;">(= I don't say exactly when, where, etc.)</p>
-        </div>
-        <div class="card" style="background:#FDF0EC;border-left:6px solid #A8571E;margin-bottom:0;">
-          <p style="margin:0;"><i>I <b>bought</b> it last Saturday.</i></p>
-          <p class="inst-light" style="margin:6px 0 0;">(= I say when)</p>
-        </div>
-      </div>
+    <div class="ppm-cmp-title">Compare them</div>
+    <div class="ppm-cmp">
+      <div class="ppm-pair ppm-pp"><p><i>I<b>&rsquo;ve been</b> to Miami twice.</i></p><span>in my life up to now &mdash; no specific time</span></div>
+      <div class="ppm-vs">vs</div>
+      <div class="ppm-pair ppm-sp"><p><i>I <b>went</b> there in 2010 and 2016.</i></p><span>on two specific occasions</span></div>
+      <div class="ppm-pair ppm-pp"><p><i>I<b>&rsquo;ve bought</b> a new computer.</i></p><span>I don&rsquo;t say exactly when, where, etc.</span></div>
+      <div class="ppm-vs">vs</div>
+      <div class="ppm-pair ppm-sp"><p><i>I <b>bought</b> it last Saturday.</i></p><span>I say when</span></div>
     </div>
 
-    <div class="gram-note" style="margin-top:6px;">
-      <b>Rule:</b> use the <span class="hl-mark">present perfect</span> for past experiences and recent actions <b>when we don't say exactly when</b>. Use the <span class="hl-mark">simple past</span> to ask or talk about finished actions <b>when the time is mentioned or understood</b> (e.g., <i>yesterday</i>, <i>last week</i>).
-    </div>
+    <div class="ppm-rule"><b>Rule</b><span>Use the <span class="ppm-chip-pp">present perfect</span> for past experiences and recent actions <b>when we don&rsquo;t say exactly when</b>. Use the <span class="ppm-chip-sp">simple past</span> for finished actions <b>when the time is mentioned or understood</b> (e.g., <i>yesterday</i>, <i>last week</i>).</span></div>
   </div></div>
 </div>
 
@@ -1314,60 +1345,9 @@
   <div class="slide-main"><div class="content">
     <h2>Present Perfect vs. Simple Past — Form</h2>
     <p class="instruction">Look at each example, then work out the rule before moving to the next one.</p>
-    <div class="cn-exercise-layout" style="grid-template-columns:1fr 1fr;align-items:start;">
-      <div class="gram-box" style="margin-bottom:0;">
-        <h3>Present perfect</h3>
-
-        <p style="margin:0 0 4px;"><i>I<b>'ve</b> <u>inherited</u> some money, but I <b>haven't</b> <u>spent</u> it.</i></p>
-        <div class="ccq-box" style="margin:0 0 14px;">
-          <ul class="ccq-list">
-            <li>Present perfect = <b>have</b>/<b>has</b> + ___? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">the past participle (inherited, spent).</span></li>
-          </ul>
-        </div>
-
-        <p style="margin:0 0 4px;"><i>Sally <b>has</b> <span class="hl">never</span> <u>met</u> Bill's ex-wife.</i></p>
-        <p style="margin:0 0 4px;"><i><b>Have</b> you <span class="hl">ever</span> <u>lost</u> your credit card?</i></p>
-        <div class="ccq-box" style="margin:0 0 14px;">
-          <ul class="ccq-list">
-            <li>Look at <i>ever</i> and <i>never</i> above — do they go before or after the main verb? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Before the main verb.</span></li>
-          </ul>
-        </div>
-
-        <p style="margin:0 0 4px;"><i>I<b>'ve</b> <span class="hl">already</span> <u>seen</u> this movie twice. Can't we watch another one?</i></p>
-        <div class="ccq-box" style="margin:0 0 14px;">
-          <ul class="ccq-list">
-            <li>Look at <i>already</i> in this <b>+</b> sentence — before or after the main verb? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Before the main verb.</span></li>
-          </ul>
-        </div>
-
-        <p style="margin:0 0 4px;"><i>My brother <b>hasn't</b> <u>found</u> a new job <span class="hl">yet</span>. He's still looking.</i></p>
-        <div class="ccq-box" style="margin:0;">
-          <ul class="ccq-list">
-            <li>Look at <i>yet</i> in this <b>−</b> sentence — where does it go? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">At the end of the sentence. (Same for questions with <i>yet</i>.)</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="gram-box" style="border-left-color:#A8571E;margin-bottom:0;">
-        <h3 style="color:#A8571E;">Simple past</h3>
-
-        <p style="margin:0 0 4px;"><i>They <b>got</b> married last year.</i></p>
-        <div class="ccq-box" style="margin:0 0 14px;">
-          <ul class="ccq-list">
-            <li>Is <i>got married</i> a regular (-ed) or irregular past form? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Irregular — <i>get</i> → <i>got</i>, not <i>getted</i>. Many common verbs have irregular past forms like this.</span></li>
-          </ul>
-        </div>
-
-        <p style="margin:0 0 4px;"><i>I <b>didn't have</b> time to do my homework.</i></p>
-        <p style="margin:0 0 4px;"><i>What time <b>did</b> you <b>wake up</b> this morning?</i></p>
-        <div class="ccq-box" style="margin:0 0 14px;">
-          <ul class="ccq-list">
-            <li>How do we make negatives and questions in the simple past? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer"><i>did/didn't</i> + the base form of the verb (not the past form) — e.g., <i>did you wake up</i>, not <i>did you woke up</i>.</span></li>
-          </ul>
-        </div>
-
-        <p class="inst-light" style="margin:0;">💭 Notice: <i>last year</i> and <i>this morning</i> tell us exactly when — that's why these are simple past, not present perfect.</p>
-      </div>
+    <div class="ppm-grid">
+      <div class="ppm-col ppm-pp"><div class="ppm-head"><span class="ppm-tag">Present perfect</span></div><div class="ppm-ex"><p><i>I<b>&rsquo;ve</b> <u>inherited</u> some money, but I <b>haven&rsquo;t</b> <u>spent</u> it.</i></p></div><ul class="ccq-list ppm-ccq"><li>Present perfect = <b>have</b>/<b>has</b> + ___? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">the past participle (inherited, spent).</span></li></ul><div class="ppm-ex"><p><i>Sally <b>has</b> <span class="hl">never</span> <u>met</u> Bill&rsquo;s ex-wife.</i></p><p><i><b>Have</b> you <span class="hl">ever</span> <u>lost</u> your credit card?</i></p></div><ul class="ccq-list ppm-ccq"><li>Look at <i>ever</i> and <i>never</i> above &mdash; do they go before or after the main verb? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Before the main verb.</span></li></ul><div class="ppm-ex"><p><i>I<b>&rsquo;ve</b> <span class="hl">already</span> <u>seen</u> this movie twice. Can&rsquo;t we watch another one?</i></p></div><ul class="ccq-list ppm-ccq"><li>Look at <i>already</i> in this <b>+</b> sentence &mdash; before or after the main verb? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Before the main verb.</span></li></ul><div class="ppm-ex"><p><i>My brother <b>hasn&rsquo;t</b> <u>found</u> a new job <span class="hl">yet</span>. He&rsquo;s still looking.</i></p></div><ul class="ccq-list ppm-ccq"><li>Look at <i>yet</i> in this <b>&minus;</b> sentence &mdash; where does it go? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">At the end of the sentence. (Same for questions with <i>yet</i>.)</span></li></ul></div>
+      <div class="ppm-col ppm-sp"><div class="ppm-head"><span class="ppm-tag">Simple past</span></div><div class="ppm-ex"><p><i>They <b>got</b> married last year.</i></p></div><ul class="ccq-list ppm-ccq"><li>Is <i>got married</i> a regular (-ed) or irregular past form? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer">Irregular &mdash; <i>get</i> &rarr; <i>got</i>, not <i>getted</i>. Many common verbs have irregular past forms like this.</span></li></ul><div class="ppm-ex"><p><i>I <b>didn&rsquo;t have</b> time to do my homework.</i></p><p><i>What time <b>did</b> you <b>wake up</b> this morning?</i></p></div><ul class="ccq-list ppm-ccq"><li>How do we make negatives and questions in the simple past? <button class="ccq-reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show answer</button><span class="ccq-answer"><i>did/didn&rsquo;t</i> + the base form of the verb (not the past form) &mdash; e.g., <i>did you wake up</i>, not <i>did you woke up</i>.</span></li></ul><div class="ppm-note">Notice: <i>last year</i> and <i>this morning</i> tell us exactly when &mdash; that&rsquo;s why these are simple past, not present perfect.</div></div>
     </div>
   </div></div>
 </div>
@@ -1378,15 +1358,13 @@
   <div class="slide-main"><div class="content">
     <h2>Present Perfect — Pronunciation</h2>
     <p class="instruction">Listen and repeat each sentence.</p>
-    <div class="card" style="background:#FDF3D6;border-left:6px solid #C9A227;font-size:1.06rem;line-height:1.7;">
-      <p style="margin:0 0 6px;"><span style="color:#2E6FB0;font-weight:800;">1</span> <b>past experiences</b></p>
-      <p style="margin:0 0 6px;"><i>I<b>'ve</b> inherited some money, but I <b>haven't</b> spent it.</i></p>
-      <p style="margin:0 0 6px;"><i>Sally <b>has</b> never met Bill's ex-wife.</i></p>
-      <p style="margin:0 0 16px;"><i><b>Have</b> you ever lost your credit card?</i></p>
-      <p style="margin:0 0 6px;"><span style="color:#2E6FB0;font-weight:800;">2</span> <b>with <i>yet</i> and <i>already</i></b> (for emphasis)</p>
-      <p style="margin:0 0 6px;"><i>I<b>'ve</b> already seen this movie twice. Can't we watch another one?</i></p>
-      <p style="margin:0 0 6px;"><i>My brother <b>hasn't</b> found a new job yet. He's still looking.</i></p>
-      <p style="margin:0;"><i>"<b>Have</b> you finished your homework yet?" "No, not yet."</i></p>
+    <div class="ppm-grid">
+      <div class="ppm-col ppm-pp"><div class="ppm-head"><span class="ppm-tag">1 · Past experiences</span></div>
+        <div class="ppm-ex"><p><i>I<b>&rsquo;ve</b> inherited some money, but I <b>haven&rsquo;t</b> spent it.</i></p><p><i>Sally <b>has</b> never met Bill&rsquo;s ex-wife.</i></p><p><i><b>Have</b> you ever lost your credit card?</i></p></div>
+      </div>
+      <div class="ppm-col ppm-pp"><div class="ppm-head"><span class="ppm-tag">2 · With <i>yet</i> and <i>already</i></span><span class="ppm-sub">for emphasis</span></div>
+        <div class="ppm-ex"><p><i>I<b>&rsquo;ve</b> already seen this movie twice. Can&rsquo;t we watch another one?</i></p><p><i>My brother <b>hasn&rsquo;t</b> found a new job yet. He&rsquo;s still looking.</i></p><p><i>&ldquo;<b>Have</b> you finished your homework yet?&rdquo; &ldquo;No, not yet.&rdquo;</i></p></div>
+      </div>
     </div>
     <div class="audio-box" style="margin-top:16px;">
       <audio controls src="AEF3e_Level_3_SB_2.09.mp3" style="width:100%;"></audio>
@@ -1399,24 +1377,23 @@
   <div class="banner banner-speaking">💬 Speaking</div>
   <div class="slide-main"><div class="content">
     <h2>Have you ever…?</h2>
-    <p class="instruction">Draw a question. Answer it — if your answer is <i>yes</i>, give more information using the simple past.</p>
-    <div class="card" style="background:#FDF3EC;border-left:6px solid #C4614A;font-size:1.06rem;line-height:1.6;margin-bottom:20px;">
-      <p style="margin:0 0 2px;"><em style="color:#7B8794;font-weight:700;font-style:italic;">example</em></p>
-      <p style="margin:0 0 4px;"><i style="color:#C4614A;font-weight:700;">Have you ever saved for something for a long time?</i></p>
-      <p style="margin:0 0 16px;padding-left:20px;">Yes, I saved for six months to make the down payment on my car.<br><i style="color:#C4614A;font-weight:700;">How much was the down payment?</i></p>
-      <p style="margin:0 0 4px;"><i style="color:#C4614A;font-weight:700;">Have you ever lent money to somebody who didn't pay you back?</i></p>
-      <p style="margin:0;padding-left:20px;">No, I haven't. But my brother lent me some money last week and I haven't paid him back yet.</p>
+    <p class="instruction">Draw a question.<br>Answer it — if your answer is <i>yes</i>, give more information using the simple past.</p>
+    <div class="ev-example">
+      <span class="ev-ex-label">Example</span>
+      <div class="ev-pair"><p class="ev-q"><i>Have you ever saved for something for a long time?</i></p><p class="ev-a"><i>Yes, I saved for six months to make the down payment on my car.</i></p><p class="ev-q ev-fu"><i>How much was the down payment?</i></p></div>
+      <div class="ev-pair"><p class="ev-q"><i>Have you ever lent money to somebody who didn&rsquo;t pay you back?</i></p><p class="ev-a"><i>No, I haven&rsquo;t. But my brother lent me some money last week and I haven&rsquo;t paid him back yet.</i></p></div>
+      <div class="ev-legend"><span class="ev-chip-pp">present perfect question</span><span class="ev-chip-sp">answer / follow-up in simple past</span></div>
     </div>
     <div class="cn-exercise-layout" style="grid-template-columns:1fr 1.3fr;align-items:center;">
       <div style="text-align:center;">
-        <div class="money-jar-coin" id="ever-piggy" onclick="drawEverQuestion()">🐷</div>
+        <div class="ev-draw" id="ever-piggy" onclick="drawEverQuestion()"><span class="ev-q-mark">?</span><span class="ev-draw-t">Draw a question</span></div>
         <div>
           <button class="btn-reset" onclick="resetEverJar()">🔄 Reshuffle</button>
         </div>
         <div class="money-jar-counter" id="ever-counter">0 / 10 questions drawn</div>
       </div>
       <div>
-        <div class="money-jar-card" id="ever-question">Your first question is waiting!</div>
+        <div class="money-jar-card ev-card" id="ever-question">Your first question is waiting!</div>
         <div class="btn-row" id="ever-markrow" style="display:none;">
           <button class="btn-check" onclick="markEver('yes')">✓ Yes</button>
           <button class="btn-reset" onclick="markEver('no')">✗ No</button>
@@ -1432,7 +1409,7 @@
   <div class="banner banner-grammar">📐 Grammar</div>
   <div class="slide-main"><div class="content">
     <h2>Complete the conversations</h2>
-    <p class="instruction">Complete the conversations with the present perfect form of the verb in parentheses and an adverb from the list. You can use the adverbs more than once.</p>
+    <p class="instruction">Complete the conversations with the present perfect form of the verb in parentheses and an adverb from the list.<br>You can use the adverbs more than once.</p>
     <div class="card" style="text-align:center;font-weight:700;color:#5A3E8C;position:sticky;top:0;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.06);">already &nbsp; ever &nbsp; never &nbsp; yet</div>
     <div class="ex-row" style="text-align:center;margin:18px 0 22px;">
       <em style="color:#7B8794;font-weight:700;">example</em><br>
@@ -1461,70 +1438,15 @@
 </div>
 
 <!-- ============ GRAMMAR: GRAMMAR BANK EX B ============ -->
-<div class="slide" id="s-gram-ex3">
-  <div class="banner banner-grammar">📐 Grammar</div>
-  <div class="slide-main"><div class="content">
-    <h2>Right or wrong?</h2>
-    <p class="instruction">Decide if the bold phrase is right or wrong. Correct the wrong sentences.</p>
-    <div style="display:flex;align-items:stretch;gap:20px;margin-bottom:16px;">
-      <div class="ex-row" style="margin:0;flex:0 0 auto;">
-        <em style="color:#7B8794;font-weight:700;">example</em><br>
-        I<b>'ve never been</b> in debt. <span style="color:#1A5030;font-weight:800;">(✓)</span><br>
-        How much <b>has your new camera cost</b>? <span style="color:#C4614A;font-weight:800;">(✗)</span><br>
-        <span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">How much did your new camera cost?</span>
-      </div>
-      <div class="ccq-box" style="margin:0;flex:1;display:flex;flex-direction:column;justify-content:center;font-size:1.05rem;line-height:1.6;">
-        <p style="margin:0 0 6px;"><b style="color:#1A7A4A;">✓</b> present perfect — a life experience, no specific time given.</p>
-        <p style="margin:0;"><b style="color:#C4614A;">✗</b> "how much...cost" asks about one specific moment (when it was bought), so it needs the simple past.</p>
-      </div>
-    </div>
-    <div id="gram-ex3-corr">
-    <div class="fixed-two-col">
-      <div>
-        <div class="ex-row">1. Dean <b>inherited</b> $5,000 from a relative.<br><button class="circ-opt" data-group="gb-1" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-1" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="Dean has inherited $5,000 from a relative"></div>
-        <div class="ex-row">2. <b>Did your sister pay</b> you back yet?<br><button class="circ-opt" data-group="gb-2" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-2" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="Has your sister paid you back yet"></div>
-        <div class="ex-row">3. <b>We booked our vacation</b> online a month ago.<br><button class="circ-opt" data-group="gb-3" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-3" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
-        <div class="ex-row">4. <b>When have you bought</b> that leather jacket?<br><button class="circ-opt" data-group="gb-4" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-4" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="When did you buy that leather jacket"></div>
-        <div class="ex-row">5. <b>They've finished paying back</b> the loan last month.<br><button class="circ-opt" data-group="gb-5" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-5" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="They finished paying back the loan last month"></div>
-      </div>
-      <div>
-        <div class="ex-row">6. <b>We haven't paid</b> the gas bill yet.<br><button class="circ-opt" data-group="gb-6" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-6" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
-        <div class="ex-row">7. <b>Have you ever wasted</b> a lot of money on something?<br><button class="circ-opt" data-group="gb-7" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-7" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
-        <div class="ex-row">8. I'm sure <b>I haven't borrowed</b> any money from you last week.<br><button class="circ-opt" data-group="gb-8" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-8" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="I'm sure I didn't borrow any money from you last week"></div>
-        <div class="ex-row">9. <b>I spent my salary</b> really quickly last month.<br><button class="circ-opt" data-group="gb-9" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-9" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
-        <div class="ex-row">10. <b>Have you seen</b> the Black Panther movie on TV yesterday?<br><button class="circ-opt" data-group="gb-10" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-10" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="Did you see the Black Panther movie on TV yesterday"></div>
-      </div>
-    </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn-check" onclick="checkCircSlide('s-gram-ex3'); checkSlide('gram-ex3-corr');">Check Answers</button>
-      <button class="btn-reset" onclick="resetCircSlide('s-gram-ex3'); resetSlide('gram-ex3-corr');">Reset</button>
-    </div>
-    <div class="btn-row">
-      <button class="btn-suggest" onclick="toggleSuggested('gb-sugg')">💡 Answer key</button>
-    </div>
-    <div class="suggest-box" id="gb-sugg" style="text-align:left;">
-      <ul>
-        <li><b>1.</b> Dean has inherited $5,000 from a relative.</li>
-        <li><b>2.</b> Has your sister paid you back yet?</li>
-        <li><b>4.</b> When did you buy that leather jacket?</li>
-        <li><b>5.</b> They finished paying back the loan last month.</li>
-        <li><b>8.</b> I'm sure I didn't borrow any money from you last week.</li>
-        <li><b>10.</b> Did you see the Black Panther movie on TV yesterday?</li>
-      </ul>
-    </div>
-  </div></div>
-</div>
-
 <!-- ============ SPEAKING: HAVE YOU EVER...? ============ -->
-<div class="slide" id="s-sp-2t1l">
+<div class="slide" id="s-sp-1t1l">
   <div class="banner banner-speaking">&#128172; Speaking</div>
   <div class="slide-main"><div class="content">
-    <h2>Two truths and a lie</h2>
-    <p class="instruction">Look at the topic.<br>Say three sentences about it: two true and one false.<br>Can I find the lie?</p>
+    <h2>One truth and one lie</h2>
+    <p class="instruction">Look at the topic.<br>Say two sentences about it: one true and one false.<br>Can I find the lie?</p>
     <div class="nx-card"><div class="nx-emoji" id="tl-e">&#127922;</div><div class="nx-big" id="tl-t" style="font-size:1.7rem;font-weight:600;color:#1C2B3A;">Press the button for a topic</div></div>
     <div class="nx-row"><button class="btn-check" onclick="tlNext()">&#127922; New topic</button><span class="nx-count" id="tl-cnt"></span></div>
-    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;ve never&hellip; / I&rsquo;ve already&hellip;<br>Last year, I&hellip;<br>I haven&rsquo;t&hellip; yet.<br>I think number&hellip; is the lie, because&hellip;</div>
+    <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">I&rsquo;ve never&hellip; / I&rsquo;ve already&hellip;<br>Last year, I&hellip;<br>I haven&rsquo;t&hellip; yet.<br>I think the first/second one is the lie, because&hellip;</div>
   </div></div>
 </div>
 
@@ -1555,51 +1477,12 @@
 </div>
 
 <!-- ============ READING: THE SCAM EMAIL ============ -->
-<div class="slide" id="s-listen-email">
-  <div class="banner banner-reading">📖 Reading</div>
-  <div class="slide-main"><div class="content">
-    <h2>A Scam Email</h2>
-    <p class="instruction">Read the email. What would you do if you got an email like this? Why?</p>
-    <div class="email-box">
-      <div class="email-subject">Subject: Businness opportunity</div>
-      <p>Dear Friend,</p>
-      <p>I know this message will be a surprise. I am Naomi Cooper and I work at the International Bank in Lagos, Nigeria. My parents have died last month and left 4.6 million US dollars in there account. I would like to transfer this money out of Nigeria and I am needing your help.</p>
-      <p>I can to transfer all the money to you in the US, and you can then keep 20% of the money for yourself (920,000 US dolars) and transfer the rest to an acount in Switzerland. It will be very quick and easy. I would be very grateful if you can do this for me — it's my parents' money and I want to keep him safe for my family.</p>
-      <p>Please reply to this email as fast as you can — I want organize everything in the next two days.</p>
-      <p>Thank you in advance for you help.</p>
-      <p>Naomi Cooper</p>
-    </div>
-  </div></div>
-</div>
-
-<!-- ============ READING: CORRECT THE EMAIL ============ -->
-<div class="slide" id="s-listen2">
-  <div class="banner banner-reading">📖 Reading</div>
-  <div class="slide-main"><div class="content">
-    <h2>Correct the email</h2>
-    <p class="instruction">Emails like this often have lots of mistakes, especially grammar and spelling. Correct the ten highlighted mistakes.</p>
-    <div class="email-box" id="listen2">
-      <div class="email-subject">Subject: <span class="err-hl">Businness</span> <input class="err-input" data-ans="Business"> opportunity</div>
-      <p>Dear Friend,</p>
-      <p>I know this message will be a surprise. I am Naomi Cooper and I work at the International Bank in Lagos, Nigeria. My parents <span class="err-hl">have died</span> <input class="err-input" data-ans="died"> last month and left 4.6 million US dollars in <span class="err-hl">there</span> <input class="err-input" data-ans="their"> account. I would like to transfer this money out of Nigeria and <span class="err-hl">I am needing</span> <input class="err-input wide" data-ans="I need"> your help.</p>
-      <p><span class="err-hl">I can to transfer</span> <input class="err-input wide" data-ans="I can transfer"> all the money to you in the US, and you can then keep 20% of the money for yourself (920,000 US <span class="err-hl">dolars</span> <input class="err-input" data-ans="dollars">) and transfer the rest to an <span class="err-hl">acount</span> <input class="err-input" data-ans="account"> in Switzerland. It will be very quick and easy. I would be very grateful if you can do this for me — it's my parents' money and I want to keep <span class="err-hl">him</span> <input class="err-input" data-ans="it"> safe for my family.</p>
-      <p>Please reply to this email as fast as you can — <span class="err-hl">I want organize</span> <input class="err-input wide" data-ans="I want to organize"> everything in the next two days.</p>
-      <p>Thank you in advance for <span class="err-hl">you</span> <input class="err-input" data-ans="your"> help.</p>
-      <p>Naomi Cooper</p>
-    </div>
-    <div class="btn-row">
-      <button class="btn-check" onclick="checkSlide('listen2')">Check Answers</button>
-      <button class="btn-reset" onclick="resetSlide('listen2')">Reset</button>
-    </div>
-  </div></div>
-</div>
-
 <!-- ============ SPEAKING: SPIN & SPEAK (LESSON REVIEW) ============ -->
 <div class="slide" id="s-sp-scam">
   <div class="banner banner-speaking">&#128172; Speaking</div>
   <div class="slide-main"><div class="content">
     <h2>Scam or not?</h2>
-    <p class="instruction">Read the situation.<br>Ask me two questions, then decide what to do and explain why.</p>
+    <p class="instruction">Someone contacts you in the situation below. You are the target and I am the scammer.<br>Ask me two questions to find out more.<br>Then decide: pay, refuse, or check first &mdash; and explain why.</p>
     <div class="nx-card"><div class="nx-emoji" id="sc-e">&#128222;</div><div class="nx-big" id="sc-t" style="font-size:1.6rem;font-weight:600;color:#1C2B3A;">Press the button for a situation</div></div>
     <div class="nx-row"><button class="btn-check" onclick="scNext()">&#128222; New situation</button><span class="nx-count" id="sc-cnt"></span></div>
     <div class="nx-row" style="margin-top:10px;"><button class="btn-suggest" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">&#128161; Useful phrases</button></div><div class="nx-ph">That sounds like a scam because&hellip;<br>Can you tell me&hellip;?<br>I&rsquo;d never give my&hellip;<br>I&rsquo;m going to check with&hellip; first.</div>
@@ -1610,7 +1493,7 @@
   <div class="banner banner-speaking">💬 Speaking</div>
   <div class="slide-main"><div class="content" style="display:flex;flex-direction:column;align-items:center;padding:6px 16px;">
     <h2 style="text-align:center;margin-bottom:4px;">Spin &amp; Speak!</h2>
-    <p class="inst-light" style="text-align:center;margin-bottom:10px;">Spin the wheel. Answer using the present perfect or the simple past, where it fits.</p>
+    <p class="inst-light" style="text-align:center;margin-bottom:10px;">Spin the wheel.<br>Answer using the present perfect or the simple past, where it fits.</p>
     <div style="display:flex;gap:20px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%;">
       <div style="display:flex;flex-direction:column;align-items:center;">
         <canvas id="spinWheel" width="340" height="340" style="cursor:pointer;border-radius:50%;box-shadow:0 4px 20px rgba(0,0,0,.18);" onclick="spinWheelFn()"></canvas>
@@ -1941,10 +1824,104 @@
   </div></div>
 </div>
 
+<div class="slide" id="hw-gram4">
+  <div class="banner banner-hw">📝 Homework</div>
+  <div class="slide-main"><div class="content">
+    <h2>HW9 — Right or wrong?</h2>
+    <p class="instruction">Decide if the bold phrase is right or wrong.<br>Correct the wrong sentences.</p>
+    <div style="display:flex;align-items:stretch;gap:20px;margin-bottom:16px;">
+      <div class="ex-row" style="margin:0;flex:0 0 auto;">
+        <em style="color:#7B8794;font-weight:700;">example</em><br>
+        I<b>'ve never been</b> in debt. <span style="color:#1A5030;font-weight:800;">(✓)</span><br>
+        How much <b>has your new camera cost</b>? <span style="color:#C4614A;font-weight:800;">(✗)</span><br>
+        <span style="color:#1A7A4A;font-weight:800;background:#E3F5EA;padding:1px 7px;border-radius:5px;">How much did your new camera cost?</span>
+      </div>
+      <div class="ccq-box" style="margin:0;flex:1;display:flex;flex-direction:column;justify-content:center;font-size:1.05rem;line-height:1.6;">
+        <p style="margin:0 0 6px;"><b style="color:#1A7A4A;">✓</b> present perfect — a life experience, no specific time given.</p>
+        <p style="margin:0;"><b style="color:#C4614A;">✗</b> "how much...cost" asks about one specific moment (when it was bought), so it needs the simple past.</p>
+      </div>
+    </div>
+    <div id="hw-gram4-corr">
+    <div class="fixed-two-col">
+      <div>
+        <div class="ex-row">1. Dean <b>inherited</b> $5,000 from a relative.<br><button class="circ-opt" data-group="gb-1" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-1" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="Dean has inherited $5,000 from a relative"></div>
+        <div class="ex-row">2. <b>Did your sister pay</b> you back yet?<br><button class="circ-opt" data-group="gb-2" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-2" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="Has your sister paid you back yet"></div>
+        <div class="ex-row">3. <b>We booked our vacation</b> online a month ago.<br><button class="circ-opt" data-group="gb-3" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-3" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
+        <div class="ex-row">4. <b>When have you bought</b> that leather jacket?<br><button class="circ-opt" data-group="gb-4" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-4" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="When did you buy that leather jacket"></div>
+        <div class="ex-row">5. <b>They've finished paying back</b> the loan last month.<br><button class="circ-opt" data-group="gb-5" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-5" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="They finished paying back the loan last month"></div>
+      </div>
+      <div>
+        <div class="ex-row">6. <b>We haven't paid</b> the gas bill yet.<br><button class="circ-opt" data-group="gb-6" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-6" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
+        <div class="ex-row">7. <b>Have you ever wasted</b> a lot of money on something?<br><button class="circ-opt" data-group="gb-7" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-7" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
+        <div class="ex-row">8. I'm sure <b>I haven't borrowed</b> any money from you last week.<br><button class="circ-opt" data-group="gb-8" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-8" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="I'm sure I didn't borrow any money from you last week"></div>
+        <div class="ex-row">9. <b>I spent my salary</b> really quickly last month.<br><button class="circ-opt" data-group="gb-9" data-correct="✓" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-9" data-correct="✓" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="no correction needed" data-alt="no change|correct|none|ok|already correct|-"></div>
+        <div class="ex-row">10. <b>Have you seen</b> the Black Panther movie on TV yesterday?<br><button class="circ-opt" data-group="gb-10" data-correct="✗" onclick="circPick(this)">✓</button><button class="circ-opt" data-group="gb-10" data-correct="✗" onclick="circPick(this)">✗</button><br><span class="inst-light">Correction:</span> <input class="ans-input wide" data-ans="Did you see the Black Panther movie on TV yesterday"></div>
+      </div>
+    </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="checkCircSlide('hw-gram4'); checkSlide('hw-gram4-corr');">Check Answers</button>
+      <button class="btn-reset" onclick="resetCircSlide('hw-gram4'); resetSlide('hw-gram4-corr');">Reset</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-suggest" onclick="toggleSuggested('hw4-sugg')">💡 Answer key</button>
+    </div>
+    <div class="suggest-box" id="hw4-sugg" style="text-align:left;">
+      <ul>
+        <li><b>1.</b> Dean has inherited $5,000 from a relative.</li>
+        <li><b>2.</b> Has your sister paid you back yet?</li>
+        <li><b>4.</b> When did you buy that leather jacket?</li>
+        <li><b>5.</b> They finished paying back the loan last month.</li>
+        <li><b>8.</b> I'm sure I didn't borrow any money from you last week.</li>
+        <li><b>10.</b> Did you see the Black Panther movie on TV yesterday?</li>
+      </ul>
+    </div>
+  </div></div>
+</div>
+
+<div class="slide" id="hw-email1">
+  <div class="banner banner-hw">📝 Homework</div>
+  <div class="slide-main"><div class="content">
+    <h2>HW10 — A scam email</h2>
+    <p class="instruction">Read the email.<br>What would you do if you got an email like this?<br>Why?</p>
+    <div class="email-box">
+      <div class="email-subject">Subject: Businness opportunity</div>
+      <p>Dear Friend,</p>
+      <p>I know this message will be a surprise. I am Naomi Cooper and I work at the International Bank in Lagos, Nigeria. My parents have died last month and left 4.6 million US dollars in there account. I would like to transfer this money out of Nigeria and I am needing your help.</p>
+      <p>I can to transfer all the money to you in the US, and you can then keep 20% of the money for yourself (920,000 US dolars) and transfer the rest to an acount in Switzerland. It will be very quick and easy. I would be very grateful if you can do this for me — it's my parents' money and I want to keep him safe for my family.</p>
+      <p>Please reply to this email as fast as you can — I want organize everything in the next two days.</p>
+      <p>Thank you in advance for you help.</p>
+      <p>Naomi Cooper</p>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============ READING: CORRECT THE EMAIL ============ -->
+<div class="slide" id="hw-email2">
+  <div class="banner banner-hw">📝 Homework</div>
+  <div class="slide-main"><div class="content">
+    <h2>HW11 — Correct the email</h2>
+    <p class="instruction">Emails like this often have lots of mistakes, especially grammar and spelling.<br>Correct the ten highlighted mistakes.</p>
+    <div class="email-box" id="listen2">
+      <div class="email-subject">Subject: <span class="err-hl">Businness</span> <input class="err-input" data-ans="Business"> opportunity</div>
+      <p>Dear Friend,</p>
+      <p>I know this message will be a surprise. I am Naomi Cooper and I work at the International Bank in Lagos, Nigeria. My parents <span class="err-hl">have died</span> <input class="err-input" data-ans="died"> last month and left 4.6 million US dollars in <span class="err-hl">there</span> <input class="err-input" data-ans="their"> account. I would like to transfer this money out of Nigeria and <span class="err-hl">I am needing</span> <input class="err-input wide" data-ans="I need"> your help.</p>
+      <p><span class="err-hl">I can to transfer</span> <input class="err-input wide" data-ans="I can transfer"> all the money to you in the US, and you can then keep 20% of the money for yourself (920,000 US <span class="err-hl">dolars</span> <input class="err-input" data-ans="dollars">) and transfer the rest to an <span class="err-hl">acount</span> <input class="err-input" data-ans="account"> in Switzerland. It will be very quick and easy. I would be very grateful if you can do this for me — it's my parents' money and I want to keep <span class="err-hl">him</span> <input class="err-input" data-ans="it"> safe for my family.</p>
+      <p>Please reply to this email as fast as you can — <span class="err-hl">I want organize</span> <input class="err-input wide" data-ans="I want to organize"> everything in the next two days.</p>
+      <p>Thank you in advance for <span class="err-hl">you</span> <input class="err-input" data-ans="your"> help.</p>
+      <p>Naomi Cooper</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="checkSlide('listen2')">Check Answers</button>
+      <button class="btn-reset" onclick="resetSlide('listen2')">Reset</button>
+    </div>
+  </div></div>
+</div>
+
 <div class="slide" id="hw-ai">
   <div class="banner banner-hw">&#128221; Homework</div>
   <div class="slide-main"><div class="content">
-    <h2>HW9 &mdash; Practice with AI</h2>
+    <h2>HW12 &mdash; Practice with AI</h2>
     <p class="instruction">Copy the prompt and paste it into an AI chat.<br>Practice talking about money, then read the feedback carefully.</p>
     <div class="ai-box" id="ai-prompt">You are my English conversation partner. I am a B1 student. We are going to practice talking about money with money verbs (borrow, lend, owe, save, waste, earn, charge, cost, invest), prepositions (pay for, spend on, borrow from, lend to), and the present perfect and simple past. Ask me one question at a time (for example: What did you last borrow, and did you give it back?). Wait for my answer before you continue. After EVERY answer I give, correct my mistakes (verb choice, prepositions, present perfect vs. simple past) and write the correct sentence before you continue. If my answer is correct, say so in a few words. Ask me to give details, not just yes or no. After about 10 messages, give me feedback and tell me my three most common mistakes.</div>
     <div class="nx-row"><button class="btn-check" onclick="aiCopy(this)">Copy prompt</button></div>
@@ -1972,8 +1949,8 @@
 
 <script>
 /* ===================== SLIDE NAV DATA ===================== */
-var slideIds = ["s1", "s-leadin", "s-vocab2", "s-vocab3", "s-interview", "s-vocab4", "s-prepdeck", "s-vocab5", "s-pickside", "s-vocab6", "s-picstory", "s-pron1", "s-pron2", "s-speak-money", "s-read1", "s-read1b", "s-read2", "s-read3", "s-sp-interview", "s-speak-whatabout", "s-gram-meaning", "s-gram-ppsp", "s-gram-pp-meaning", "s-gram-form", "s-gram-pron", "s-speak-ever", "s-gram-ex2", "s-gram-ex3", "s-sp-2t1l", "s-listen-scam", "s-listen-email", "s-listen2", "s-sp-scam", "s-spin", "s-fin", "hw-cover", "hw-voc1", "hw-voc2", "hw-voc3", "hw-voc4", "hw-pron1", "hw-gram1", "hw-gram2", "hw-gram3", "hw-ai"];
-var slideLabels = ["Cover", "Lead-in – Don Marquis Quote", "Vocabulary – True or False", "Vocabulary – Money Verbs", "Speaking – What would you do?", "Vocabulary – Money Prepositions", "Speaking – Money Phrases", "Vocabulary – Money Nouns", "Speaking – Which Would You Choose?", "Vocabulary – Phrasal Verbs", "Speaking – Picture Story", "Pronunciation – The Letter O", "Pronunciation – The Letters OR & Dictation", "Speaking – Money Q&A", "Reading – No-Spend Year (Prediction)", "Reading – No-Spend Year (Article + Matching)", "Reading – True or False", "Reading – Compound Nouns", "Speaking – Interview with Michelle", "Speaking – What About You?", "Grammar – Analyzing", "Grammar – Complete the Conversation", "Grammar – PP vs SP Meaning", "Grammar – Present Perfect Form", "Grammar – Pronunciation (Weak 've)", "Speaking – Have You Ever...?", "Grammar – Grammar Bank Ex A", "Grammar – Grammar Bank Ex B", "Speaking – Two Truths and a Lie", "Speaking – What's a Scam?", "Reading – A Scam Email", "Reading – Correct the Email", "Speaking – Scam or Not?", "Speaking – Spin & Speak (Review)", "Speaking – Final Challenge", "Homework Cover", "HW1 – Choose the Verb", "HW2 – Prepositions", "HW3 – Bank Advertisement", "HW4 – Phrasal Verbs Personalized", "HW5 – Pronunciation O and OR", "HW6 – Select the Correct Answer", "HW7 – Complete the Conversations", "HW8 – Reorder the Questions", "HW9 – Practice with AI"];
+var slideIds = ["s1", "s-leadin", "s-vocab2", "s-vocab3", "s-interview", "s-vocab4", "s-prepdeck", "s-vocab5", "s-pickside", "s-vocab6", "s-picstory", "s-pron1", "s-pron2", "s-speak-money", "s-read1", "s-read1b", "s-read2", "s-read3", "s-sp-interview", "s-speak-whatabout", "s-gram-meaning", "s-gram-ppsp", "s-gram-pp-meaning", "s-gram-form", "s-gram-pron", "s-speak-ever", "s-gram-ex2", "s-sp-1t1l", "s-listen-scam", "s-sp-scam", "s-spin", "s-fin", "hw-cover", "hw-voc1", "hw-voc2", "hw-voc3", "hw-voc4", "hw-pron1", "hw-gram1", "hw-gram2", "hw-gram3", "hw-gram4", "hw-email1", "hw-email2", "hw-ai"];
+var slideLabels = ["Cover", "Lead-in – Don Marquis Quote", "Vocabulary – True or False", "Vocabulary – Money Verbs", "Speaking – What would you do?", "Vocabulary – Money Prepositions", "Speaking – Money Phrases", "Vocabulary – Money Nouns", "Speaking – Which Would You Choose?", "Vocabulary – Phrasal Verbs", "Speaking – Picture Story", "Pronunciation – The Letter O", "Pronunciation – The Letters OR & Dictation", "Speaking – Money Q&A", "Reading – No-Spend Year (Prediction)", "Reading – No-Spend Year (Article + Matching)", "Reading – True or False", "Reading – Compound Nouns", "Speaking – Interview with Michelle", "Speaking – What About You?", "Grammar – Analyzing", "Grammar – Complete the Conversation", "Grammar – PP vs SP Meaning", "Grammar – Present Perfect Form", "Grammar – Pronunciation (Weak 've)", "Speaking – Have You Ever...?", "Grammar – Grammar Bank Ex A", "Speaking – One Truth and One Lie", "Speaking – What's a Scam?", "Speaking – Scam or Not?", "Speaking – Spin & Speak (Review)", "Speaking – Final Challenge", "Homework Cover", "HW1 – Choose the Verb", "HW2 – Prepositions", "HW3 – Bank Advertisement", "HW4 – Phrasal Verbs Personalized", "HW5 – Pronunciation O and OR", "HW6 – Select the Correct Answer", "HW7 – Complete the Conversations", "HW8 – Reorder the Questions", "HW9 – Right or Wrong", "HW10 – A Scam Email", "HW11 – Correct the Email", "HW12 – Practice with AI"];
 
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
@@ -2407,10 +2384,10 @@ var moneyQuestions = [
   "Have you bought anything nice this week?",
   "What's the most expensive thing you've ever bought? Was it worth it?",
   "Is there anything you'd love to buy but can't afford right now?",
-  "How much allowance did you get when you were a child? Did you use to save it or spend it?",
+  "What was the first thing you bought with your own money? How did you feel about it?",
   "How much do you spend on food and drink each week?",
-  "Are you good at finding bargains online?",
-  "When do you prefer to pay cash and when do you prefer to pay by credit or debit card?",
+  "Do you compare prices before you buy something expensive?",
+  "How do you keep track of your money — an app, a notebook, or just your head?",
   "Do you spend much money on travel? What was the last trip you went on? Was it expensive?",
   "Do you ever give money to charity?",
   "Is the cost of living going up in your country? What kinds of things are getting more expensive?"
@@ -2455,12 +2432,12 @@ var everQuestions = [
   "Have you ever wasted money on something you've never used?",
   "Have you ever bought something and immediately regretted it?",
   "Have you ever inherited something from a relative?",
-  "Have you ever lost your card in an ATM?",
-  "Have you ever won any money (e.g., in a lottery)?",
+  "Have you ever found money on the street?",
+  "Have you ever skipped something you wanted in order to save money?",
   "Have you ever forgotten your PIN for a credit or debit card?",
   "Have you ever lost your wallet or bag?",
   "Have you ever taken out a loan from the bank?",
-  "Have you ever bought or sold something on eBay or a similar site?"
+  "Have you ever bought something second-hand?"
 ];
 var everDrawn = [];
 var everSpin = null;
@@ -2471,7 +2448,7 @@ function drawEverQuestion(){
   var counter = document.getElementById('ever-counter');
   var markrow = document.getElementById('ever-markrow');
   if (everDrawn.length >= everQuestions.length){
-    display.textContent = "🎉 All 11 questions asked! Click Reshuffle to play again.";
+    display.textContent = "🎉 All questions asked! Click Reshuffle to play again.";
     markrow.style.display = 'none';
     return;
   }
@@ -2513,7 +2490,7 @@ function resetEverJar(){
 (function(){
   var prompts = [
     "Talk about a gift you gave that was a big success.\nWhat was it, and how did the person react?",
-    "Describe the most expensive meal you've ever had.\nWhere were you, and who paid?",
+    "Talk about a time you paid for a friend or a family member.\nWhere were you, and why did you pay?",
     "Talk about something you returned to a store.\nWhat was wrong with it, and did you get your money back?",
     "Talk about a bill or expense you weren't expecting.\nWhat did you do about it?",
     "Talk about a job you've had, or a side job.\nWhat did you do, and how much did you earn?",
@@ -2523,7 +2500,7 @@ function resetEverJar(){
   ];
   var hints = [
     "“I gave my sister a cooking class for her birthday. She loved it, and she has taken me to dinner twice to thank me.”",
-    "“We went to a fancy restaurant for my parents' anniversary. My dad paid, and the bill was over $300!”",
+    "“I paid for my cousin's lunch on his birthday. He was between jobs, and I wanted him to enjoy the day.”",
     "“I returned a pair of headphones because one side didn't work. The store gave me a full refund.”",
     "“My car needed new tires last month — I definitely wasn't expecting to spend $400 that week.”",
     "“I worked in a coffee shop for two summers. I earned about $10 an hour, and I learned a lot about customers.”",
@@ -2729,7 +2706,7 @@ document.getElementById('prevBtn').disabled = true;
 </script>
 <script>
 
-var FCP=["Name something you would never lend to anyone.","Something you can&rsquo;t afford right now&hellip;","Tell me about a time you borrowed something.","Something that is worth every cent&hellip;","A time a company charged you too much&hellip;","What do you owe someone? (a favor counts!)","Where would you invest $10,000?","Something you have wasted money on&hellip;","How could students raise money for a good cause?","Something you have inherited (an object or a habit)&hellip;","Something that cost more than you expected&hellip;","A job that should earn more money&hellip;"];
+var FCP=["Name something you would never lend to anyone.","A habit that helps you save money&hellip;","The best money advice you have ever received&hellip;","Something you pay for every month&hellip;","What do you owe someone? (a favor counts!)","A shop you can&rsquo;t walk past without buying something&hellip;","Something that is cheaper than people think&hellip;","A place where everything is too expensive&hellip;","Something you would happily pay double for&hellip;","An app or a subscription you could cancel&hellip;","Something you always buy on sale&hellip;","Something people spend too much money on&hellip;"];
 var fcQ=[],fcT=null,fcA=0,fcR=0,fcLeft=60,fcOn=false;
 function fcShuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fcShow(h,c){var e=document.getElementById('fc-card');e.className='fc-card'+(c?' '+c:'');e.innerHTML=h;}
@@ -2737,15 +2714,15 @@ function fcStart(){clearInterval(fcT);fcQ=fcShuffle(FCP);fcA=0;fcLeft=60;fcOn=tr
 function fcNext(first){if(!fcOn)return;if(!first){fcA++;document.getElementById('fc-a').textContent=fcA;}if(!fcQ.length){clearInterval(fcT);fcOn=false;if(fcA>fcR){fcR=fcA;document.getElementById('fc-r').textContent=fcR;}fcShow('Done!','done');return;}fcShow(fcQ.shift());}
 function aiCopy(b){var t=document.getElementById('ai-prompt').innerText;try{navigator.clipboard.writeText(t);}catch(e){}b.textContent='Copied!';setTimeout(function(){b.textContent='Copy prompt';},1500);}
 
-var IV=["Michelle, why did you decide to stop spending money for a whole year?","What was the hardest thing to give up?","What did you eat during the year, and what did you think of the food?","Tell us about the 120-mile bike ride to your friend&rsquo;s wedding.","How did your friends react, and how did you feel about going out less?","You saved $29,000. What does that money mean to you now?","What was the first thing you did when the year ended?","Would you recommend a no-spend year to our viewers? Why (not)?"],ivI=-1;
+var IV=["Michelle, why did you decide to stop spending money for a whole year?","What was the hardest thing to give up?","What was the biggest surprise about your own habits?","Tell us about the 120-mile bike ride to your friend&rsquo;s wedding.","Did anything funny or embarrassing happen during the year?","You saved $29,000. What does that money mean to you now?","What was the first thing you did when the year ended?","If you could change one rule of your year, what would it be?"],ivI=-1;
 function ivNext(){if(ivI<IV.length-1)ivI++;document.getElementById('iv-q').innerHTML=IV[ivI];document.getElementById('iv-cnt').textContent=(ivI+1)+' / '+IV.length;}
 function ivReset(){ivI=-1;document.getElementById('iv-q').innerHTML='Ready? The interview begins now.';document.getElementById('iv-cnt').textContent='';}
-var TL=[["&#128717;&#65039;","Something you have bought online"],["&#129309;","A time you borrowed or lent money"],["&#127873;","A present you gave or received"],["&#129297;","A bargain you found"],["&#128184;","Money you wasted on something"],["&#127974;","Something you have saved up for"],["&#9992;&#65039;","A trip you have taken"],["&#127869;&#65039;","A restaurant you have been to"],["&#128241;","An app or a device you have paid for"],["&#128279;","Something you have never bought, even though you wanted to"]],tlUsed=[];
+var TL=[["&#127775;","A famous person you have seen or met"],["&#127869;&#65039;","A food you have tried for the first time"],["&#127961;&#65039;","A city you have visited"],["&#128214;","A skill you have learned"],["&#127916;","A movie you have watched more than three times"],["&#9917;","A sport you have tried"],["&#128062;","An animal you have been close to"],["&#127881;","A surprise you have had"],["&#128218;","A book you have read"],["&#127908;","A concert or event you have been to"]],tlUsed=[];
 function tlNext(){if(tlUsed.length>=TL.length)tlUsed=[];var n;do{n=Math.floor(Math.random()*TL.length);}while(tlUsed.indexOf(n)>-1);tlUsed.push(n);document.getElementById('tl-e').innerHTML=TL[n][0];document.getElementById('tl-t').innerHTML=TL[n][1];document.getElementById('tl-cnt').textContent=tlUsed.length+' / '+TL.length;}
-var SCS=[["&#128222;","A caller says you have won a free trip, but you must pay a $50 fee first."],["&#128231;","An email says your bank account is blocked and asks for your password."],["&#128172;","A text says you owe the tax office $300 and must pay today."],["&#128241;","A website sells a brand-new $900 phone for only $90."],["&#128100;","A friend writes from a new number and asks you to lend him $200 right now."],["&#128682;","A man at your door says your electricity bill is overdue and wants cash."]],scUsed=[];
+var SCS=[["&#128222;","A caller says you have won a free trip, but you must pay a $50 fee first."],["&#128230;","A text says your parcel is waiting and asks you to pay a small fee through a link."],["&#128172;","A text says you owe the tax office $300 and must pay today."],["&#128241;","A website sells a brand-new $900 phone for only $90."],["&#128187;","A caller says your computer has a virus and asks to connect to it remotely."],["&#128682;","A man at your door says your electricity bill is overdue and wants cash."]],scUsed=[];
 function scNext(){if(scUsed.length>=SCS.length)scUsed=[];var n;do{n=Math.floor(Math.random()*SCS.length);}while(scUsed.indexOf(n)>-1);scUsed.push(n);document.getElementById('sc-e').innerHTML=SCS[n][0];document.getElementById('sc-t').innerHTML=SCS[n][1];document.getElementById('sc-cnt').textContent=scUsed.length+' / '+SCS.length;}
 function nxGrp(btn){var b=btn.nextElementSibling;b.classList.toggle('show');btn.classList.toggle('open');}
-var WY=[["&#128184;","A friend asks if you can help with $50 until Friday. What do you say?"],["&#127958;&#65039;","You want a big trip next summer, but you have almost nothing in your bank account. What&rsquo;s your plan?"],["&#128095;","You see designer sneakers in a shop window. The price tag says $400. What do you think?"],["&#127869;&#65039;","You go out to lunch and your friend pays for both of you. What do you say to her?"],["&#127974;","A relative you hardly knew has left you a large amount of money. What are you going to do with it?"],["&#129534;","You look at your phone bill and see an extra fee you didn&rsquo;t expect. What do you tell the company?"],["&#128444;&#65039;","A stranger looks at an old painting in your grandmother&rsquo;s house and says it&rsquo;s a rare piece. How do you react?"],["&#127979;","Your school wants a new library, but there is no money for it. What can the students do?"],["&#128187;","Your laptop breaks and you need a new one this week. What are your options?"],["&#127918;","A friend bought a $70 game and has played it twice. What do you tell him?"]];
+var WY=[["&#128184;","A friend asks if you can help with $50 until Friday. What do you say?"],["&#127958;&#65039;","You want a big trip next summer, but you have almost nothing in your bank account. What&rsquo;s your plan?"],["&#128095;","You see designer sneakers in a shop window. The price tag says $400. What do you think?"],["&#127869;&#65039;","You go out to lunch and your friend pays for both of you. What do you say to her?"],["&#129689;","A shop gives you $20 too much change, and you notice only after you leave. What do you do?"],["&#129534;","You look at your phone bill and see an extra fee you didn&rsquo;t expect. What do you tell the company?"],["&#128444;&#65039;","A stranger looks at an old painting in your grandmother&rsquo;s house and says it&rsquo;s a rare piece. How do you react?"],["&#128717;&#65039;","You see a jacket you love, but it costs half of your monthly budget. How do you decide?"],["&#128187;","Your laptop breaks and you need a new one this week. What are your options?"],["&#127918;","A friend bought a $70 game and has played it twice. What do you tell him?"]];
 var wyUsed=[];
 function wyNext(){
   if(wyUsed.length>=WY.length){wyUsed=[];}
@@ -2789,7 +2766,7 @@ function psNext(){if(psShown<4)psShown++;psDraw();}
 function psAlt(){if(psShown<4)return;psAltOn=!psAltOn;psDraw();}
 function psReset(){psShown=0;psAltOn=false;psOpen={};psDraw();}
 function psNew(){if(psUsed.length>=PSS.length)psUsed=[];var n;do{n=Math.floor(Math.random()*PSS.length);}while(psUsed.indexOf(n)>-1&&psUsed.length<PSS.length);if(psUsed.length===0&&n===psIdx&&PSS.length>1){do{n=Math.floor(Math.random()*PSS.length);}while(n===psIdx);}psUsed.push(n);psIdx=n;psShown=0;psAltOn=false;psOpen={};psDraw();}
-var NX_SIDE=[['&#127869;&#65039;','Split the bill equally','&#10135;','Everyone pays for what they ate'],['&#128241;','Buy a new phone every year','&#128295;','Use one phone for many years'],['&#128188;','A high salary','&#127796;','More free time'],['&#127873;','Give an expensive gift','&#128140;','Give a cheap, thoughtful gift'],['&#127961;&#65039;','Live in a big, expensive city','&#127969;','Live in a small, cheap town']];
+var NX_SIDE=[['&#127869;&#65039;','Split the bill equally','&#10135;','Everyone pays for what they ate'],['&#128241;','Buy a new phone every year','&#128295;','Use one phone for many years'],['&#128188;','A high salary','&#127796;','More free time'],['&#128176;','Save a little every month','&#127903;&#65039;','Spend it on experiences'],['&#127961;&#65039;','Live in a big, expensive city','&#127969;','Live in a small, cheap town']];
 var nxSideUsed=[];
 function nxSide(){
   if(nxSideUsed.length>=NX_SIDE.length)nxSideUsed=[];var n;do{n=Math.floor(Math.random()*NX_SIDE.length);}while(nxSideUsed.indexOf(n)>-1);nxSideUsed.push(n);var d=NX_SIDE[n];
