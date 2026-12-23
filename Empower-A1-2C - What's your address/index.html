@@ -2110,14 +2110,6 @@ input.free-in{font:inherit;font-size:1.25rem;border:none;border-bottom:1.5px sol
 </div></div>
 </div>
 
-<div class="slide" id="hw-8">
-<div class="banner banner-hw"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div>
-<div class="slide-main"><div class="content">
-<h2>HW7 &mdash; About me</h2>
-<p class="instruction">Complete the form with information about you.</p><div style="display:flex;gap:30px;align-items:flex-start;"><div class="cform"><div class="cf-t"><b>Local Rentals:</b> About me</div><div class="cf-r"><span class="cf-l">First name:</span><span class="cf-f"><input class="cf-in" aria-label="First name"/></span></div><div class="cf-r"><span class="cf-l">Last name:</span><span class="cf-f"><input class="cf-in" aria-label="Last name"/></span></div><div class="cf-r"><span class="cf-l">Nationality:</span><span class="cf-f"><input class="cf-in" aria-label="Nationality"/></span></div><div class="cf-r"><span class="cf-l">Home address:</span><span class="cf-f"><input class="cf-in" aria-label="Home address"/></span></div><div class="cf-r"><span class="cf-l">Phone number:</span><span class="cf-f"><input class="cf-in" aria-label="Phone number"/></span></div><div class="cf-r"><span class="cf-l">Email:</span><span class="cf-f"><input class="cf-in" aria-label="Email"/></span></div></div></div>
-</div></div>
-</div>
-
 <div class="slide" id="hw-ai">
 <div class="banner banner-hw"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Homework</span></div>
 <div class="slide-main"><div class="content">
@@ -2162,8 +2154,8 @@ function resetGx7(sid){
   resetCircSlide(sid);
   document.querySelectorAll('#'+sid+' .gx-row').forEach(function(row){row.classList.remove('need-fix');var i=row.querySelector('.ans-input');i.value='';i.classList.remove('correct','wrong','empty-warn');});
 }
-var slideIds = ["s1", "s-1a", "s-1c", "s-1d", "s-2a", "s-2b", "s-g1", "s-2c", "s-ab1", "s-ab2", "s-2f", "s-cm1", "s-cm2", "s-3a", "s-3b", "s-5", "s-6a", "s-wp2", "s-g2", "s-fin", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-5", "hw-6", "hw-7", "hw-8", "hw-ai"];
-var slideLabels = ["Cover", "Lead-in - A good home", "Listening - The phone call", "Listening - Juan's information", "Useful language - Personal information", "Useful language - Numbers and emails", "Speaking game - Say it clearly", "Useful language - Spelling", "Pronunciation - The alphabet", "Pronunciation - Letters and sounds", "Speaking - Your last name", "Speaking - New customer: Alex", "Speaking - New customer: Toni", "Listening - The apartment", "Listening - About the apartment", "Speaking - Ask about me", "Writing - A customer form", "Writing - Spelling", "Speaking game - New customers", "Speaking game - Final challenge", "Homework", "Homework - HW1 Questions", "Homework - HW2 At the front desk", "Homework - HW3 A new customer", "Homework - HW4 A company form", "Homework - HW5 Different sounds", "Homework - HW6 Correct the spelling", "Homework - HW7 About me", "Homework - Practice with AI"];
+var slideIds = ["s1", "s-1a", "s-1c", "s-1d", "s-2a", "s-2b", "s-g1", "s-2c", "s-ab1", "s-ab2", "s-2f", "s-cm1", "s-cm2", "s-3a", "s-3b", "s-5", "s-6a", "s-wp2", "s-g2", "s-fin", "hw-cover", "hw-1", "hw-2", "hw-3", "hw-5", "hw-6", "hw-7", "hw-ai"];
+var slideLabels = ["Cover", "Lead-in - A good home", "Listening - The phone call", "Listening - Juan's information", "Useful language - Personal information", "Useful language - Numbers and emails", "Speaking game - Say it clearly", "Useful language - Spelling", "Pronunciation - The alphabet", "Pronunciation - Letters and sounds", "Speaking - Your last name", "Speaking - New customer: Alex", "Speaking - New customer: Toni", "Listening - The apartment", "Listening - About the apartment", "Speaking - Ask about me", "Writing - A customer form", "Writing - Spelling", "Speaking game - New customers", "Speaking game - Final challenge", "Homework", "Homework - HW1 Questions", "Homework - HW2 At the front desk", "Homework - HW3 A new customer", "Homework - HW4 A company form", "Homework - HW5 Different sounds", "Homework - HW6 Correct the spelling", "Homework - Practice with AI"];
 var slides = Array.from(document.querySelectorAll('.slide'));
 var current = 0;
 var notesStoreKey = 'aefNotes::' + document.title;
